@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 from copilot import run, Store, ASSETS
 from evaluate import evaluate
+from brief import approved_brief
 
 st.set_page_config(page_title="Aether | Investment Intelligence",layout="wide",page_icon="◇")
 st.title("AETHER")
@@ -113,7 +114,9 @@ else:
         else:
             st.json(saved["review"])
             if saved["review"]["decision"]=="approved_for_research":
-                st.download_button("Export approved research report",json.dumps(s.export(r["id"]),indent=2,ensure_ascii=False),"aether-research.json","application/json")
+                approved=s.export(r["id"])
+                st.download_button("Export approved research report",json.dumps(approved,indent=2,ensure_ascii=False),"aether-research.json","application/json")
+                st.download_button("Export investment brief (Markdown)",approved_brief(approved),"aether-brief.md","text/markdown")
         st.caption("SHA-256 report fingerprint: "+saved["report_hash"])
 st.divider()
 st.caption("Independent portfolio prototype. Not affiliated with any financial institution. No claim of regulatory compliance.")

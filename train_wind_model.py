@@ -31,5 +31,16 @@ def main():
     rows=joined_rows(w,source.series("onshore"),source.series("wind_forecast_on"))
     manifest=train_export(rows,Path("wind-model"))
     result=predict("wind-model","2025-05-01T12:00:00Z","2025-04-30T12:00:00Z",[8,5,7,4,6,3],12000)
-    print("MODEL_EXPORT="+json.dumps({"manifest":manifest,"synthetic_input_smoke":result}),flush=True)
+    import os
+    from fastapi.testclient import TestClient
+    from api import app
+    os.environ["AETHER_TOKEN"]="ci-local-smoke-token"
+    os.environ["AETHER_WIND_MODEL_DIR"]=str(Path("wind-model").resolve())
+    client=TestClient(app)
+    payload={"target_utc":"2025-05-01T12:00:00Z","reference_utc":"2025-04-30T12:00:00Z","winds_ms":[8,5,7,4,6,3],"operator_mwh":12000}
+    response=client.post("/energy-risk/predict",json=payload,headers={"X-Aether-Token":"ci-local-smoke-token"})
+    assert response.status_code==200,response.text
+    assert response.json()["quantiles_mwh"]==result["quantiles_mwh"]
+    assert client.post("/energy-risk/predict",json=payload).status_code==401
+    print("MODEL_EXPORT="+json.dumps({"manifest":manifest,"synthetic_input_smoke":result,"authenticated_api_http_status":response.status_code}),flush=True)
 if __name__=="__main__":main()

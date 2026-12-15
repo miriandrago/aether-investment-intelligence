@@ -37,22 +37,24 @@ def fetch_archive(url):
         print(f"Weather archive retry {attempt+1}/2",flush=True)
         time.sleep(3*(attempt+1))
 
-def weather_archive(fetch=fetch_archive,windows=WINDOWS):
+def weather_archive(fetch=fetch_archive,windows=WINDOWS,lead_hours=24):
+    if lead_hours not in (24,48,72): raise ValueError("Supported leads: 24, 48, 72 hours")
+    variables=tuple(f"wind_speed_{height}m_previous_day{lead_hours//24}" for height in (100,10))
     out={name:{} for name in SITES}; urls=[]
     for name,(lat,lon) in SITES.items():
         for start,end in windows:
             url="https://previous-runs-api.open-meteo.com/v1/forecast?"+urlencode({
                 "latitude":lat,"longitude":lon,"start_date":start,"end_date":end,
-                "hourly":",".join(VARIABLES),"models":MODEL,"timezone":"GMT","wind_speed_unit":"ms"})
+                "hourly":",".join(variables),"models":MODEL,"timezone":"GMT","wind_speed_unit":"ms"})
             print(f"Weather archive: {name} {start} to {end}",flush=True)
             raw=fetch(url)
             if raw.get("utc_offset_seconds")!=0: raise ValueError("Unexpected weather timezone")
             h=raw["hourly"]; units=raw["hourly_units"]
-            if any(units.get(k)!="m/s" for k in VARIABLES): raise ValueError("Unexpected wind units")
-            if any(len(h[k])!=len(h["time"]) for k in VARIABLES): raise ValueError("Mismatched weather arrays")
+            if any(units.get(k)!="m/s" for k in variables): raise ValueError("Unexpected wind units")
+            if any(len(h[k])!=len(h["time"]) for k in variables): raise ValueError("Mismatched weather arrays")
             for i,t in enumerate(h["time"]):
                 ms=timestamp(t)
-                vals=[h[k][i] for k in VARIABLES]
+                vals=[h[k][i] for k in variables]
                 if not all(isinstance(v,(int,float)) and math.isfinite(v) and v>=0 for v in vals): continue
                 if ms in out[name]: raise ValueError("Duplicate weather timestamp")
                 out[name][ms]=vals
@@ -73,13 +75,15 @@ def joined_rows(weather,actual,baseline):
             rows.append((t,x,actual[t],baseline[t]))
     return rows
 
-def split(rows):
+def split(rows,lead_hours=24):
+    if lead_hours not in (24,48,72): raise ValueError('Unsupported lead')
+    embargo=max(48,lead_hours+24)*HOUR
     a,b,c=timestamp(TRAIN_END),timestamp(VALID_END),timestamp(END)
     if any(v[0]<=u[0] for u,v in zip(rows,rows[1:])): raise ValueError("Nonchronological or duplicate rows")
     # 48-hour embargo separates partitions; no model is selected on the test.
     parts=[[r for r in rows if lo<=r[0]<hi] for lo,hi in [
-        (timestamp(START),a-48*HOUR),(a,b-48*HOUR),(b,c)]]
-    expected=[(a-48*HOUR-timestamp(START))//HOUR,(b-48*HOUR-a)//HOUR,(c-b)//HOUR]
+        (timestamp(START),a-embargo),(a,b-embargo),(b,c)]]
+    expected=[(a-embargo-timestamp(START))//HOUR,(b-embargo-a)//HOUR,(c-b)//HOUR]
     for part,n in zip(parts,expected):
         if len(part)<.90*n: raise ValueError(f"Insufficient matched data: {len(part)}/{n}")
     return parts
@@ -97,22 +101,45 @@ def risk_cost(y,commitment,short_cost=120.,surplus_cost=30.,share=.001):
     d=(commitment-y)*share
     return float(np.sum(np.maximum(d,0)*short_cost+np.maximum(-d,0)*surplus_cost))
 
-def benchmark(rows):
+def benchmark(rows,lead_hours=24,model_names=('hist_gradient_boosting',)):
     from sklearn.ensemble import HistGradientBoostingRegressor
-    train,val,test=split(rows)
+    train,val,test=split(rows,lead_hours)
     arrays=lambda r:(np.array([v[1] for v in r]),np.array([v[2] for v in r]),np.array([v[3] for v in r]))
     x,y,_=arrays(train); xv,yv,bv=arrays(val); xt,yt,bt=arrays(test)
     threshold=float(np.quantile(y,.1))
-    models={}
-    for q in (.1,.2,.5,.9):
-        m=HistGradientBoostingRegressor(loss="quantile",quantile=q,max_iter=160,max_leaf_nodes=15,min_samples_leaf=40,l2_regularization=1.,early_stopping=False,random_state=42)
-        m.fit(x,y); models[q]=m
-    pv=np.maximum(0,models[.5].predict(xv)); p=np.maximum(0,models[.5].predict(xt))
-    # Quantiles may cross: order each row; P20 is used for asymmetric costs.
-    def quantiles(x):
-        return np.sort(np.column_stack([np.maximum(0,models[q].predict(x)) for q in (.1,.2,.5,.9)]),axis=1)
-    qv=quantiles(xv); qt=quantiles(xt)
-    e=yt[:,None]-qt; levels=np.array([.1,.2,.5,.9])
+    levels=np.array([.1,.2,.5,.9])
+    def make_model(name,q):
+        if name=="hist_gradient_boosting":
+            return HistGradientBoostingRegressor(loss="quantile",quantile=q,max_iter=160,max_leaf_nodes=15,min_samples_leaf=40,l2_regularization=1.,early_stopping=False,random_state=42)
+        if name=="lightgbm":
+            from lightgbm import LGBMRegressor
+            return LGBMRegressor(objective="quantile",alpha=q,n_estimators=160,num_leaves=15,min_child_samples=40,reg_lambda=1.,learning_rate=.05,random_state=42,n_jobs=2,verbosity=-1)
+        if name=="xgboost":
+            from xgboost import XGBRegressor
+            return XGBRegressor(objective="reg:quantileerror",quantile_alpha=q,n_estimators=160,max_depth=4,min_child_weight=20,reg_lambda=1.,learning_rate=.05,random_state=42,n_jobs=2,tree_method="hist")
+        raise ValueError("Unknown model")
+    def predict_all(models,x):
+        return np.sort(np.column_stack([np.maximum(0,models[q].predict(x)) for q in levels]),axis=1)
+    def pinball(y,q):
+        e=y[:,None]-q
+        return float(np.mean(np.maximum(levels*e,(levels-1)*e)))
+    candidates={}
+    fitted={}
+    for name in model_names:
+        models={}
+        for q in levels:
+            m=make_model(name,float(q))
+            m.fit(x,y)
+            models[q]=m
+        qv=predict_all(models,xv)
+        candidates[name]={"validation_pinball_loss_mwh":pinball(yv,qv),
+                          "validation_median_mae_mwh":float(np.mean(abs(yv-qv[:,2]))),
+                          "validation_p20_cost_eur":risk_cost(yv,qv[:,1])}
+        fitted[name]=models
+    # Select only on validation pinball, then assess the chosen model once on test.
+    winner=min(candidates,key=lambda name:candidates[name]["validation_pinball_loss_mwh"])
+    qv=predict_all(fitted[winner],xv); qt=predict_all(fitted[winner],xt)
+    e=yt[:,None]-qt
     # Baseline residual calibration uses validation data only.
     residual=np.quantile(yv-bv,levels)
     bq=np.maximum(0,bt[:,None]+residual)
@@ -121,7 +148,7 @@ def benchmark(rows):
         return {"coverage_p10_p90":float(np.mean((yt>=q[:,0])&(yt<=q[:,3]))),
                 "mean_pinball_loss_mwh":float(np.mean(np.maximum(levels*error,(levels-1)*error))),
                 "mean_interval_width_mwh":float(np.mean(q[:,3]-q[:,0]))}
-    result={"counts":{"train":len(train),"validation":len(val),"test":len(test)},
+    result={"selected_model":winner,"selection_metric":"validation_pinball_loss_mwh","candidate_validation":candidates,"counts":{"train":len(train),"validation":len(val),"test":len(test)},
         "validation":{"weather_median_mae":float(np.mean(abs(yv-qv[:,2]))),"operator_raw_mae":float(np.mean(abs(yv-bv)))},
         "weather_ml":{**scores(yt,qt[:,2],threshold),**interval(qt,e)},
         "operator_raw":scores(yt,bt,threshold),
@@ -136,16 +163,18 @@ def benchmark(rows):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--output",default="weather-risk-report.json")
+    p.add_argument("--lead",type=int,choices=[24,48,72],default=24)
+    p.add_argument("--compare",action="store_true",help="Compare HGB, LightGBM and XGBoost on validation")
     args=p.parse_args()
-    weather,urls=weather_archive()
+    weather,urls=weather_archive(lead_hours=args.lead)
     print("WEATHER_COUNTS="+json.dumps({k:len(v) for k,v in weather.items()}),flush=True)
     source=SMARD(timestamp(START),timestamp(END))
     rows=joined_rows(weather,source.series("onshore"),source.series("wind_forecast_on"))
-    result=benchmark(rows)
-    result.update({"status":"public_data_experiment","weather_model":MODEL,"lead_hours":LEAD,"periods":{"train":"Oct 2024–Apr 2025","validation":"May–Jun 2025","test":"Jul–Sep 2025"},
+    result=benchmark(rows,args.lead,("hist_gradient_boosting","lightgbm","xgboost") if args.compare else ("hist_gradient_boosting",))
+    result.update({"status":"public_data_experiment","weather_model":MODEL,"lead_hours":args.lead,"periods":{"train":"Oct 2024–Apr 2025","validation":"May–Jun 2025","test":"Jul–Sep 2025"},
         "weather_urls":urls,"smard_urls":source.sources,"sites":SITES,
         "input_sha256":hashlib.sha256(json.dumps(rows,separators=(",",":")).encode()).hexdigest(),
-        "limitations":["Fixed 24-hour archive offset, not verified release timestamps of individual runs; operator forecast vintage unknown.","Three geographic proxy points, not capacity-weighted national weather or asset-level forecasts.","One-year pilot, not two years. Noncommercial API use; confirm licensing before commercial deployment.","Historical illustrative penalty costs, not actual financial savings."]})
+        "limitations":[f"Fixed {args.lead}-hour archive offset, not verified release timestamps of individual runs; operator forecast vintage unknown.","Three geographic proxy points, not capacity-weighted national weather or asset-level forecasts.","One-year pilot, not two years. Noncommercial API use; confirm licensing before commercial deployment.","Historical illustrative penalty costs, not actual financial savings."]})
     Path(args.output).write_text(json.dumps(result,indent=2,allow_nan=False),encoding="utf-8")
     print("WEATHER_RISK="+json.dumps({k:v for k,v in result.items() if k not in ("weather_urls","smard_urls")},separators=(",",":"),allow_nan=False),flush=True)
 if __name__=="__main__": main()

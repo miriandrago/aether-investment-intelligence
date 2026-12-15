@@ -1,0 +1,278 @@
+{
+  "counts": {
+    "train": 5040,
+    "validation": 1416,
+    "test": 2208
+  },
+  "validation": {
+    "weather_median_mae": 2557.6839130177896,
+    "operator_raw_mae": 1157.036193502825
+  },
+  "weather_ml": {
+    "mae_mwh": 2392.180917113157,
+    "rmse_mwh": 3140.4054079619236,
+    "low_generation_recall": 0.3623853211009174,
+    "low_generation_precision": 0.6638655462184874,
+    "low_generation_events": 218,
+    "coverage_p10_p90": 0.6816123188405797,
+    "mean_pinball_loss_mwh": 783.3288658484361,
+    "mean_interval_width_mwh": 6720.601749100927
+  },
+  "operator_raw": {
+    "mae_mwh": 1022.8691259057972,
+    "rmse_mwh": 1427.3406674515074,
+    "low_generation_recall": 0.7752293577981652,
+    "low_generation_precision": 0.8711340206185567,
+    "low_generation_events": 218
+  },
+  "operator_calibrated": {
+    "mae_mwh": 1039.8341983695652,
+    "rmse_mwh": 1446.7940857820265,
+    "low_generation_recall": 0.8348623853211009,
+    "low_generation_precision": 0.8272727272727273,
+    "low_generation_events": 218,
+    "coverage_p10_p90": 0.8265398550724637,
+    "mean_pinball_loss_mwh": 359.80303136322465,
+    "mean_interval_width_mwh": 3544.0278532608695
+  },
+  "low_generation_threshold_mwh": 2178.15,
+  "economic_scenario": {
+    "weather_p20_cost_eur": 265614.3846579293,
+    "operator_p20_cost_eur": 131618.7807,
+    "operator_raw_cost_eur": 166079.6007,
+    "shortfall_cost_eur_per_mwh": 120,
+    "surplus_cost_eur_per_mwh": 30,
+    "national_share": 0.001,
+    "limitation": "Illustrative deviation penalties only. No actual reBAP, contracts, transaction costs or verified operator vintage. Not a trading backtest."
+  },
+  "test_example": [
+    {
+      "timestamp": "2025-07-01T00:00:00+00:00",
+      "actual_mwh": 11524.61,
+      "operator_mwh": 11960.75,
+      "p10": 5895.066809533223,
+      "p50": 8177.7921996427085,
+      "p90": 10734.443242349358
+    },
+    {
+      "timestamp": "2025-07-01T01:00:00+00:00",
+      "actual_mwh": 11114.18,
+      "operator_mwh": 11782.25,
+      "p10": 5916.740984038665,
+      "p50": 7346.371379059032,
+      "p90": 12052.255654409668
+    },
+    {
+      "timestamp": "2025-07-01T02:00:00+00:00",
+      "actual_mwh": 10822.79,
+      "operator_mwh": 11464.25,
+      "p10": 4752.412888495551,
+      "p50": 6966.417494648906,
+      "p90": 9730.724899381004
+    },
+    {
+      "timestamp": "2025-07-01T03:00:00+00:00",
+      "actual_mwh": 10242.2,
+      "operator_mwh": 10856.25,
+      "p10": 4100.413706215236,
+      "p50": 7050.18583147722,
+      "p90": 9325.0428360568
+    },
+    {
+      "timestamp": "2025-07-01T04:00:00+00:00",
+      "actual_mwh": 8851.47,
+      "operator_mwh": 9573,
+      "p10": 3763.745522249321,
+      "p50": 6430.120465515027,
+      "p90": 8490.477081642643
+    },
+    {
+      "timestamp": "2025-07-01T05:00:00+00:00",
+      "actual_mwh": 5710.07,
+      "operator_mwh": 6903.5,
+      "p10": 3749.0578695858458,
+      "p50": 6849.866968488652,
+      "p90": 9068.59641248216
+    },
+    {
+      "timestamp": "2025-07-01T06:00:00+00:00",
+      "actual_mwh": 2145.88,
+      "operator_mwh": 3818.75,
+      "p10": 3405.581073914772,
+      "p50": 6328.340121173507,
+      "p90": 7521.351072653532
+    },
+    {
+      "timestamp": "2025-07-01T07:00:00+00:00",
+      "actual_mwh": 918.24,
+      "operator_mwh": 2028.25,
+      "p10": 1697.0491036019598,
+      "p50": 3498.5842639242255,
+      "p90": 4477.373090627858
+    },
+    {
+      "timestamp": "2025-07-01T08:00:00+00:00",
+      "actual_mwh": 685.5,
+      "operator_mwh": 1206.75,
+      "p10": 1229.1570735200648,
+      "p50": 2672.7712958345796,
+      "p90": 3763.1751005716524
+    },
+    {
+      "timestamp": "2025-07-01T09:00:00+00:00",
+      "actual_mwh": 709.14,
+      "operator_mwh": 842.5,
+      "p10": 1436.0075523392425,
+      "p50": 2115.1921798769163,
+      "p90": 4561.138272144463
+    },
+    {
+      "timestamp": "2025-07-01T10:00:00+00:00",
+      "actual_mwh": 608.76,
+      "operator_mwh": 635.75,
+      "p10": 1381.3622329402037,
+      "p50": 2077.285618986882,
+      "p90": 5631.293969539121
+    },
+    {
+      "timestamp": "2025-07-01T11:00:00+00:00",
+      "actual_mwh": 563.3,
+      "operator_mwh": 507.75,
+      "p10": 1393.6359129602083,
+      "p50": 1972.6490802827316,
+      "p90": 4553.48584694739
+    },
+    {
+      "timestamp": "2025-07-01T12:00:00+00:00",
+      "actual_mwh": 519.37,
+      "operator_mwh": 440.75,
+      "p10": 1448.6998475019277,
+      "p50": 2101.04469489492,
+      "p90": 4676.386795275498
+    },
+    {
+      "timestamp": "2025-07-01T13:00:00+00:00",
+      "actual_mwh": 529.59,
+      "operator_mwh": 434.5,
+      "p10": 1315.9081720806603,
+      "p50": 1871.239575196552,
+      "p90": 3172.2611895115374
+    },
+    {
+      "timestamp": "2025-07-01T14:00:00+00:00",
+      "actual_mwh": 602.32,
+      "operator_mwh": 469.75,
+      "p10": 1264.4235605734002,
+      "p50": 2487.4722536856752,
+      "p90": 3266.8359067082624
+    },
+    {
+      "timestamp": "2025-07-01T15:00:00+00:00",
+      "actual_mwh": 861.31,
+      "operator_mwh": 536.25,
+      "p10": 1062.611942602828,
+      "p50": 1588.4351700102866,
+      "p90": 3791.118941522563
+    },
+    {
+      "timestamp": "2025-07-01T16:00:00+00:00",
+      "actual_mwh": 841.31,
+      "operator_mwh": 741.5,
+      "p10": 1120.6315890533965,
+      "p50": 1813.7137023242335,
+      "p90": 3888.5618991376514
+    },
+    {
+      "timestamp": "2025-07-01T17:00:00+00:00",
+      "actual_mwh": 1086.53,
+      "operator_mwh": 1367.25,
+      "p10": 1517.872148001446,
+      "p50": 2232.853841687571,
+      "p90": 5521.238547080729
+    },
+    {
+      "timestamp": "2025-07-01T18:00:00+00:00",
+      "actual_mwh": 1529.48,
+      "operator_mwh": 2761.75,
+      "p10": 1698.2052481785454,
+      "p50": 2738.5480803698797,
+      "p90": 6084.361347069412
+    },
+    {
+      "timestamp": "2025-07-01T19:00:00+00:00",
+      "actual_mwh": 2744.94,
+      "operator_mwh": 4895.25,
+      "p10": 2570.3038745652348,
+      "p50": 4740.644955997917,
+      "p90": 7021.111612219381
+    },
+    {
+      "timestamp": "2025-07-01T20:00:00+00:00",
+      "actual_mwh": 4421.48,
+      "operator_mwh": 7524.75,
+      "p10": 4867.1810943379905,
+      "p50": 7084.231872900678,
+      "p90": 8682.855311472124
+    },
+    {
+      "timestamp": "2025-07-01T21:00:00+00:00",
+      "actual_mwh": 6533.64,
+      "operator_mwh": 9783,
+      "p10": 6304.515025066374,
+      "p50": 7619.152760977355,
+      "p90": 12054.98402370433
+    },
+    {
+      "timestamp": "2025-07-01T22:00:00+00:00",
+      "actual_mwh": 8409.78,
+      "operator_mwh": 11266,
+      "p10": 5500.099396333905,
+      "p50": 8657.565288212454,
+      "p90": 14717.359857827336
+    },
+    {
+      "timestamp": "2025-07-01T23:00:00+00:00",
+      "actual_mwh": 9847.07,
+      "operator_mwh": 12496.75,
+      "p10": 6373.262308897857,
+      "p50": 9238.886269752897,
+      "p90": 11468.493272065347
+    }
+  ],
+  "status": "public_data_experiment",
+  "weather_model": "icon_eu",
+  "lead_hours": 24,
+  "periods": {
+    "train": "Oct 2024–Apr 2025",
+    "validation": "May–Jun 2025",
+    "test": "Jul–Sep 2025"
+  },
+  "sites": {
+    "north": [
+      53.55,
+      9.99
+    ],
+    "east": [
+      52.52,
+      13.405
+    ],
+    "central": [
+      51.31,
+      9.49
+    ]
+  },
+  "input_sha256": "1c6d99bac2b8c97931e6c2005faf8f290631bc1cab86aa6d1b7f1deaa17099c7",
+  "limitations": [
+    "Fixed 24-hour archive offset, not verified release timestamps of individual runs; operator forecast vintage unknown.",
+    "Three geographic proxy points, not capacity-weighted national weather or asset-level forecasts.",
+    "One-year pilot, not two years. Noncommercial API use; confirm licensing before commercial deployment.",
+    "Historical illustrative penalty costs, not actual financial savings."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547271499",
+  "commit": "ac294ece4cea9e3e576ec213a33985ef52017518",
+  "weather_counts": {
+    "north": 8760,
+    "east": 8760,
+    "central": 8760
+  }
+}

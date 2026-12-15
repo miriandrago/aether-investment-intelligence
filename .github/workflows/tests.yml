@@ -493,3 +493,20 @@ jobs:
         with:
           name: recent-da-report
           path: recent-da-report.json
+  october-recent-da:
+    if: contains(github.event.head_commit.message, '[october-recent-da]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scikit-learn>=1.5,<2' 'xgboost>=2.1,<4'
+      - run: python october_recent_da.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: october-recent-da-report
+          path: october-recent-da-report.json

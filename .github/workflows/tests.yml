@@ -11,8 +11,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v
-      - run: python -m py_compile app.py aether.py
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -v
+      - run: python -m py_compile app.py aether.py copilot.py api.py evaluate.py
+      - run: python evaluate.py > evaluation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: development-evaluation
+          path: evaluation.json
   historical-smoke:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -22,8 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python aether.py --start 2024-12-09 --end 2024-12-16 --output report.json
-      - run: |
-          python -c "import json; r=json.load(open('report.json')); assert r['status']=='investigated',r; print(r['event_utc'],r['evidence']['price'])"
+      - run: python -c "import json; r=json.load(open('report.json')); assert r['status']=='investigated',r"
       - uses: actions/upload-artifact@v4
         with:
           name: historical-investigation

@@ -137,6 +137,20 @@ The modeled 0.1% national share is hypothetical. The quarter has already been in
 
 Reproduce with the optional model dependencies: `python german_settlement.py`. The original public demo and commercial launch plan remain unchanged.
 
+### Integrated forecast-to-finance stress API
+
+`POST /energy-risk/forecast-stress` (authenticated, experimental) combines conditional XGBoost inference and the existing financial settlement engine for 1–24 consecutive hourly targets. It validates six wind inputs and a nominal 24-hour forecast offset per hour, plus four signed day-ahead and four signed imbalance prices (EUR/MWh). It loads each owner-provisioned model once per batch and verifies hashes before inference. Nonfinite raw predictions fail closed.
+
+Example request (assumed inputs, not a live forecast):
+
+```json
+{"hours":[{"target_utc":"2025-05-01T12:00:00Z","reference_utc":"2025-04-30T12:00:00Z","winds_ms":[8,5,7,4,6,3],"operator_mwh":12000,"day_ahead_prices":[80,80,80,80],"imbalance_prices":[200,200,200,200]}],"national_share":0.001,"contract":"baseload","contract_mw":10,"ppa_price":80}
+```
+
+The response compares operator, P20 and P50 commitments under P10, P50 and P90 generation stress paths; it reports contract, day-ahead and imbalance cash-flow legs and shortfall/surplus energy. These paths apply marginal quantiles simultaneously, not a joint probabilistic simulation, so do not call them portfolio VaR, expected shortfall, expected revenue or guaranteed savings. Prices are supplied by the caller; no current forecasts, trading, operational approval or asset-specific model is provided. The API is local and disabled until a model package is provisioned. This endpoint does not replace the observed-price development backtest.
+
+The October reBAP source uses explicit A/B repeated-hour labels; the parser now checks these against the UTC-derived fold. A synthetic source-format regression test rejects a wrong fold. The first historical-price job failed on this label, not on a financial model result. [Corrected settlement run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49557227375) · [Export/API run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49557092647). Both external runs remain pending verification at this revision.
+
 ## Explore the workspace
 
 ```bash

@@ -357,3 +357,20 @@ jobs:
           path: |
             market-risk-report.json
             market-predictions.npz
+  joint-risk:
+    if: contains(github.event.head_commit.message, '[joint-risk]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scikit-learn>=1.5,<2' 'xgboost>=2.1,<4'
+      - run: python joint_risk.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: joint-risk-report
+          path: joint-risk-report.json

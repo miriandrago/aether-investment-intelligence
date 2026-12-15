@@ -1,0 +1,38 @@
+{
+  "days": 89,
+  "min_templates": 30,
+  "max_templates": 60,
+  "scores": {
+    "hybrid_coupled": {
+      "cash_flow_crps_eur": 7776.240449389878,
+      "coverage": 0.6404494382022472,
+      "width_eur": 26026.576463346297,
+      "median_absolute_error_eur": 10400.162916179586
+    },
+    "hybrid_independent": {
+      "cash_flow_crps_eur": 7816.788938890537,
+      "coverage": 0.6292134831460674,
+      "width_eur": 25573.256100068753,
+      "median_absolute_error_eur": 10501.225831972128
+    },
+    "conventional_coupled": {
+      "cash_flow_crps_eur": 8368.674117520985,
+      "coverage": 0.7640449438202247,
+      "width_eur": 32703.04048834615,
+      "median_absolute_error_eur": 11276.271853667555
+    }
+  },
+  "status": "post_holdout_joint_scenario_development",
+  "period": "Q1 2026",
+  "training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "wind_input_sha256": "607d106a594dd885edd82ed93bf1d7c4fc460620f00bd4f7e70a88d551c8870a",
+  "market_input_sha256": "936594131e6b888b6b1fb7248a61e35e1bb3fe24faef713e62cbf8b813edb961",
+  "limitations": [
+    "Previously inspected period; no independent confirmation.",
+    "Empirical rank templates of historical raw prices and generation residuals, not out-of-fold price residuals; seasonal changes and dependence drift untested.",
+    "Flat tails outside P10/P90 truncate extremes; no calibrated VaR or ES.",
+    "45-day assumed final reBAP publication lag and nominal D-1 feature cutoff; vintage and market gate not verified.",
+    "Synthetic national share; identical operator nomination to isolate distribution quality. No fee, contract, trading or financial superiority claim."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49569278116"
+}

@@ -1,0 +1,30 @@
+name: Aether tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python -m py_compile app.py aether.py
+  historical-smoke:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python aether.py --start 2024-12-09 --end 2024-12-16 --output report.json
+      - run: |
+          python -c "import json; r=json.load(open('report.json')); assert r['status']=='investigated',r; print(r['event_utc'],r['evidence']['price'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-investigation
+          path: report.json

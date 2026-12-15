@@ -9,6 +9,7 @@ import collections, datetime as dt, hashlib, json, math
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from paired_day_diagnostics import paired_day_diagnostics
 from uk_source_audit import get_json, timestamp, start_time, NESO, ELEXON, RESOURCE, UK, UTC
 
 PERIODS=(13,37)
@@ -104,7 +105,16 @@ def evaluate(df):
         return {"mae_mw":float(np.mean(abs(med-y))),"capacity_normalized_mae":float(np.mean(abs(med-y)/cap)),
             "coverage":float(np.mean((y>=lo)&(y<=hi))),"lower_miss":float(np.mean(y<lo)),"upper_miss":float(np.mean(y>hi)),
             "width_mw":float(np.mean(hi-lo)),"interval_score_mw":float(np.mean(hi-lo+10*(np.maximum(lo-y,0)+np.maximum(y-hi,0))))}
-    return {"train_rows":len(train),"calibration_rows":len(cal),"test_rows":len(test),
+    def interval_loss(x):
+        lo,_,hi=x.T
+        return hi-lo+10*(np.maximum(lo-y,0)+np.maximum(y-hi,0))
+    day=test.date.to_numpy()
+    paired={
+        "ml_mae_vs_official":paired_day_diagnostics(day,abs(pred-y),abs(ml[:,1]-y)),
+        "ml_mae_vs_conventional":paired_day_diagnostics(day,abs(conv[:,1]-y),abs(ml[:,1]-y)),
+        "ml_calibrated_interval_vs_conventional":paired_day_diagnostics(day,interval_loss(convcal),interval_loss(calibrated)),
+    }
+    return {"paired_day_diagnostics":paired,"train_rows":len(train),"calibration_rows":len(cal),"test_rows":len(test),
         "train_days":train.date.nunique().item() if hasattr(train.date.nunique(),"item") else train.date.nunique(),
         "calibration_days":int(cal.date.nunique()),"test_days":int(test.date.nunique()),"test_units":int(test.unit.nunique()),
         "official_forecast":{"mae_mw":float(np.mean(abs(pred-y))),"capacity_normalized_mae":float(np.mean(abs(pred-y)/cap))},

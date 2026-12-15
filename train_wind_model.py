@@ -2,12 +2,12 @@
 import json,hashlib
 from pathlib import Path
 import numpy as np
-from xgboost import XGBRegressor
 from aether import SMARD,timestamp
 from weather_risk import START,TRAIN_END,WINDOWS,weather_archive,joined_rows,HOUR
 from wind_inference import FEATURES,FILES,LEVELS,predict
 
 def train_export(rows,directory):
+    from xgboost import XGBRegressor
     train=[r for r in rows if timestamp(START)<=r[0]<timestamp(TRAIN_END)-48*HOUR]
     if len(train)<4500: raise ValueError("Insufficient training rows")
     x=np.array([r[1]+[r[3]] for r in train])

@@ -38,4 +38,32 @@ class PublicWorkspaceTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertIsNone(app.session_state["workspace"]["review"])
         self.assertEqual(app.session_state["workspace"]["report"]["answer_status"],"insufficient_evidence")
+class HostedModelTests(unittest.TestCase):
+    def test_remote_synthesis_uses_fixed_endpoint_and_validates_citations(self):
+        import httpx,json
+        from hosted_model import synthesize,RequestBudget,authorize
+        saved=research("AI oversight and transparency",ASSUMPTIONS)
+        citation=saved["report"]["claims"][0]["citation"]
+        def response(req):
+            self.assertEqual(str(req.url),"https://api.groq.com/openai/v1/chat/completions")
+            self.assertEqual(req.headers["authorization"],"Bearer test-key")
+            body=json.loads(req.content)
+            self.assertNotIn("test-key",json.dumps(body))
+            return httpx.Response(200,json={"choices":[{"finish_reason":"stop","message":{"content":json.dumps({"statements":[{"text":"Example supported draft","citations":[citation]}]})}}]})
+        budget=RequestBudget(limit=1)
+        result=synthesize(saved,"test-key","test-model",budget,httpx.MockTransport(response))
+        self.assertEqual(result["report"]["generation"],"remote_groq_synthesis")
+        self.assertIsNone(result["review"])
+        self.assertNotEqual(result["report_hash"],saved["report_hash"])
+        self.assertNotIn("test-key",json.dumps(result))
+        with self.assertRaises(ValueError): synthesize(saved,"test-key","test-model",budget,httpx.MockTransport(response))
+        self.assertFalse(authorize("wrong","long-demo-secret"))
+        self.assertTrue(authorize("long-demo-secret","long-demo-secret"))
+    def test_rejects_invented_citations(self):
+        import httpx,json
+        from hosted_model import synthesize,RequestBudget
+        saved=research("AI oversight and transparency",ASSUMPTIONS)
+        def response(req):
+            return httpx.Response(200,json={"choices":[{"finish_reason":"stop","message":{"content":json.dumps({"statements":[{"text":"Bad","citations":["FAKE"]}]})}}]})
+        with self.assertRaises(ValueError): synthesize(saved,"test-key","test-model",RequestBudget(),httpx.MockTransport(response))
 if __name__=="__main__": unittest.main()

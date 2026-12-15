@@ -43,15 +43,17 @@ def audit(paths):
                 info.update({"dimensions":dict(ds.sizes),
                     "variables":{k:{"dims":list(v.dims),"units":str(v.attrs.get("units","")),"dtype":str(v.dtype)} for k,v in ds.data_vars.items()},
                     "coordinates":{k:{"dims":list(v.dims),"dtype":str(v.dtype),"first":str(v.values.flat[0]),"last":str(v.values.flat[-1])} for k,v in ds.coords.items()}})
-                for col in ("ref_datetime","valid_datetime"):
-                    if col not in ds.coords: raise ValueError("Missing forecast time coordinate: "+col)
+                # NetCDF files can store reference time as a scalar/data variable rather than a coordinate.
+                info["datetime_candidates"]={k:{"dims":list(v.dims),"dtype":str(v.dtype),"first":str(v.values.flat[0]),"last":str(v.values.flat[-1])} for k,v in ds.variables.items() if "time" in k.lower() or "date" in k.lower() or "step" in k.lower()}
+                info["timing_schema_verified"]=all(col in ds.variables for col in ("ref_datetime","valid_datetime"))
+                print("NETCDF_SCHEMA="+json.dumps({"file":name,"dimensions":info["dimensions"],"datetime_candidates":info["datetime_candidates"]}),flush=True)
         else:
             df=pd.read_csv(path)
             info.update({"rows":len(df),"columns":list(df.columns),"first_row":{k:str(v) for k,v in df.iloc[0].items()},"last_row":{k:str(v) for k,v in df.iloc[-1].items()},"missing":{k:int(v) for k,v in df.isna().sum().items()}})
         results[name]=info
     return {"status":"source_audit_only","record":RECORD,"citation":"Browell (2025), Hybrid Energy Forecasting and Trading Competition Data, doi:10.5281/zenodo.13950764",
             "scope":"Hornsea 1 UK wind, two nonoverlapping forecast archive windows; independent of Germany",
-            "files":results,"limitations":["No model trained or economic result claimed by this audit.","Use only forecast runs issued before the decision cutoff; verify generation and price units in competition documentation.","Check data and underlying provider license before commercial reuse."]}
+            "files":results,"limitations":["Schema discovery only; if timing_schema_verified is false, inspect aliases/dimensions before any model training. No economic result claimed.","Use only forecast runs issued before the decision cutoff; verify generation and price units in competition documentation.","Check data and underlying provider license before commercial reuse."]}
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--directory",default="heft-data")

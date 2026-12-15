@@ -50,7 +50,19 @@ def interval_metrics(lo,hi,y):
     return {"coverage":float(lo<=y<=hi),"width":float(hi-lo),
             "interval_score":float(hi-lo+2/ALPHA*(max(lo-y,0)+max(y-hi,0)))}
 
-def evaluate(df):
+def tail_scores(lo,hi,y):
+    """Separate lower and upper misses; expanding only, never shrinking."""
+    return max(float(lo-y),0.),max(float(y-hi),0.)
+
+def asymmetric_bounds(lo,hi,lower,upper,maximum):
+    l,_=bounds(lo,hi,lower,maximum)
+    _,u=bounds(lo,hi,upper,maximum)
+    return l,u
+
+def tail_metrics(lo,hi,y):
+    return {"lower_miss":float(y<lo),"upper_miss":float(y>hi)}
+
+def evaluate(df, directional=False):
     from sklearn.isotonic import IsotonicRegression
     from sklearn.ensemble import HistGradientBoostingRegressor
     train_days,warm_days,cal_days,dev_days=split(common_days(df))
@@ -64,7 +76,7 @@ def evaluate(df):
             c=curve.predict(p.speed100)
             return c,np.clip(c+model.predict(p[FEATURES]),0,1)
         scale=np.maximum(np.std([descriptor(p) for _,p in train.groupby("day")],axis=0),[.5,.3,.05,.5,.5])
-        history=[]; scores={}; rows=[]
+        history=[]; scores={}; tail_history={}; rows=[]
         for day,p in g[g.day.isin(warm_days+cal_days+dev_days)].groupby("day"):
             c,h=med(p); y=p.TARGETVAR.to_numpy(); desc=descriptor(p)
             if day not in warm_days:
@@ -88,6 +100,19 @@ def evaluate(df):
                             raw=interval_metrics(lo,hi,truth)
                             adj=interval_metrics(l,u,truth)
                             row[name+"."+metric]={**{"raw_"+k:v for k,v in raw.items()},**{"calibrated_"+k:v for k,v in adj.items()},"raw_crps":weighted_score(sample,truth,ww)["crps"],"correction":q}
+                        if directional:
+                            tails=tail_history.setdefault(key,[])
+                            if day in dev_days:
+                                recent=eligible(tails,day,60)
+                                lower=adjustment([r[1] for r in recent],ALPHA/2)
+                                upper=adjustment([r[2] for r in recent],ALPHA/2)
+                                al,au=asymmetric_bounds(lo,hi,lower,upper,METRICS[metric])
+                                dst=row[name+"."+metric]
+                                for prefix,low,high in [("raw",lo,hi),("calibrated",l,u),("directional",al,au)]:
+                                    dst.update({prefix+"_"+k:v for k,v in tail_metrics(low,high,truth).items()})
+                                dst.update({"directional_"+k:v for k,v in interval_metrics(al,au,truth).items()})
+                                dst.update({"lower_correction":lower,"upper_correction":upper})
+                            tails.append((day,*tail_scores(lo,hi,truth)))
                         record.append((day,conformity(lo,hi,truth)))
                 if day in dev_days:rows.append(row)
             history.append((day,desc,y-c,y-h))
@@ -98,8 +123,15 @@ def evaluate(df):
     return {"status":"retrospective_development_only","nominal_coverage":1-ALPHA,"training_days":len(train_days),"warmup_days":len(warm_days),"calibration_days":len(cal_days),"development_days":len(dev_days),"excluded_final_days":150,"development_start":str(dev_days[0]),"development_end":str(dev_days[-1]),"zones":len(result),"aggregate":aggregate,"zone_scores":result,"limitations":["Earlier data were used to fit the previous benchmark; not independent evidence.","Rolling calibration uses only scores at least eight calendar days old. Time dependence means no guaranteed nominal coverage.","Marginal intervals only; scenarios and CRPS are unchanged. No joint risk or financial claim.","Normalized power and unverified forecast issue times; commercial data rights unresolved."]}
 
 def main():
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--directional",action="store_true")
+    args=parser.parse_args()
     raw,_=task15_tables(acquire(Path("gefcom2014.zip")))
-    r=evaluate(prepare(raw))
-    Path("gefcom-calibration-report.json").write_text(json.dumps(r,indent=2,allow_nan=False))
-    print("GEFCOM_CAL="+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
+    r=evaluate(prepare(raw),directional=args.directional)
+    if args.directional:
+        r["method"]="separate rolling nonnegative lower/upper miss scores, alpha/2 per tail"
+        r["limitations"].append("Directional comparison on reused development period only; no guaranteed tail coverage.")
+    Path("gefcom-directional-report.json" if args.directional else "gefcom-calibration-report.json").write_text(json.dumps(r,indent=2,allow_nan=False))
+    print(("GEFCOM_DIRECTIONAL=" if args.directional else "GEFCOM_CAL=")+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
 if __name__=="__main__":main()

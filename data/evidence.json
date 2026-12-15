@@ -70,5 +70,68 @@
     "quote": "€936.28/MWh",
     "summary": "On 12 December 2024, 17:00–18:00 CET, the reported peak wholesale electricity price was EUR 936.28/MWh, consumption 66.8 GWh and combined wind and solar output 1.4 GWh. Association is not proof of causality.",
     "tags": "SMARD December 2024 electricity price peak wind solar generation demand energy Germany"
+  },
+  {
+    "id": "ECB-GUIDE-4",
+    "title": "ECB — climate risk appetite",
+    "locator": "Guide on climate-related and environmental risks, November 2020, Box 1, expectation 4, p. 4",
+    "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.202011finalguideonclimate-relatedandenvironmentalrisks~58213f6564.en.pdf#page=5",
+    "quote": "explicitly include climate-related and environmental risks",
+    "summary": "The 2020 guide expects banks within its supervisory scope to incorporate climate and environmental risk in their risk appetite framework.",
+    "tags": "ECB bank supervision climate risk appetite limits governance"
+  },
+  {
+    "id": "ECB-GUIDE-7",
+    "title": "ECB — existing risk categories",
+    "locator": "2020 guide, Box 1, expectation 7, p. 4",
+    "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.202011finalguideonclimate-relatedandenvironmentalrisks~58213f6564.en.pdf#page=5",
+    "quote": "drivers of existing risk categories",
+    "summary": "The guide describes climate and environmental factors as sources of existing risks and expects in-scope banks to manage, monitor and mitigate them over relevant horizons.",
+    "tags": "ECB banks risk management taxonomy capital adequacy monitoring"
+  },
+  {
+    "id": "ECB-GUIDE-10",
+    "title": "ECB — market risk and investments",
+    "locator": "2020 guide, Box 1, expectation 10, p. 4",
+    "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.202011finalguideonclimate-relatedandenvironmentalrisks~58213f6564.en.pdf#page=5",
+    "quote": "current market risk positions and future investments",
+    "summary": "The ECB expects banks within its scope to monitor how climate and environmental factors affect market exposures and future investments, including through stress tests.",
+    "tags": "ECB bank market risk investment monitoring climate stress testing"
+  },
+  {
+    "id": "ECB-GUIDE-11",
+    "title": "ECB — scenario analysis",
+    "locator": "2020 guide, Box 1, expectation 11, p. 5",
+    "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.202011finalguideonclimate-relatedandenvironmentalrisks~58213f6564.en.pdf#page=6",
+    "quote": "baseline and adverse scenarios",
+    "summary": "Banks with material climate and environmental risks should evaluate their stress-testing design to reflect such risks in reference and unfavorable cases.",
+    "tags": "ECB bank climate scenario analysis adverse scenarios stress testing"
+  },
+  {
+    "id": "BAFIN-2025-CLIMATE",
+    "title": "BaFin — quantitative climate risk management",
+    "locator": "Annual Report 2025, Risks, trends and strategic topics, climate and environmental risk discussion",
+    "url": "https://bafin.de/EN/die-bafin/publikationen-daten/jahresbericht/jahresbericht-2025/schlaglichter-aufsicht/schlaglicher-aufsicht_node_en.html",
+    "quote": "measure them quantitatively",
+    "summary": "BaFin's 2025 report describes its expectation that banks and insurers assess the economic implications of climate and environmental risk using quantitative methods and relevant data.",
+    "tags": "BaFin Germany bank insurance climate sustainability quantitative risk data"
+  },
+  {
+    "id": "BAFIN-2025-INSPECTIONS",
+    "title": "BaFin — sustainability risk supervision",
+    "locator": "Annual Report 2025, sustainability in the MaRisk section",
+    "url": "https://bafin.de/EN/die-bafin/publikationen-daten/jahresbericht/jahresbericht-2025/schlaglichter-aufsicht/schlaglicher-aufsicht_node_en.html",
+    "quote": "79 findings relating to sustainability risks",
+    "summary": "BaFin reports 96 institutions assessed in 2025 under MaRisk and 79 sustainability-related supervisory findings. These historical figures are not evidence of Aether performance.",
+    "tags": "BaFin MaRisk ESG sustainability inspections Germany supervision 2025"
+  },
+  {
+    "id": "BAFIN-2025-FUNDS",
+    "title": "BaFin — sustainability disclosures",
+    "locator": "Annual Report 2025, sustainable finance discussion",
+    "url": "https://bafin.de/EN/die-bafin/publikationen-daten/jahresbericht/jahresbericht-2025/schlaglichter-aufsicht/schlaglicher-aufsicht_node_en.html",
+    "quote": "assess how companies were complying",
+    "summary": "BaFin reports that its 2025 spot checks examined sustainability disclosure requirements and fund-name guidance. This is a historical supervisory account, not an applicability determination.",
+    "tags": "BaFin SFDR ESG fund names asset management sustainability disclosures"
   }
 ]

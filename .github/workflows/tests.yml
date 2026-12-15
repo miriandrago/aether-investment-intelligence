@@ -459,3 +459,20 @@ jobs:
         with:
           name: contract-exposure-report
           path: contract-exposure-report.json
+  joint-export:
+    if: contains(github.event.head_commit.message, '[joint-export]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt 'scikit-learn>=1.5,<2' 'xgboost>=2.1,<4'
+      - run: python train_joint_model.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: joint-export-report
+          path: joint-export-report.json

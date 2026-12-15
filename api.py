@@ -119,3 +119,29 @@ def forecast_stress(req:ForecastStressRequest):
         return scenario(hours,predictions,*args)
     except Exception:
         raise HTTPException(503,"Experimental wind model or scenario unavailable")
+
+
+class JointScenario(BaseModel):
+    generation_mwh:list[float]=Field(min_length=96,max_length=96)
+    day_ahead_eur_mwh:list[float]=Field(min_length=96,max_length=96)
+    surplus_eur_mwh:list[float]=Field(min_length=96,max_length=96)
+    shortfall_eur_mwh:list[float]=Field(min_length=96,max_length=96)
+class ContractAlternative(BaseModel):
+    contract_mw:float=Field(ge=0,le=1000)
+    ppa_price:float=Field(ge=-100000,le=100000)
+class JointContractRequest(BaseModel):
+    day_start_utc:str=Field(max_length=40)
+    nomination_mwh:list[float]=Field(min_length=96,max_length=96)
+    scenarios:list[JointScenario]=Field(min_length=20,max_length=120)
+    contracts:list[ContractAlternative]=Field(min_length=1,max_length=8)
+    cash_floor_eur:float=Field(default=0,ge=-1e9,le=1e9)
+@app.post("/energy-risk/joint-contract-risk",dependencies=[Depends(auth)])
+def joint_contract_risk(req:JointContractRequest):
+    from joint_contract_risk import compare_contracts
+    from financial_risk import time_of
+    try:
+        start=time_of(req.day_start_utc)
+        if start.hour or start.minute:raise ValueError("Require UTC day starting at 00:00")
+        paths=tuple([getattr(s,k) for s in req.scenarios] for k in ("generation_mwh","day_ahead_eur_mwh","surplus_eur_mwh","shortfall_eur_mwh"))
+        return {"day_start_utc":start.isoformat(),**compare_contracts(paths,req.nomination_mwh,[c.model_dump() for c in req.contracts],req.cash_floor_eur)}
+    except ValueError as exc:raise HTTPException(422,str(exc))

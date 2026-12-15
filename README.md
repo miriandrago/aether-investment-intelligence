@@ -84,7 +84,7 @@ Real Chromium screenshots are available as the `browser-screenshots` artifact in
 
 ## Public demonstration — hosted on Streamlit Community Cloud
 
-`streamlit run demo.py` launches a restricted, stateless demo with predefined questions and editable synthetic scenarios, no live APIs or model calls, no database and no credentials. It also displays an explicitly labeled model response recorded from successful CI. [Open the hosted demonstration](https://aether-investment-intelligence.streamlit.app/). To reproduce locally, use `demo.py`. The full workspace `app.py` is for local use only. The public demo deliberately does not accept private information or expose an unauthenticated research API.
+`streamlit run demo.py` launches a restricted, session-scoped investment research terminal. It opens with a historical market reference case and a synthetic 85 MW renewable portfolio, provides editable price and output assumptions, asset-level comparisons, price/wind sensitivity, live deterministic LangGraph tool traces, source-linked evidence, and a session-only human review gate with Markdown/JSON export. It uses predefined questions, no live market APIs or model calls, no database and no credentials. It also displays an explicitly labeled model response recorded from successful CI. [Open the hosted demonstration](https://aether-investment-intelligence.streamlit.app/). To reproduce locally, use `demo.py`. The full workspace `app.py` is for local use only. The public demo deliberately does not accept private information or expose an unauthenticated research API. Approval in the demo is anonymous and session-scoped; it is not institutional authorization.
 
 ## Research export
 

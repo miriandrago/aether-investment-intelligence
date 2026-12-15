@@ -1,0 +1,74 @@
+[
+  {
+    "id": "AI-14",
+    "title": "EU AI Act — human oversight",
+    "locator": "Regulation (EU) 2024/1689, Article 14(1), original 2024 text",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+    "quote": "they can be effectively overseen by natural persons during the period in which they are in use",
+    "summary": "Article 14 concerns human oversight of high-risk AI systems. Applicability depends on the system's classification.",
+    "tags": "human review approval oversight high-risk AI Act"
+  },
+  {
+    "id": "AI-13",
+    "title": "EU AI Act — transparency",
+    "locator": "Regulation (EU) 2024/1689, Article 13(1), original 2024 text",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+    "quote": "interpret a system’s output and use it appropriately",
+    "summary": "Article 13 addresses transparency and information for deployers of high-risk AI systems.",
+    "tags": "transparency explainability limitations high-risk AI Act"
+  },
+  {
+    "id": "AI-4",
+    "title": "EU AI Act — AI literacy",
+    "locator": "Regulation (EU) 2024/1689, Article 4, original 2024 text",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+    "quote": "a sufficient level of AI literacy",
+    "summary": "The original Article 4 addresses AI literacy of staff and persons operating AI systems. Consult the current consolidated text for legal decisions.",
+    "tags": "training staff AI literacy education"
+  },
+  {
+    "id": "DORA-5",
+    "title": "DORA — ICT governance",
+    "locator": "Regulation (EU) 2022/2554, Article 5(1)",
+    "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng",
+    "quote": "an internal governance and control framework",
+    "summary": "DORA sets ICT risk governance requirements for financial entities within its scope.",
+    "tags": "DORA digital operational resilience ICT cybersecurity governance financial entities"
+  },
+  {
+    "id": "DORA-6",
+    "title": "DORA — ICT risk management",
+    "locator": "Regulation (EU) 2022/2554, Article 6(2)",
+    "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng",
+    "quote": "strategies, policies, procedures, ICT protocols and tools",
+    "summary": "The ICT risk management framework covers protections for information and ICT assets.",
+    "tags": "DORA risk management framework ICT assets protection"
+  },
+  {
+    "id": "ECB-2023",
+    "title": "ECB — climate and environmental risk expectations",
+    "locator": "ECB speech, 27 March 2023, discussion of the 2020 supervisory guide",
+    "url": "https://www.ecb.europa.eu/press/key/date/2023/html/ecb.sp230327~595cc102da.en.html",
+    "quote": "13 supervisory expectations",
+    "summary": "The ECB discusses integration of climate and environmental risks into supervised banks' strategy, governance and risk appetite. This is not a universal asset-manager obligation.",
+    "tags": "ECB banks climate environmental risk supervision strategy portfolio"
+  },
+  {
+    "id": "BAFIN-2025",
+    "title": "BaFin — DORA incident reporting",
+    "locator": "BaFin annual report 2025, risks and strategic topics",
+    "url": "https://bafin.de/EN/die-bafin/publikationen-daten/jahresbericht/jahresbericht-2025/schlaglichter-aufsicht/schlaglicher-aufsicht_node_en.html",
+    "quote": "central reporting hub for the German financial sector",
+    "summary": "BaFin describes its role in reporting serious ICT incidents in Germany following DORA's application on 17 January 2025.",
+    "tags": "BaFin DORA incident reporting Germany digital resilience"
+  },
+  {
+    "id": "SMARD-2024",
+    "title": "SMARD — German electricity market annual review",
+    "locator": "Evaluation of last year, 2024, 12 December price peak",
+    "url": "https://www.smard.de/page/en/topic-article/213922/215704/evaluation-of-last-year",
+    "quote": "€936.28/MWh",
+    "summary": "On 12 December 2024, 17:00–18:00 CET, the reported peak wholesale electricity price was EUR 936.28/MWh, consumption 66.8 GWh and combined wind and solar output 1.4 GWh. Association is not proof of causality.",
+    "tags": "SMARD December 2024 electricity price peak wind solar generation demand energy Germany"
+  }
+]

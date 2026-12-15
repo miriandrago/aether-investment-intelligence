@@ -1,0 +1,19 @@
+{
+  "question": "What role does human oversight play in high-risk AI?",
+  "model": "qwen2.5:3b",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "answer": "Human oversight can be effectively applied to high-risk AI systems during their use period.",
+  "citations": [
+    "AI-14"
+  ],
+  "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+  "locator": "Article 14(1), original 2024 text",
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49526360496",
+  "commit": "487809550e328921b4410fa23b47efed361eaaa5",
+  "out_of_domain": {
+    "question": "What is the orbital period of Neptune?",
+    "answer_status": "insufficient_evidence",
+    "draft": []
+  },
+  "note": "Transcribed from the successful GitHub Actions real-model smoke log. One supported case and one abstention; this is not an independent accuracy benchmark."
+}

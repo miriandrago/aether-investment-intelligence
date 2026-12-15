@@ -45,7 +45,7 @@ def conditional_mean(ratio,values,target,min_count=100):
         out[tb==k]=v[abs(b-k)<=radius].mean()
     return out
 
-def evaluate(df):
+def evaluate(df, coherent=False):
     from sklearn.ensemble import HistGradientBoostingClassifier,HistGradientBoostingRegressor
     from sklearn.linear_model import LogisticRegression,Ridge
     from sklearn.pipeline import make_pipeline
@@ -101,9 +101,17 @@ def evaluate(df):
                 a,b=losses[base+"_"+mode],losses["ml_"+mode]
                 pairs[base+"_"+mode]={"brier":paired_day_diagnostics(days,a[0],b[0]),"shortfall_mse":paired_day_diagnostics(days,a[1],b[1])}
         out[str(threshold)]={"scores":scores,"paired":pairs}
-    return {"train_rows":len(train),"calibration_rows":len(cal),"test_rows":len(test),"test_units":int(test.unit.nunique()),"test_dates":sorted(test.date.unique().tolist()),"contracts":out}
+    result={"train_rows":len(train),"calibration_rows":len(cal),"test_rows":len(test),"test_units":int(test.unit.nunique()),"test_dates":sorted(test.date.unique().tolist()),"contracts":out}
+    if coherent:
+        from coherent_exposure import evaluate_coherent
+        result["coherent"]=evaluate_coherent(train,cal,test)
+    return result
 
 def main():
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--coherent",action="store_true")
+    args=parser.parse_args()
     slots=schedule();df,audit=acquire_pilot(slots)
     r={"status":"fresh_date_retrospective_fixed_position_risk","scheduled_slots":len(slots),"joined_rows":len(df),"audit":audit,
        "limitations":["New Fridays disjoint from earlier Wednesday pilots; same market and overlapping assets. Schedule truncated at Oct 24 based on observed RF availability.",
@@ -113,9 +121,9 @@ def main():
     try:
         if len(audit)!=len(slots) or any(x.get("joined",0)==0 for x in audit):raise ValueError("Incomplete Friday schedule")
         r["input_sha256"]=hashlib.sha256(df.to_csv(index=False).encode()).hexdigest()
-        r["evaluation"]=evaluate(df)
+        r["evaluation"]=evaluate(df,coherent=args.coherent)
     except Exception as exc:r["evaluation_error"]=str(exc)
-    Path("uk-fixed-position-risk.json").write_text(json.dumps(r,indent=2,allow_nan=False))
-    print("UK_FIXED_RISK="+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
+    Path("uk-coherent-exposure.json" if args.coherent else "uk-fixed-position-risk.json").write_text(json.dumps(r,indent=2,allow_nan=False))
+    print(("UK_COHERENT=" if args.coherent else "UK_FIXED_RISK=")+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
     if "evaluation_error" in r:raise SystemExit("Fixed-position risk benchmark blocked")
 if __name__=="__main__":main()

@@ -188,3 +188,20 @@ jobs:
         with:
           name: heft-wind-report
           path: heft-wind-report.json
+  confirmatory-weather:
+    if: contains(github.event.head_commit.message, '[confirm-weather]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scikit-learn>=1.5,<2' 'lightgbm>=4.5,<5' 'xgboost>=2.1,<4'
+      - run: python confirmatory_weather.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: confirmatory-weather-report
+          path: confirmatory-weather-report.json

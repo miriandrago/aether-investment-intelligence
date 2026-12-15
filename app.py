@@ -1,75 +1,111 @@
-"""Aether research workspace. Run with: streamlit run app.py"""
-import datetime as dt
+"""Aether Investment Intelligence — local research workspace."""
 import json
+import datetime as dt
 import pandas as pd
 import streamlit as st
-from aether import SMARD, investigate, timestamp
+from copilot import run, Store, ASSETS
+from evaluate import evaluate
 
-st.set_page_config(page_title="Aether | Energy Investment Intelligence", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="Aether | Investment Intelligence",layout="wide",page_icon="◇")
 st.title("AETHER")
-st.caption("ENERGY MARKET INTELLIGENCE / EVIDENCE-FIRST AI INVESTIGATION")
-st.write("Investigate unusual German electricity prices, compare market evidence and examine illustrative revenue sensitivity.")
-mode = st.sidebar.radio("Workspace", ["Historical reference case", "Run investigation"])
-st.sidebar.caption("Research prototype • No trading or investment recommendations")
-
-if mode == "Historical reference case":
-    st.subheader("12 December 2024 | German electricity price peak")
-    st.info("Published reference facts from the German regulator. These are not results generated or validated by Aether.")
-    a,b,c = st.columns(3)
-    a.metric("Day-ahead price", "€936.28/MWh")
-    b.metric("Wind + solar generation", "1.4 GWh")
-    c.metric("Electricity consumption", "66.8 GWh")
-    st.caption("17:00–18:00 CET (16:00–17:00 UTC). Source: Bundesnetzagentur, SMARD, Evaluation of last year.")
-    st.markdown("[Official historical account](https://www.smard.de/page/en/topic-article/213922/215704/evaluation-of-last-year) · [Regulatory investigation](https://www.smard.de/en/study-of-electricity-price-peaks-completed-218346)")
-    st.subheader("Reference asset sensitivity")
-    mw = st.slider("Reference capacity (MW)", 1, 100, 10)
-    cf = st.slider("Assumed capacity factor (%)", 0, 100, 30)
-    energy = mw * cf / 100
-    st.metric("Illustrative one-hour gross spot revenue", f"€{energy*936.28:,.2f}")
-    st.caption("Hypothetical asset, not observed generation, profit or realized investment returns. Excludes hedges, costs, balancing and contracts.")
-    st.write("Choose Run investigation to ask the agent to retrieve historical series and independently examine the event.")
+st.caption("INVESTMENT INTELLIGENCE / CLIMATE · ENERGY · REGULATORY RISK")
+st.info("Research prototype • Public evidence + synthetic portfolio • No trading or investment recommendations")
+mode=st.sidebar.radio("Workspace",["Research copilot","Historical case","Evaluation & architecture"])
+st.sidebar.caption("Local model optional. No credentials needed for extractive mode.")
+if mode=="Historical case":
+    st.header("German electricity price spike | 12 December 2024")
+    st.caption("Published regulator observations, not independently reproduced by the agent.")
+    a,b,c=st.columns(3)
+    a.metric("Day-ahead price","€936.28/MWh")
+    b.metric("Wind + solar","1.4 GWh")
+    c.metric("Consumption","66.8 GWh")
+    st.markdown("[SMARD annual review](https://www.smard.de/page/en/topic-article/213922/215704/evaluation-of-last-year)")
+    st.write("17:00–18:00 CET. Low generation and high demand are contextual evidence, not sufficient causal proof.")
+    st.dataframe(pd.DataFrame(ASSETS),hide_index=True)
+elif mode=="Evaluation & architecture":
+    st.header("Development evaluation")
+    st.caption("Small manually authored development set; lexical retrieval and abstention, not independent LLM performance.")
+    if st.button("Run development benchmark"):
+        e=evaluate()
+        a,b,c=st.columns(3)
+        a.metric("Target hit @ 3",f"{e['hit_at_3']:.0%}")
+        b.metric("Abstention accuracy",f"{e['abstention_accuracy']:.0%}")
+        c.metric("Target ID precision",f"{e['target_id_precision']:.0%}")
+        st.dataframe(pd.DataFrame(e["details"]),hide_index=True)
+    st.code("Streamlit / REST API → bounded planner → evidence + market + scenarios → draft → human review → research export")
+    st.write("See the repository for benchmark design, data provenance, and limitations.")
 else:
-    st.subheader("Investigation workspace")
-    with st.form("investigation"):
-        a,b = st.columns(2)
-        start = a.date_input("Start date (UTC)", dt.date(2024,12,9), max_value=dt.date(2025,9,30))
-        end = b.date_input("End date (exclusive, UTC)", dt.date(2024,12,16), max_value=dt.date(2025,10,1))
-        mw = st.number_input("Reference capacity (MW)", min_value=0.1, max_value=1000.0, value=10.0)
-        model = st.text_input("Optional local Ollama model", help="Leave blank for deterministic planning. A local model must already be installed and running on the server.")
-        run = st.form_submit_button("Investigate market event", type="primary")
-    if run:
-        if not 0 < (end-start).days <= 31:
-            st.error("Select an exclusive end date 1–31 days after the start.")
+    st.header("Research workspace")
+    with st.form("research"):
+        q=st.text_area("Research question","How could a wind generation shortfall and higher electricity price affect a renewable portfolio, and what human oversight is required for high-risk AI?")
+        live=st.checkbox("Retrieve historical SMARD and weather data (internet required)",False)
+        a,b=st.columns(2)
+        start=a.date_input("Start date UTC",dt.date(2024,12,9))
+        end=b.date_input("End date exclusive UTC",dt.date(2024,12,16))
+        model=st.text_input("Optional local Ollama model",help="Requires an Ollama server on this machine. Empty uses extractive mode.")
+        st.subheader("Synthetic portfolio assumptions")
+        a,b,c=st.columns(3)
+        hours=a.number_input("Hours",1,8760,24)
+        base=b.number_input("Baseline price EUR/MWh",value=80.)
+        stress=c.number_input("Stress price EUR/MWh",value=120.)
+        a,b=st.columns(2)
+        wf=a.slider("Wind output multiplier",0.,1.,.5)
+        sf=b.slider("Solar output multiplier",0.,1.,.8)
+        submit=st.form_submit_button("Run research",type="primary")
+    if submit:
+        try:
+            with st.spinner("Planning and gathering evidence…"):
+                r=run(q,live,str(start),str(end),model.strip() or None,dict(hours=hours,base_price=base,stress_price=stress,wind_factor=wf,solar_factor=sf))
+                Store().save(r)
+                st.session_state["rid"]=r["id"]
+        except Exception as exc:
+            st.session_state.pop("rid",None)
+            st.error(str(exc))
+    if "rid" in st.session_state:
+        s=Store(); saved=s.read(st.session_state["rid"]); r=saved["report"]
+        st.caption(f"Report {r['id']} | {r['planner']} | {r['generation']}")
+        st.subheader("Investigation results")
+        st.write(r["answer"])
+        for claim in r["claims"]:
+            with st.container(border=True):
+                st.write(claim["text"])
+                st.caption(claim["locator"])
+                st.write("Source excerpt: "+claim["quote"])
+                st.markdown("[Open source]("+claim["url"]+")")
+        if r["portfolio"]:
+            p=r["portfolio"]; a,b,c=st.columns(3)
+            a.metric("Baseline gross revenue",f"€{p['baseline_eur']:,.2f}")
+            b.metric("Stress gross revenue",f"€{p['stress_eur']:,.2f}")
+            c.metric("Scenario difference",f"€{p['delta_eur']:,.2f}")
+            df=pd.DataFrame(p["assets"])
+            st.bar_chart(df.set_index("name")[["baseline_eur","stress_eur"]])
+            st.dataframe(df,hide_index=True)
+            st.caption(p["limitation"])
+        if r["market"]:
+            with st.expander("Historical investigation details"):
+                st.json(r["market"])
+        st.subheader("Tool execution and governance")
+        st.dataframe(pd.DataFrame(r["trace"]),hide_index=True)
+        with st.expander("Governance controls and limitations"):
+            st.json(r["governance"])
+            for limit in r["limitations"]: st.write(limit)
+        st.subheader("Human review")
+        st.caption("Demonstration only. Reviewer identity is self-reported; not institutional authorization.")
+        if not saved["review"]:
+            with st.form("review"):
+                reviewer=st.text_input("Reviewer")
+                note=st.text_area("Review rationale")
+                decision=st.selectbox("Decision",["approved_for_research","rejected"])
+                approve=st.form_submit_button("Record decision")
+            if approve:
+                try:
+                    s.review(r["id"],decision,reviewer,note)
+                    st.rerun()
+                except Exception as exc: st.error(str(exc))
         else:
-            try:
-                with st.spinner("Retrieving public market data and evaluating tools..."):
-                    t0,t1 = timestamp(str(start)),timestamp(str(end))
-                    source = SMARD(t0-35*86400000,t1)
-                    report = investigate(source,t0,model.strip() or None,mw)
-                    prices = source.cache.get("price", {})
-                    st.session_state["report"] = report
-                    st.session_state["prices"] = {t:v for t,v in prices.items() if t0 <= t < t1}
-            except Exception as exc:
-                st.session_state.pop("report",None)
-                st.session_state.pop("prices",None)
-                st.error(f"Investigation could not complete: {exc}. No result was fabricated. Try again or inspect the source service.")
-    if "report" in st.session_state:
-        report = st.session_state["report"]
-        prices = st.session_state["prices"]
-        st.caption(f"Result: {report['status']} | event: {report['event_utc'] or 'none'}")
-        if prices:
-            frame = pd.DataFrame({"time":pd.to_datetime(list(prices),unit="ms",utc=True),"EUR/MWh":list(prices.values())}).set_index("time")
-            st.line_chart(frame.sort_index())
-        if report["status"] == "investigated":
-            st.subheader("Evidence and hypothesis checks")
-            st.dataframe(pd.DataFrame([{"hypothesis":k,"assessment":v} for k,v in report["hypotheses"].items()]),hide_index=True)
-            st.write(report["conclusion"])
-            st.subheader("Tool execution trace")
-            st.dataframe(pd.DataFrame(report["trace"]),hide_index=True)
-        else:
-            st.warning("No event met the configured detection thresholds.")
-        with st.expander("Evidence, source URLs and limitations"):
-            st.json(report)
-        st.download_button("Download audit report (JSON)",json.dumps(report,indent=2),"aether-report.json","application/json")
+            st.json(saved["review"])
+            if saved["review"]["decision"]=="approved_for_research":
+                st.download_button("Export approved research report",json.dumps(s.export(r["id"]),indent=2,ensure_ascii=False),"aether-research.json","application/json")
+        st.caption("SHA-256 report fingerprint: "+saved["report_hash"])
 st.divider()
-st.caption("Independent portfolio research prototype. Public data may be incomplete or revised. All attribution claims require human review.")
+st.caption("Independent portfolio prototype. Not affiliated with any financial institution. No claim of regulatory compliance.")

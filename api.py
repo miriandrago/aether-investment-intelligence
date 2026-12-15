@@ -94,3 +94,28 @@ def wind_prediction(req:WindInferenceRequest):
         return predict(directory,req.target_utc,req.reference_utc,req.winds_ms,req.operator_mwh)
     except Exception:
         raise HTTPException(503,"Experimental wind model unavailable or invalid")
+
+class ForecastStressHour(WindInferenceRequest):
+    day_ahead_prices:list[float]=Field(min_length=4,max_length=4)
+    imbalance_prices:list[float]=Field(min_length=4,max_length=4)
+class ForecastStressRequest(BaseModel):
+    hours:list[ForecastStressHour]=Field(min_length=1,max_length=24)
+    national_share:float=Field(default=.001,ge=.000001,le=.01)
+    contract:Literal["merchant","baseload"]="merchant"
+    contract_mw:float=Field(default=0,ge=0,le=1000)
+    ppa_price:float=Field(default=80,ge=-100000,le=100000)
+@app.post("/energy-risk/forecast-stress",dependencies=[Depends(auth)])
+def forecast_stress(req:ForecastStressRequest):
+    from forecast_stress import validate,scenario
+    from wind_inference import predict_batch
+    hours=[h.model_dump() for h in req.hours]
+    args=(req.national_share,req.contract,req.contract_mw,req.ppa_price)
+    try: validate(hours,*args)
+    except ValueError as exc: raise HTTPException(422,str(exc))
+    directory=os.environ.get("AETHER_WIND_MODEL_DIR")
+    if not directory: raise HTTPException(503,"Experimental wind model is not provisioned")
+    try:
+        predictions=predict_batch(directory,hours)
+        return scenario(hours,predictions,*args)
+    except Exception:
+        raise HTTPException(503,"Experimental wind model or scenario unavailable")

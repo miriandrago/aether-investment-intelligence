@@ -165,6 +165,10 @@ The parser validated all 8,836 local-month reBAP records, including autumn A/B l
 
 `financial_policy.py` compares conventional and conditional XGBoost commitment policies using the same 28 prior complete UTC days, a conservative 48-hour availability embargo and paired historical quarter-hour generation errors and price trajectories. The fixed objective weights mean simulated cash flow 75% and the empirical lower-tail mean (worst 10%) 25%. Five pre-specified candidate nominations (operator, P10, P20, P50, P90) are compared; no current-day realized price enters selection. Historical settlement then evaluates the chosen policy against fixed P20 and operator commitments on a common sample. The previously inspected quarter is developmental, and actual archive vintage is unverified. Price paths are historical scenarios, not live price forecasts; the objective is not validated prospective Expected Shortfall. Results pending.
 
+### New Q1 2026 financial-policy holdout (pre-specified)
+
+`confirmatory_policy.py` extends the same frozen model, five nomination candidates, 28-day history and 75/25 objective to January–March 2026. Q4 2025 data provides history, not evaluation observations. A more conservative price-availability rule allows historic days only 45 days after their final local delivery month's end, before the nominal prior-day decision time. The earlier 48-hour proxy is insufficient to establish publication of final monthly reBAP. This stricter rule is an explicit protocol change, not a verified point-in-time archive; actual revisions and operator forecast vintage remain unknown. Official Q1 CSV links were identified on the [50Hertz balancing-group customer page](https://www.50hertz.com/Vertragspartner/Bilanzkreiskunden); the CI job must verify file contents, DST, coverage and results. No parameters are selected on Q1 outcomes, and no new-period results are claimed until the run completes.
+
 ## Explore the workspace
 
 ```bash

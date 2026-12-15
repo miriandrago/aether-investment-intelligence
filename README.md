@@ -115,7 +115,19 @@ On 2,208 hours in October–December 2025, conditional XGBoost reduced pinball l
 
 ### UK interval recalibration and stronger comparator
 
-`heft_calibration.py` adds a separate calibration period (30 January–9 February 2024) and policy-selection period (10–19 February 2024), retaining the original training and February–May evaluation windows. A conformal-inspired expansion calibrates the prediction interval separately from the bidding decision. A monotonic isotonic-regression empirical power curve with residual quantiles is a stronger weather-informed comparator than climatology. Serial dependence and distribution shift prevent guaranteed coverage claims. The test period was already inspected, so this is developmental. [Evaluation run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49554292631). Results pending.
+`heft_calibration.py` adds a separate calibration period (30 January–9 February 2024) and policy-selection period (10–19 February 2024), retaining the original training and February–May evaluation windows. A conformal-inspired expansion calibrates the prediction interval separately from the bidding decision. A monotonic isotonic-regression empirical power curve with residual quantiles is a stronger weather-informed comparator than climatology. Serial dependence and distribution shift prevent guaranteed coverage claims. The test period was already inspected, so this is developmental. [Evaluation run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49554292631) · [Recorded result](data/heft_calibration_case.json). The expanded interval attained 98.37% coverage but widened from 371 to 986 MW, substantially overshooting the 80% target. HGB had lower MAE than the empirical power curve (248.30 vs 285.79 MW), but worse pinball loss (91.63 vs 72.50). The HGB strategy simulated £47.697M vs £43.119M (+10.62%); this is developmental, not an independent or commercial validation.
+
+### Experimental model inference and German settlement data
+
+`POST /energy-risk/predict` requires `X-Aether-Token` and an owner-provisioned directory (`AETHER_WIND_MODEL_DIR`) with the four native XGBoost JSON quantile models and a manifest. Run `pip install 'xgboost>=2.1,<4'` and `python train_wind_model.py` to train/export the fixed conditional residual model using the original training window. No pickle is loaded. The endpoint checks the supplied hourly target, nominal 24-hour reference offset, six wind-speed inputs (north/east/central, 100m then 10m, m/s), national onshore point forecast (MWh/hour), and model file hashes. Example request:
+
+```json
+{"target_utc":"2025-05-01T12:00:00Z","reference_utc":"2025-04-30T12:00:00Z","winds_ms":[8,5,7,4,6,3],"operator_mwh":12000}
+```
+
+This is an experimental conditional inference API, not an operational forecast service. Client-supplied reference times do not prove forecast availability; the model has no asset-level validation. It is disabled without a provisioned model and does not place trades. The public Streamlit application does not serve this endpoint.
+
+`rebap_audit.py` downloads the official October–December 2025 monthly CSV files from [50Hertz](https://www.50hertz.com/Vertragspartner/Bilanzkreiskunden) and records hashes, structure and sample rows for schema verification. Actual price alignment, DST treatment and historical settlement calculations are not yet implemented. The CSV acquisition and the model-export smoke are pending verification.
 
 ## Explore the workspace
 

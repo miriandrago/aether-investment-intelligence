@@ -55,10 +55,11 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements-semantic.txt
       - run: python evaluate_hybrid.py > hybrid-evaluation.json
+      - run: python -c "import json; r=json.load(open('hybrid-evaluation.json')); print({k:{m:r[k][m] for m in ('hit_at_3','abstention_accuracy')} for k in ('lexical','hybrid')})"
       - run: |
           docker run -d --name aether-ollama -p 127.0.0.1:11434:11434 ollama/ollama:latest
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:11434/api/tags && break; sleep 2; done
-          docker exec aether-ollama ollama pull qwen2.5:1.5b
+          docker exec aether-ollama ollama pull qwen2.5:3b
           docker exec aether-ollama ollama list
       - run: python advanced_smoke.py
       - uses: actions/upload-artifact@v5

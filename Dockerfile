@@ -1,5 +1,8 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY aether.py test_aether.py ./
-RUN python -m unittest -v
-ENTRYPOINT ["python", "aether.py"]
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN python -m unittest discover -v
+EXPOSE 8501
+CMD ["streamlit","run","app.py","--server.address=0.0.0.0","--server.port=8501"]

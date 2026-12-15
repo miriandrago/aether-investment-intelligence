@@ -52,9 +52,9 @@ def join(forecasts, actual, date, period):
     counts["joined"]=len(rows)
     return rows,dict(counts)
 
-def acquire_pilot():
+def acquire_pilot(slots=None):
     rows=[]; audit=[]
-    for date,period in schedule():
+    for date,period in (schedule() if slots is None else slots):
         try:
             f=get_json(NESO,{"resource_id":RESOURCE,"filters":json.dumps({"Date":date,"Settlement_Period":period}),"limit":1000})
             if not f.get("success"):raise ValueError("NESO request unsuccessful")
@@ -68,13 +68,19 @@ def acquire_pilot():
         print("UK_PILOT_SLOT="+json.dumps(audit[-1]),flush=True)
     return pd.DataFrame(rows),audit
 
-def evaluate(df):
+def split_months(d, revised=False):
+    if revised:
+        return d[d.month<=4],d[d.month.between(5,7)],d[d.month.between(8,10)]
+    return d[d.month<=6],d[d.month.between(7,9)],d[d.month>=10]
+
+def evaluate(df, revised=False):
     from sklearn.ensemble import HistGradientBoostingRegressor
     d=df.copy();d["month"]=pd.to_datetime(d.date).dt.month
     d["ratio"]=d.forecast/d.capacity
     d["logcap"]=np.log1p(d.capacity)
     d["residual"]=(d.actual-d.forecast)/d.capacity
-    train=d[d.month<=6]; cal=d[d.month.between(7,9)]; test=d[d.month>=10]
+    train,cal,test=split_months(d,revised)
+    if revised and tuple(x.date.nunique() for x in (train,cal,test))!=(8,6,6):raise ValueError("Revised split requires all 20 scheduled dates")
     if min(train.date.nunique(),cal.date.nunique(),test.date.nunique())<4:raise ValueError("Insufficient distinct days in a fixed split")
     # Identical paired rows for all methods; no residual features from test.
     cols=["ratio","logcap","period","issue_lead_h"]
@@ -122,18 +128,27 @@ def evaluate(df):
         "calibration_expansion_ratio":adj,"conventional_calibration_expansion_ratio":cadj}
 
 def main():
-    df,audit=acquire_pilot()
-    r={"status":"sparse_retrospective_pilot","scheduled_slots":len(schedule()),"audit":audit,"joined_rows":len(df),
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--rf-jan-oct',action='store_true')
+    args=parser.parse_args()
+    slots=[(d,p) for d,p in schedule() if d<'2025-11-01'] if args.rf_jan_oct else schedule()
+    df,audit=acquire_pilot(slots)
+    r={"status":"revised_availability_selected_retrospective_pilot" if args.rf_jan_oct else "sparse_retrospective_pilot","scheduled_slots":len(slots),"audit":audit,"joined_rows":len(df),
        "limitations":["Only two selected half-hour slots on two Wednesdays per month; not continuous or representative of all hours.",
        "RF revised outcome labels used retrospectively for training/calibration; availability not established at historical decisions.",
        "Net signed metered volume retained; operational capacity not physical bound. No verified equivalence between operational forecast and settlement metering.",
        "No commercial rights clearance, economic result, guaranteed coverage or production claim. No raw observations uploaded."]}
+    if args.rf_jan_oct:
+        r['split']={'train':'Jan-Apr','calibration':'May-Jul','test':'Aug-Oct'}
+        r['limitations'].append('Protocol revised after observing RF availability, before any pilot performance results. Not an untouched confirmatory protocol. All 40 scheduled slots required.')
     try:
         if not len(df):raise ValueError("No matched data")
+        if args.rf_jan_oct and (len(audit)!=40 or any(x.get('joined',0)==0 for x in audit)):raise ValueError('Incomplete revised schedule')
         r["input_sha256"]=hashlib.sha256(df.to_csv(index=False).encode()).hexdigest()
-        r["evaluation"]=evaluate(df)
+        r["evaluation"]=evaluate(df,revised=args.rf_jan_oct)
     except Exception as exc:r["evaluation_error"]=str(exc)
-    Path("uk-retrospective-pilot.json").write_text(json.dumps(r,indent=2,allow_nan=False))
+    Path("uk-retrospective-jan-oct.json" if args.rf_jan_oct else "uk-retrospective-pilot.json").write_text(json.dumps(r,indent=2,allow_nan=False))
     print("UK_RETRO_PILOT="+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
     if "evaluation_error" in r:raise SystemExit("Pilot evaluation failed")
 if __name__=="__main__":main()

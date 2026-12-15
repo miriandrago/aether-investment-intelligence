@@ -109,3 +109,20 @@ jobs:
         with:
           name: wind-calibration-report
           path: wind-calibration-report.json
+  weather-risk-smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[weather-smoke]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scikit-learn>=1.5,<2'
+      - run: python weather_risk.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: weather-risk-report
+          path: weather-risk-report.json

@@ -44,7 +44,7 @@ def official_center(x,pred):
     # Retain learned endpoints, but ensure interval contains official point.
     return np.column_stack([np.minimum(x[:,0],pred),pred,np.maximum(x[:,2],pred)])
 
-def evaluate(df):
+def evaluate(df, decision=False):
     from sklearn.ensemble import HistGradientBoostingRegressor
     d=df.copy();d["month"]=pd.to_datetime(d.date).dt.month
     d["ratio"]=d.forecast/d.capacity;d["logcap"]=np.log1p(d.capacity)
@@ -84,19 +84,27 @@ def evaluate(df):
     pairs={}
     for base,candidate in [("pooled","ml"),("conditional","ml"),("conditional_official_center","ml_official_center")]:
         pairs[candidate+"_vs_"+base]=paired_day_diagnostics(test.date.to_numpy(),loss(adjusted[base]),loss(adjusted[candidate]))
-    return {"train_rows":len(train),"calibration_rows":len(cal),"test_rows":len(test),"test_units":int(test.unit.nunique()),"test_dates":sorted(test.date.unique().tolist()),
+    result={"train_rows":len(train),"calibration_rows":len(cal),"test_rows":len(test),"test_units":int(test.unit.nunique()),"test_dates":sorted(test.date.unique().tolist()),
             "official_mae_mw":float(np.mean(abs(pred-y))),"methods":scores,"paired_interval_diagnostics":pairs}
+    if decision:
+        from energy_commitment_loss import compare_decisions
+        result["illustrative_decisions"]=compare_decisions(adjusted,y,pred,test.date.to_numpy())
+    return result
 
 def main():
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--decision",action="store_true")
+    args=parser.parse_args()
     slots=schedule();df,audit=acquire_pilot(slots)
     r={"status":"alternate_dates_retrospective_followup","scheduled_slots":len(slots),"joined_rows":len(df),"audit":audit,
        "limitations":["Protocol designed after prior pilot results; dates disjoint, assets and months overlap.","RF outcomes revised; no historical observation availability or operational claim.","Sparse delivery slots, six evaluation days; no statistical significance, financial result or commercial license clearance.","Conditional residual bins fixed before evaluation; all methods use the same rows and calibration dates."]}
     try:
         if len(audit)!=40 or any(x.get("joined",0)==0 for x in audit):raise ValueError("Incomplete alternate date schedule")
         r["input_sha256"]=hashlib.sha256(df.to_csv(index=False).encode()).hexdigest()
-        r["evaluation"]=evaluate(df)
+        r["evaluation"]=evaluate(df,decision=args.decision)
     except Exception as exc:r["evaluation_error"]=str(exc)
-    Path("uk-alternate-benchmark.json").write_text(json.dumps(r,indent=2,allow_nan=False))
-    print("UK_ALTERNATE="+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
+    Path("uk-commitment-proxy.json" if args.decision else "uk-alternate-benchmark.json").write_text(json.dumps(r,indent=2,allow_nan=False))
+    print(("UK_COMMITMENT_PROXY=" if args.decision else "UK_ALTERNATE=")+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
     if "evaluation_error" in r:raise SystemExit("Alternate benchmark blocked")
 if __name__=="__main__":main()

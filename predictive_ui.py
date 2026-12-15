@@ -127,6 +127,25 @@ def render():
             for item in g["limitations"]: st.write("• "+item)
             st.markdown("[Verified experiment]("+g["workflow"]+")")
 
+    tp=Path(__file__).resolve().parent/"data/temporal_risk_case.json"
+    if tp.exists():
+        t=json.loads(tp.read_text(encoding="utf-8"))
+        with st.expander("Temporal scenario research · development"):
+            st.caption(f"{t['calibration_days']} calibration-day blocks; 92 previously inspected test days.")
+            labels={"conventional_unscaled_blocks":"Conventional","conditional_unscaled_blocks":"XGBoost, unscaled blocks","conditional_scaled_blocks":"XGBoost, scaled blocks"}
+            st.dataframe(pd.DataFrame([{"Method":label,"Daily energy CRPS":round(t[k]["daily_energy_crps_mwh"],2),"Energy score":round(t[k]["trajectory_energy_score"],2),"Daily coverage":f"{t[k]['daily_energy_coverage']:.1%}","Ramp CRPS":round(t[k]["ramp_crps_mwh"],2)} for k,label in labels.items()]),hide_index=True)
+            st.caption("Scaled residual blocks improve daily energy CRPS but remain below nominal 80% coverage and worsen ramp CRPS versus conventional blocks. No forward financial VaR claim.")
+            st.markdown("[Verified experiment]("+t["workflow"]+")")
+    fp=Path(__file__).resolve().parent/"data/financial_policy_case.json"
+    if fp.exists():
+        p=json.loads(fp.read_text(encoding="utf-8"))
+        with st.expander("Adaptive commitment research · development"):
+            st.caption(f"{p['days']} common days · hypothetical 0.1% national share · historical prices.")
+            labels={"raw":"Published point forecast","conventional_fixed_p20":"Conventional fixed P20","conventional_adaptive":"Conventional adaptive","hybrid_fixed_p20":"XGBoost fixed P20","hybrid_adaptive":"XGBoost adaptive"}
+            st.dataframe(pd.DataFrame([{"Policy":label,"Simulated cash flow (EUR)":round(p["strategies"][k]["total_cash_flow_eur"],2),"Worst 10% mean daily cash flow (EUR)":round(p["strategies"][k]["daily_lower_tail_mean_10pct_eur"],2)} for k,label in labels.items()]),hide_index=True)
+            st.warning("Adaptive XGBoost improved its own fixed policy but underperformed adaptive conventional calibration. Neither adaptive policy improved the original forecast's lower-tail mean. Historical price availability is unverified.")
+            st.markdown("[Verified experiment]("+p["workflow"]+")")
+
     ukp=Path(__file__).resolve().parent/"data/heft_wind_case.json"
     if ukp.exists():
         uk=json.loads(ukp.read_text(encoding="utf-8"))

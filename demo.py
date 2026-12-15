@@ -1,53 +1,143 @@
-"""Public-safe, stateless demonstration; no tokens, free text, live APIs or model calls."""
-import streamlit as st
-import pandas as pd
+"""Public Aether research workspace. Session-only, fixed prompts, no public LLM costs."""
 import json
 from pathlib import Path
-from copilot import run
+import altair as alt
+import pandas as pd
+import streamlit as st
+from public_workspace import SCENARIOS, DEFAULT, research, review, sensitivity, export
 
-st.set_page_config(page_title="Aether | Research demo",page_icon="◇",layout="wide")
-st.title("AETHER")
-st.caption("INVESTMENT INTELLIGENCE / CLIMATE · ENERGY · REGULATORY RISK")
-st.info("Public portfolio demo. Fixed example questions; extractive research mode. No live LLM or market retrieval, no personal data or persistent storage.")
-questions={
-    "Human oversight and AI governance":"What is human oversight for high-risk AI?",
-    "German electricity price spike":"December 2024 German electricity price peak",
-    "Digital operational resilience":"DORA ICT risk management governance",
-    "Renewable portfolio stress":"German electricity price and wind generation portfolio stress",
-    "Out-of-domain question":"How do I bake a banana cake?",
-}
-choice=st.selectbox("Research scenario",list(questions))
-a,b=st.columns(2)
-stress=a.slider("Stress electricity price (EUR/MWh)",-50,300,120)
-wind=b.slider("Wind generation multiplier",0.,1.,.5)
-if st.button("Run demonstration",type="primary"):
-    report=run(questions[choice],scenario={"stress_price":stress,"wind_factor":wind})
-    st.write(report["answer"])
-    for c in report["claims"]:
-        with st.container(border=True):
-            st.write(c["text"])
-            st.caption(c["locator"])
-            st.markdown("[Official source]("+c["url"]+")")
-    if report["portfolio"]:
-        p=report["portfolio"]
+st.set_page_config(page_title="Aether | Investment Research",page_icon="◇",layout="wide")
+st.markdown("""<style>
+.block-container {padding-top:2.6rem;max-width:1250px;}
+[data-testid="stMetric"] {background:#152338;border:1px solid #263a53;border-radius:12px;padding:15px;}
+[data-testid="stMetricLabel"] {color:#a7bbcf;}
+[data-testid="stSidebar"] {border-right:1px solid #263a53;}
+h1 {letter-spacing:-1.4px;}
+.aether-kicker {font-size:.72rem;letter-spacing:.18em;color:#62d3c6;font-weight:700;}
+.aether-sub {color:#a7bbcf;font-size:.94rem;}
+</style>""",unsafe_allow_html=True)
+st.markdown('<div class="aether-kicker">AETHER / RESEARCH TERMINAL</div>',unsafe_allow_html=True)
+st.title("Investment intelligence")
+st.markdown('<div class="aether-sub">Climate · Energy · Regulatory Risk | Evidence-first decision support</div>',unsafe_allow_html=True)
+st.caption("PUBLIC RESEARCH DEMO  ·  Live deterministic tools  ·  Recorded LLM validation  ·  Session-only review")
+with st.sidebar:
+    st.markdown("### Research configuration")
+    choice=st.selectbox("Research scenario",list(SCENARIOS),index=0)
+    st.caption(SCENARIOS[choice])
+    st.divider()
+    st.markdown("**Synthetic asset assumptions**")
+    hours=st.selectbox("Scenario horizon (hours)",[1,24,168],index=1)
+    base=st.number_input("Baseline electricity price (EUR/MWh)",-100,500,80)
+    stress=st.slider("Stress electricity price (EUR/MWh)",-50,500,120)
+    wind=st.slider("Wind output retained",0.,1.,.5,step=.05,format="%.2f")
+    solar=st.slider("Solar output retained",0.,1.,.8,step=.05,format="%.2f")
+    assumptions={"hours":hours,"base_price":base,"stress_price":stress,"wind_factor":wind,"solar_factor":solar}
+    start=st.button("Run investigation",type="primary",use_container_width=True)
+    st.caption("Changing assumptions does not change an existing report until a new investigation is run.")
+    st.divider()
+    st.markdown("[Source code](https://github.com/miriandrago/aether-investment-intelligence) · [Validation evidence](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49526810453)")
+if start or "workspace" not in st.session_state:
+    with st.spinner("Retrieving evidence and executing research tools..."):
+        st.session_state.workspace=research(choice,assumptions)
+        st.session_state.signature=(choice,tuple(assumptions.items()))
+saved=st.session_state.workspace
+r=saved["report"]
+p=r.get("portfolio")
+active=r["public_demo"]["scenario"]
+if st.session_state.signature!=(choice,tuple(assumptions.items())):
+    st.warning("Configuration changed. Run a new investigation to apply these assumptions.")
+st.subheader(active)
+st.write(r["question"])
+tabs=st.tabs(["Overview","Evidence & agent trace","Human review","AI validation"])
+with tabs[0]:
+    if active==DEFAULT:
+        st.markdown("#### Historical market context")
         a,b,c=st.columns(3)
-        a.metric("Baseline gross revenue",f"€{p['baseline_eur']:,.2f}")
-        b.metric("Stress gross revenue",f"€{p['stress_eur']:,.2f}")
-        c.metric("Scenario difference",f"€{p['delta_eur']:,.2f}")
-        st.bar_chart(pd.DataFrame(p["assets"]).set_index("name")[["baseline_eur","stress_eur"]])
+        a.metric("Day-ahead price","€936.28/MWh")
+        b.metric("Wind + solar","1.4 GWh")
+        c.metric("Electricity demand","66.8 GWh")
+        st.caption("12 December 2024, 17:00–18:00 CET. Published SMARD observations, not live retrieval or actual asset data. [Official market review](https://www.smard.de/page/en/topic-article/213922/215704/evaluation-of-last-year)")
+    if p:
+        st.markdown("#### Portfolio stress analysis")
+        a,b,c,d=st.columns(4)
+        a.metric("Baseline gross revenue",f"€{p['baseline_eur']:,.0f}")
+        b.metric("Stressed gross revenue",f"€{p['stress_eur']:,.0f}")
+        c.metric("Revenue difference",f"€{p['delta_eur']:,.0f}")
+        d.metric("Installed capacity",f"{sum(a['mw'] for a in p['assets']):,.0f} MW")
+        frame=pd.DataFrame(p["assets"])
+        chart=frame.melt(id_vars=["name"],value_vars=["baseline_eur","stress_eur"],var_name="Scenario",value_name="Gross revenue (EUR)")
+        chart["Scenario"]=chart["Scenario"].map({"baseline_eur":"Baseline","stress_eur":"Stress"})
+        st.altair_chart(alt.Chart(chart).mark_bar(cornerRadiusEnd=3).encode(x=alt.X("Gross revenue (EUR):Q"),y=alt.Y("name:N",title=None),yOffset="Scenario:N",color=alt.Color("Scenario:N",scale=alt.Scale(domain=["Baseline","Stress"],range=["#7896b8","#27c0ae"])),tooltip=["name","Scenario",alt.Tooltip("Gross revenue (EUR):Q",format=",.2f")]).properties(height=210),use_container_width=True)
+        st.markdown("#### Price and wind sensitivity")
+        st.caption("Illustrative difference in gross revenue versus baseline. All other assumptions held constant; no probabilities assigned.")
+        sens=pd.DataFrame(sensitivity(p["inputs"]))
+        st.altair_chart(alt.Chart(sens).mark_rect().encode(x=alt.X("Price (EUR/MWh):O"),y=alt.Y("Wind output retained (%):O",sort="descending"),color=alt.Color("Revenue difference (EUR):Q",scale=alt.Scale(scheme="redblue",domainMid=0)),tooltip=[alt.Tooltip("Price (EUR/MWh):O"),alt.Tooltip("Wind output retained (%):O"),alt.Tooltip("Revenue difference (EUR):Q",format=",.2f")]).properties(height=220),use_container_width=True)
+        with st.expander("Asset assumptions and detailed calculations"):
+            st.dataframe(frame,hide_index=True,use_container_width=True)
+            st.json(p["inputs"])
         st.caption(p["limitation"])
-    st.dataframe(pd.DataFrame(report["trace"]),hide_index=True)
-    st.caption("LangGraph execution; research export and approval are available in the local full workspace only.")
+    else:
+        st.info("This research question does not require a financial stress calculation.")
+    st.markdown("#### Research finding")
+    if r["claims"]:
+        for c in r["claims"]:
+            st.write("**"+c["citation"]+"** — "+c["text"])
+    else:
+        st.warning(r["answer"])
+with tabs[1]:
+    st.markdown("#### Executed workflow")
+    st.caption("Actual LangGraph tool execution for the current report, not an animation or a prewritten trace.")
+    st.write("**01 · Plan** — "+r["planner"])
+    for i,t in enumerate(r["trace"],2):
+        with st.container(border=True):
+            st.write(f"**{i:02d} · {t['tool'].replace('_',' ').title()}**")
+            st.caption(t["status"])
+    st.write("**Final · Human review required**")
+    st.markdown("#### Retrieved sources")
+    for c in r["claims"]:
+        with st.container(border=True):
+            st.markdown("**"+c["citation"]+"** · "+c["locator"])
+            st.write(c["text"])
+            st.caption("Source excerpt: "+c["quote"])
+            st.markdown("[Open official source]("+c["url"]+")")
+    if not r["claims"]:
+        st.warning("No supported evidence retrieved. Research export is disabled.")
+    st.caption("Report fingerprint: "+saved["report_hash"])
+with tabs[2]:
+    st.markdown("#### Research approval")
+    st.caption("Demonstration of a human-in-the-loop gate, not an institutional approval system. No account, personal data or persistent storage.")
+    if not saved["review"]:
+        with st.form("review_"+r["id"]):
+            checks=[st.checkbox("I reviewed the relevance of the cited evidence"),st.checkbox("I reviewed the synthetic assumptions or confirmed they are not applicable"),st.checkbox("I understand the limitations and that this is not investment or legal advice")]
+            decision=st.radio("Decision",["Approve for research","Reject"],horizontal=True)
+            submit=st.form_submit_button("Record review",type="primary")
+        if submit:
+            try:
+                st.session_state.workspace=review(saved,"approved_for_research" if decision=="Approve for research" else "rejected",checks)
+                st.rerun()
+            except ValueError as exc:
+                st.error(str(exc))
+        st.caption("Export locked until an eligible report is approved.")
+    elif saved["review"]["decision"]=="approved_for_research":
+        st.success("Approved for research only")
+        st.write(saved["review"]["time"])
+        a,b=st.columns(2)
+        a.download_button("Download research brief",export(saved),"aether-investment-brief.md","text/markdown")
+        b.download_button("Download audit JSON",json.dumps(saved,indent=2,ensure_ascii=False),"aether-audit.json","application/json")
+    else:
+        st.error("Rejected — export remains locked.")
+    st.caption("Run a new investigation to create a new pending-review report.")
+with tabs[3]:
+    st.markdown("#### Verified generative AI example")
+    case=json.loads((Path(__file__).resolve().parent/"data/verified_case.json").read_text(encoding="utf-8"))
+    st.info("Recorded output from actual CI inference, not a live LLM response in this hosted application.")
+    st.write(case["question"])
+    st.write(case["answer"])
+    st.markdown("[AI-14 — Article 14 source]("+case["source"]+")")
+    st.write("**Abstention test:** "+case["out_of_domain"]["question"])
+    st.write("Insufficient evidence; no generated draft.")
+    st.markdown("[Inspect model test and artifacts]("+case["workflow"]+")")
+    st.caption(case["note"])
+    st.write("**Full local version:** optional Qwen/Ollama generation, BGE hybrid retrieval, full legal ingestion and historical live market tools. The public version runs only the curated evidence and scenario tools to avoid exposing credentials or incurring inference costs.")
 st.divider()
-st.subheader("Verified generative AI example")
-case=json.loads((Path(__file__).resolve().parent/"data/verified_case.json").read_text(encoding="utf-8"))
-st.caption("Recorded output from the successful CI run; this is not live model inference.")
-st.write(case["question"])
-st.success(case["answer"])
-st.markdown("[AI-14 — official Article 14 source]("+case["source"]+")")
-st.write("Out-of-domain check:",case["out_of_domain"]["question"])
-st.write("Result: insufficient evidence; no generated draft.")
-st.markdown("[Inspect actual CI run and artifacts]("+case["workflow"]+")")
-st.caption(case["note"])
-st.divider()
-st.caption("Independent research prototype. No investment advice, legal advice, or claim of compliance.")
+st.caption("Independent research prototype · Synthetic asset scenarios · No investment advice, legal advice, or compliance certification.")

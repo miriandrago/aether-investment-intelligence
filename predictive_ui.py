@@ -146,6 +146,22 @@ def render():
             st.warning("Adaptive XGBoost improved its own fixed policy but underperformed adaptive conventional calibration. Neither adaptive policy improved the original forecast's lower-tail mean. Historical price availability is unverified.")
             st.markdown("[Verified experiment]("+p["workflow"]+")")
 
+    qp=Path(__file__).resolve().parent/"data/q1_policy_case.json"
+    if qp.exists():
+        q=json.loads(qp.read_text(encoding="utf-8"))
+        st.divider()
+        st.subheader("Q1 2026 · frozen temporal financial evaluation")
+        st.caption(f"{q['days']} common complete UTC days · hypothetical national share · conservative 45-day month-end availability assumption.")
+        m=q["strategies"];h=m["hybrid_adaptive"];b=m["conventional_adaptive"]
+        a,c=st.columns(2)
+        a.metric("Hybrid vs conventional cash flow",f"€{h['total_cash_flow_eur']-b['total_cash_flow_eur']:,.0f}")
+        c.metric("Worst-decile daily mean difference",f"€{h['daily_lower_tail_mean_10pct_eur']-b['daily_lower_tail_mean_10pct_eur']:,.0f}")
+        st.dataframe(pd.DataFrame([{"Policy":label,"Simulated cash flow (EUR)":round(m[k]["total_cash_flow_eur"],2),"Worst 10% daily mean (EUR)":round(m[k]["daily_lower_tail_mean_10pct_eur"],2)} for k,label in [("raw","Published point forecast"),("conventional_adaptive","Conventional adaptive"),("hybrid_adaptive","XGBoost adaptive")]]),hide_index=True)
+        st.warning("Hybrid underperformed conventional adaptation in total cash flow. Its worst-decile mean was higher, but it selected P10 on all 89 days; adaptive value is not established. These are historical simulations, not commercial savings or validated forward risk estimates.")
+        with st.expander("Q1 method and limitations"):
+            for item in q["limitations"]: st.write("• "+item)
+            st.markdown("[Verified evaluation]("+q["workflow"]+")")
+
     ukp=Path(__file__).resolve().parent/"data/heft_wind_case.json"
     if ukp.exists():
         uk=json.loads(ukp.read_text(encoding="utf-8"))

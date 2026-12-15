@@ -839,3 +839,18 @@ jobs:
         with:
           name: uk-portfolio-dependence
           path: uk-portfolio-dependence.json
+  risk-block-sensitivity:
+    if: contains(github.event.head_commit.message, '[risk-block-sensitivity]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3'
+      - run: python risk_block_sensitivity.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: uk-risk-block-sensitivity
+          path: uk-risk-block-sensitivity.json

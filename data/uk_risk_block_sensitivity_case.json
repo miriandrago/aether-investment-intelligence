@@ -1,0 +1,355 @@
+{
+  "status": "exploratory_block_resampling_on_development_dates",
+  "input_sha256": "7a56e55c1a6d218a40b2097baaa63bd2642c816ad6f5aa228833936fc89913a2",
+  "source_run": 49617125723,
+  "contracts": {
+    "0.25": {
+      "brier": {
+        "dates": 13,
+        "equal_date_mean_gain": 0.0033529705864509336,
+        "equal_date_relative_gain": 0.022136967070862972,
+        "blocks": {
+          "1": {
+            "resampled_gain_percentiles": [
+              -0.0002861716593557136,
+              0.003364499960256186,
+              0.007225927082692753
+            ],
+            "positive_resample_fraction": 0.9634,
+            "leave_contiguous_block_out_gain_range": [
+              0.00219143615898476,
+              0.004399290442380393
+            ]
+          },
+          "2": {
+            "resampled_gain_percentiles": [
+              -0.00010301908811954891,
+              0.002905589193265342,
+              0.005851863695872686
+            ],
+            "positive_resample_fraction": 0.9707,
+            "leave_contiguous_block_out_gain_range": [
+              0.002260481680030272,
+              0.004669049989189144
+            ]
+          },
+          "3": {
+            "resampled_gain_percentiles": [
+              0.000943577710783812,
+              0.002658116939190758,
+              0.004210873501346116
+            ],
+            "positive_resample_fraction": 0.9987,
+            "leave_contiguous_block_out_gain_range": [
+              0.0031504557869139805,
+              0.004441406705701721
+            ]
+          },
+          "4": {
+            "resampled_gain_percentiles": [
+              0.0007794893638409496,
+              0.0027354700857977828,
+              0.004979272365836001
+            ],
+            "positive_resample_fraction": 0.998,
+            "leave_contiguous_block_out_gain_range": [
+              0.0018830834755047795,
+              0.004601365707840673
+            ]
+          }
+        }
+      },
+      "shortfall_mse": {
+        "dates": 13,
+        "equal_date_mean_gain": 0.00016059763821991608,
+        "equal_date_relative_gain": 0.023770990033448115,
+        "blocks": {
+          "1": {
+            "resampled_gain_percentiles": [
+              -0.00006277912873416209,
+              0.0001590937054695905,
+              0.00039297432345646857
+            ],
+            "positive_resample_fraction": 0.919,
+            "leave_contiguous_block_out_gain_range": [
+              0.00009375544613557287,
+              0.00022356660146088386
+            ]
+          },
+          "2": {
+            "resampled_gain_percentiles": [
+              -0.00007551476476092196,
+              0.000142770254833875,
+              0.0003382731733804918
+            ],
+            "positive_resample_fraction": 0.9016,
+            "leave_contiguous_block_out_gain_range": [
+              0.0000887682630495535,
+              0.0002416987355904815
+            ]
+          },
+          "3": {
+            "resampled_gain_percentiles": [
+              -0.00006664682431614766,
+              0.000133537082490393,
+              0.00031779774312646323
+            ],
+            "positive_resample_fraction": 0.902,
+            "leave_contiguous_block_out_gain_range": [
+              0.00006591847136329676,
+              0.00026824248356215497
+            ]
+          },
+          "4": {
+            "resampled_gain_percentiles": [
+              -0.00007351851757674306,
+              0.00015586634382146498,
+              0.0003233880935430894
+            ],
+            "positive_resample_fraction": 0.9077,
+            "leave_contiguous_block_out_gain_range": [
+              0.000044825040100079004,
+              0.0003411785953014426
+            ]
+          }
+        }
+      }
+    },
+    "0.5": {
+      "brier": {
+        "dates": 13,
+        "equal_date_mean_gain": 0.0031450920438453283,
+        "equal_date_relative_gain": 0.029754570955377563,
+        "blocks": {
+          "1": {
+            "resampled_gain_percentiles": [
+              -0.00009221273776474348,
+              0.0030682005018288945,
+              0.006890244616147319
+            ],
+            "positive_resample_fraction": 0.9711,
+            "leave_contiguous_block_out_gain_range": [
+              0.0020136947870155885,
+              0.0037030475135030913
+            ]
+          },
+          "2": {
+            "resampled_gain_percentiles": [
+              -0.00010881450613337912,
+              0.00263103036291276,
+              0.005647336931958661
+            ],
+            "positive_resample_fraction": 0.9684,
+            "leave_contiguous_block_out_gain_range": [
+              0.0022295728262160374,
+              0.004094807810111754
+            ]
+          },
+          "3": {
+            "resampled_gain_percentiles": [
+              -0.00021040484802321025,
+              0.002140867377470094,
+              0.004429163728350745
+            ],
+            "positive_resample_fraction": 0.9685,
+            "leave_contiguous_block_out_gain_range": [
+              0.0025734385365484775,
+              0.004356284698368238
+            ]
+          },
+          "4": {
+            "resampled_gain_percentiles": [
+              -0.00020427884375503837,
+              0.0020108813891579805,
+              0.005074785983151618
+            ],
+            "positive_resample_fraction": 0.9574,
+            "leave_contiguous_block_out_gain_range": [
+              0.001452486558705283,
+              0.0047413154344850975
+            ]
+          }
+        }
+      },
+      "shortfall_mse": {
+        "dates": 13,
+        "equal_date_mean_gain": 0.0008568191332410577,
+        "equal_date_relative_gain": 0.03932793847382006,
+        "blocks": {
+          "1": {
+            "resampled_gain_percentiles": [
+              0.0001333087421494316,
+              0.0008437763061814796,
+              0.0016855361806036454
+            ],
+            "positive_resample_fraction": 0.9912,
+            "leave_contiguous_block_out_gain_range": [
+              0.0005780382462556828,
+              0.0010352239333000675
+            ]
+          },
+          "2": {
+            "resampled_gain_percentiles": [
+              0.00023784847454214723,
+              0.0007412772372657663,
+              0.0012860770659253718
+            ],
+            "positive_resample_fraction": 0.9991,
+            "leave_contiguous_block_out_gain_range": [
+              0.0006231220474382679,
+              0.0010712522647128948
+            ]
+          },
+          "3": {
+            "resampled_gain_percentiles": [
+              0.0004404829435401506,
+              0.000702038128077004,
+              0.001027215531779823
+            ],
+            "positive_resample_fraction": 1,
+            "leave_contiguous_block_out_gain_range": [
+              0.0007385813374528591,
+              0.00100323357975872
+            ]
+          },
+          "4": {
+            "resampled_gain_percentiles": [
+              0.0003811483770151567,
+              0.0007282287943498577,
+              0.0011913549262003971
+            ],
+            "positive_resample_fraction": 1,
+            "leave_contiguous_block_out_gain_range": [
+              0.0005743567052368519,
+              0.0011047334705865377
+            ]
+          }
+        }
+      }
+    },
+    "0.75": {
+      "brier": {
+        "dates": 13,
+        "equal_date_mean_gain": 0.00409134740451166,
+        "equal_date_relative_gain": 0.0565531557042228,
+        "blocks": {
+          "1": {
+            "resampled_gain_percentiles": [
+              0.001371833991252823,
+              0.004069573734143996,
+              0.0069901945608204655
+            ],
+            "positive_resample_fraction": 0.9988,
+            "leave_contiguous_block_out_gain_range": [
+              0.0034104752819524146,
+              0.004614036092074736
+            ]
+          },
+          "2": {
+            "resampled_gain_percentiles": [
+              0.0011951269560651974,
+              0.00365488255317129,
+              0.006140338885801778
+            ],
+            "positive_resample_fraction": 0.9991,
+            "leave_contiguous_block_out_gain_range": [
+              0.0032166595971763,
+              0.005035252562833984
+            ]
+          },
+          "3": {
+            "resampled_gain_percentiles": [
+              0.0014112391412184177,
+              0.003446367043752715,
+              0.0052510440098260235
+            ],
+            "positive_resample_fraction": 0.9999,
+            "leave_contiguous_block_out_gain_range": [
+              0.003573962900440794,
+              0.00532263909090358
+            ]
+          },
+          "4": {
+            "resampled_gain_percentiles": [
+              0.0015529101726704903,
+              0.003580097946391419,
+              0.005475118804154194
+            ],
+            "positive_resample_fraction": 1,
+            "leave_contiguous_block_out_gain_range": [
+              0.0029030481596846887,
+              0.005902454201047748
+            ]
+          }
+        }
+      },
+      "shortfall_mse": {
+        "dates": 13,
+        "equal_date_mean_gain": 0.002227817158861341,
+        "equal_date_relative_gain": 0.057096533269693835,
+        "blocks": {
+          "1": {
+            "resampled_gain_percentiles": [
+              0.0007463254681746427,
+              0.0022030097293319123,
+              0.003910692417538285
+            ],
+            "positive_resample_fraction": 0.9997,
+            "leave_contiguous_block_out_gain_range": [
+              0.0017130966462927382,
+              0.002504122266259363
+            ]
+          },
+          "2": {
+            "resampled_gain_percentiles": [
+              0.00087995261360605,
+              0.002015410142674378,
+              0.0031977573935562235
+            ],
+            "positive_resample_fraction": 0.9999,
+            "leave_contiguous_block_out_gain_range": [
+              0.001808943493697686,
+              0.002643747093840632
+            ]
+          },
+          "3": {
+            "resampled_gain_percentiles": [
+              0.0011072333082573589,
+              0.0019339116777844097,
+              0.0026912101221588172
+            ],
+            "positive_resample_fraction": 1,
+            "leave_contiguous_block_out_gain_range": [
+              0.002009122165740657,
+              0.002740320496497767
+            ]
+          },
+          "4": {
+            "resampled_gain_percentiles": [
+              0.0010861996508627798,
+              0.0019541070888163038,
+              0.003069489191939072
+            ],
+            "positive_resample_fraction": 1,
+            "leave_contiguous_block_out_gain_range": [
+              0.0015392313627045008,
+              0.0030218016213607868
+            ]
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "13 weekly sampled development dates; overlapping noncircular blocks of 1–4 sampled dates.",
+    "Equal date weighting; 10000 resamples do not create new observations.",
+    "Percentiles and positive fractions are sensitivity diagnostics, not p-values, posterior probabilities or confirmatory confidence intervals.",
+    "Model selection and retrospective RF labels prevent operational or independent claims. No multiple-testing adjustment."
+  ],
+  "provenance": {
+    "run_id": 49618492279,
+    "job_id": 152806950481,
+    "commit": "f109cb4e16fe7ec99b620c97298c277c5f52c765",
+    "verified_on": "2026-12-15"
+  }
+}

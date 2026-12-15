@@ -230,3 +230,7 @@ aether-report.json
 *.sqlite3
 *.sqlite3-*
 evaluation.json
+
+# Downloaded official legislation index
+data/fulltext.local.json
+data/fulltext.local.tmp

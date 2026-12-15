@@ -84,7 +84,19 @@ Real Chromium screenshots are available as the `browser-screenshots` artifact in
 
 ## Public demonstration — hosted on Streamlit Community Cloud
 
-`streamlit run demo.py` launches a restricted, session-scoped investment research terminal. It opens with a historical market reference case and a synthetic 85 MW renewable portfolio, provides editable price and output assumptions, asset-level comparisons, price/wind sensitivity, live deterministic LangGraph tool traces, source-linked evidence, and a session-only human review gate with Markdown/JSON export. It uses predefined questions, no live market APIs or model calls, no database and no credentials. It also displays an explicitly labeled model response recorded from successful CI. [Open the hosted demonstration](https://aether-investment-intelligence.streamlit.app/). To reproduce locally, use `demo.py`. The full workspace `app.py` is for local use only. The public demo deliberately does not accept private information or expose an unauthenticated research API. Approval in the demo is anonymous and session-scoped; it is not institutional authorization.
+`streamlit run demo.py` launches a restricted, session-scoped investment research terminal. It opens with a historical market reference case and a synthetic 85 MW renewable portfolio, provides editable price and output assumptions, asset-level comparisons, price/wind sensitivity, live deterministic LangGraph tool traces, source-linked evidence, and a session-only human review gate with Markdown/JSON export. The default uses predefined questions, no live market APIs or model calls, no database and no credentials. Optional owner-enabled remote synthesis is described below. It also displays an explicitly labeled model response recorded from successful CI. [Open the hosted demonstration](https://aether-investment-intelligence.streamlit.app/). To reproduce locally, use `demo.py`. The full workspace `app.py` is for local use only. The public demo deliberately does not accept private information or expose an unauthenticated research API. Approval in the demo is anonymous and session-scoped; it is not institutional authorization.
+
+## Optional controlled live cloud synthesis
+
+The public terminal is free of external inference by default. To enable the optional Groq integration, configure the following server-side secrets in Streamlit Community Cloud App settings > Secrets (never commit real secrets):
+
+```toml
+AETHER_GROQ_KEY = "YOUR_PRIVATE_API_KEY"
+AETHER_GROQ_MODEL = "YOUR_SUPPORTED_MODEL_ID"
+AETHER_LIVE_CODE = "YOUR_RANDOM_ACCESS_CODE_AT_LEAST_12_CHARACTERS"
+```
+
+Select a currently supported Groq chat model that supports JSON Object Mode. See [Groq structured outputs](https://console.groq.com/docs/structured-outputs) and [Streamlit secrets documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). The AI validation tab allows an authorized visitor to request one synthesis of the current predefined question and retrieved public excerpts. It never sends credentials in the prompt, does not accept free-form research input, rejects invalid citation IDs, and retains a pending human review gate. An in-process limit of ten requests per hour and a 400-token completion cap help control usage; these are not durable security or billing controls. Configure provider-side quotas, monitor usage, and revoke credentials if needed. Provider charges may apply. The remote provider contract is tested with mocked responses; actual hosted inference requires owner configuration and a live test. Local Qwen inference was independently tested in CI.
 
 ## Research export
 

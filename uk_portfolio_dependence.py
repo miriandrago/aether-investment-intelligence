@@ -35,7 +35,7 @@ def portfolio_cohort(train,cal,n=20):
     if len(ranking)<n:raise ValueError("Insufficient complete historical cohort")
     return ranking.index[:n].tolist()
 
-def evaluate_portfolio(train,cal,test,mixture=False):
+def evaluate_portfolio(train,cal,test,mixture=False,linear=False):
     from sklearn.ensemble import HistGradientBoostingRegressor
     from uk_fixed_position_risk import FEATURES
     units=portfolio_cohort(train,cal)
@@ -46,15 +46,24 @@ def evaluate_portfolio(train,cal,test,mixture=False):
         return x
     model=HistGradientBoostingRegressor(loss="quantile",quantile=.5,max_iter=100,max_leaf_nodes=12,min_samples_leaf=40,l2_regularization=1.,early_stopping=False,random_state=42)
     model.fit(train[FEATURES],train.actual/train.capacity-train.ratio)
+    if linear:
+        from sklearn.linear_model import QuantileRegressor
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+        linear_model=make_pipeline(StandardScaler(),QuantileRegressor(quantile=.5,alpha=.001,solver="highs"))
+        linear_model.fit(train[FEATURES],train.actual/train.capacity-train.ratio)
     ca=cal.copy();te=test.copy()
     for f in (ca,te):
         f["hybrid"]=f.ratio+model.predict(f[FEATURES])
         f["normalized"]=f.actual/f.capacity
+        if linear:f["linear"]=f.ratio+linear_model.predict(f[FEATURES])
     cap=matrix(te,"capacity");actual=matrix(te,"actual").sum(axis=1)
     observed=actual.to_numpy()
     days=np.array([d for d,p in cap.index])
     scores={};losses={};mixture_selection={}
-    for name,loc in (("official","ratio"),("hybrid","hybrid")):
+    methods=[("official","ratio"),("hybrid","hybrid")]
+    if linear:methods.append(("linear","linear"))
+    for name,loc in methods:
         residual=(matrix(ca,"normalized")-matrix(ca,loc)).to_numpy()
         locations=matrix(te,loc)
         distributions={"synchronized":[],"independent":[]}
@@ -91,8 +100,12 @@ def evaluate_portfolio(train,cal,test,mixture=False):
     if mixture:
         for base,candidate in (("official_mixture","hybrid_mixture"),("hybrid_independent","hybrid_mixture"),("hybrid_synchronized","hybrid_mixture")):
             pairs[candidate+"_vs_"+base]={k:paired_day_diagnostics(days,losses[base][k],losses[candidate][k]) for k in losses[base]}
+    if linear:
+        for dependence in (("independent","synchronized","mixture") if mixture else ("independent","synchronized")):
+            base="linear_"+dependence;candidate="hybrid_"+dependence
+            pairs[candidate+"_vs_"+base]={k:paired_day_diagnostics(days,losses[base][k],losses[candidate][k]) for k in losses[base]}
     return {"mixture_selection":mixture_selection,"status":"synthetic_portfolio_development","units":len(units),"calibration_slots":len(residual),"test_slots":len(cap),"test_dates":len(set(days)),"scores":scores,"paired":pairs,
        "limitations":["Synthetic portfolio of top 20 historical median capacity units with complete fit/calibration records; not a real participant.",
        "Synchronized residual slots preserve empirical cross-unit dependence; independent permutations preserve exactly the same marginal values, not a fitted copula.",
-       "Twelve calibration slots, repeated samples do not create independent information. No VaR/CVaR or tail accuracy claim.",
-       "Sparse reused Friday dates, retrospective revised RF labels, no operational, financial or independent validation."]}
+       f"{len(residual)} calibration slots, repeated samples do not create independent information. No VaR/CVaR or tail accuracy claim.",
+       "Sparse retrospective revised RF labels; no operational, financial or independent validation."]}

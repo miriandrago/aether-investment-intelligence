@@ -5,6 +5,18 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 from public_workspace import SCENARIOS, DEFAULT, research, review, sensitivity, export
+from hosted_model import RequestBudget, authorize, synthesize
+
+@st.cache_resource
+def shared_budget():
+    return RequestBudget(limit=10,window=3600)
+
+def provider_config():
+    try:
+        return {k:st.secrets.get(k, '') for k in ('AETHER_GROQ_KEY','AETHER_GROQ_MODEL','AETHER_LIVE_CODE')}
+    except (FileNotFoundError,KeyError):
+        return {}
+
 
 st.set_page_config(page_title="Aether | Investment Research",page_icon="◇",layout="wide")
 st.markdown("""<style>
@@ -19,7 +31,9 @@ h1 {letter-spacing:-1.4px;}
 st.markdown('<div class="aether-kicker">AETHER / RESEARCH TERMINAL</div>',unsafe_allow_html=True)
 st.title("Investment intelligence")
 st.markdown('<div class="aether-sub">Climate · Energy · Regulatory Risk | Evidence-first decision support</div>',unsafe_allow_html=True)
-st.caption("PUBLIC RESEARCH DEMO  ·  Live deterministic tools  ·  Recorded LLM validation  ·  Session-only review")
+st.caption("PUBLIC RESEARCH DEMO  ·  Live research tools  ·  AI validation  ·  Session-only review")
+config=provider_config()
+live_enabled=all(config.get(k) for k in ("AETHER_GROQ_KEY","AETHER_GROQ_MODEL","AETHER_LIVE_CODE")) and len(config.get("AETHER_LIVE_CODE",""))>=12
 with st.sidebar:
     st.markdown("### Research configuration")
     choice=st.selectbox("Research scenario",list(SCENARIOS),index=0)
@@ -93,6 +107,12 @@ with tabs[1]:
             st.write(f"**{i:02d} · {t['tool'].replace('_',' ').title()}**")
             st.caption(t["status"])
     st.write("**Final · Human review required**")
+    if r.get("llm_draft"):
+        st.markdown("#### Live model-generated synthesis")
+        st.warning("Citation IDs checked; semantic accuracy and applicability require human review.")
+        for statement in r["llm_draft"]:
+            st.text(statement["text"])
+            st.caption("Evidence: "+", ".join(statement["citations"]))
     st.markdown("#### Retrieved sources")
     for c in r["claims"]:
         with st.container(border=True):
@@ -128,6 +148,28 @@ with tabs[2]:
         st.error("Rejected — export remains locked.")
     st.caption("Run a new investigation to create a new pending-review report.")
 with tabs[3]:
+    st.markdown("#### Live synthesis (controlled access)")
+    if live_enabled:
+        st.caption("One bounded API request using only the current fixed scenario and public source excerpts. No private research inputs. Provider charges or quotas may apply.")
+        if not saved["review"] and r["claims"] and not r.get("llm_draft"):
+            with st.form("live_generation"):
+                code=st.text_input("Authorized access code",type="password")
+                generate=st.form_submit_button("Generate live cited synthesis")
+            if generate:
+                if not authorize(code,config["AETHER_LIVE_CODE"]):
+                    st.error("Access not authorized.")
+                else:
+                    try:
+                        st.session_state.workspace=synthesize(saved,config["AETHER_GROQ_KEY"],config["AETHER_GROQ_MODEL"],shared_budget())
+                        st.rerun()
+                    except ValueError as exc:
+                        st.error(str(exc))
+        elif r.get("llm_draft"):
+            st.success("Live synthesis generated. See Evidence & agent trace and review before export.")
+        else:
+            st.caption("Run a new supported investigation before requesting synthesis.")
+    else:
+        st.caption("Live cloud synthesis is disabled until the owner configures credentials and an access code. The public research tools remain available without a key.")
     st.markdown("#### Verified generative AI example")
     case=json.loads((Path(__file__).resolve().parent/"data/verified_case.json").read_text(encoding="utf-8"))
     st.info("Recorded output from actual CI inference, not a live LLM response in this hosted application.")
@@ -138,6 +180,6 @@ with tabs[3]:
     st.write("Insufficient evidence; no generated draft.")
     st.markdown("[Inspect model test and artifacts]("+case["workflow"]+")")
     st.caption(case["note"])
-    st.write("**Full local version:** optional Qwen/Ollama generation, BGE hybrid retrieval, full legal ingestion and historical live market tools. The public version runs only the curated evidence and scenario tools to avoid exposing credentials or incurring inference costs.")
+    st.write("**Full local version:** optional Qwen/Ollama generation, BGE hybrid retrieval, full legal ingestion and historical live market tools. The public default uses curated evidence and scenario tools without external inference. Optional controlled cloud synthesis requires owner configuration.")
 st.divider()
 st.caption("Independent research prototype · Synthetic asset scenarios · No investment advice, legal advice, or compliance certification.")

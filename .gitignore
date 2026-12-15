@@ -225,3 +225,8 @@ __marimo__/
 # Generated investigation reports
 report*.json
 aether-report.json
+
+# Local research database and evaluation output
+*.sqlite3
+*.sqlite3-*
+evaluation.json

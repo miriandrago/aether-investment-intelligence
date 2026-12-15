@@ -1,0 +1,51 @@
+"""Local REST API. Start: uvicorn api:app --host 127.0.0.1 --port 8000"""
+import os
+import secrets
+from fastapi import FastAPI, HTTPException, Header, Depends
+from pydantic import BaseModel, Field
+from copilot import run, Store
+
+app=FastAPI(title="Aether Investment Intelligence",version="2.0.0",description="Local research prototype. No trading or investment advice.")
+def auth(x_aether_token:str=Header(default="")):
+    token=os.environ.get("AETHER_TOKEN")
+    if not token or not secrets.compare_digest(token,x_aether_token):
+        raise HTTPException(401,"Configure AETHER_TOKEN and supply X-Aether-Token")
+class Scenario(BaseModel):
+    hours:float=24
+    base_price:float=80
+    stress_price:float=120
+    wind_factor:float=.5
+    solar_factor:float=.8
+class Request(BaseModel):
+    question:str=Field(min_length=1,max_length=2000)
+    live:bool=False
+    start:str="2024-12-09"
+    end:str="2024-12-16"
+    model:str|None=None
+    scenario:Scenario=Field(default_factory=Scenario)
+class Review(BaseModel):
+    decision:str
+    reviewer:str=Field(min_length=1,max_length=120)
+    note:str=Field(min_length=1,max_length=2000)
+@app.get("/health")
+def health(): return {"status":"ok","version":"2.0.0"}
+@app.post("/reports",dependencies=[Depends(auth)])
+def create(req:Request):
+    try:
+        data=req.model_dump(); report=run(**data); Store().save(report)
+        return Store().read(report["id"])
+    except ValueError as exc: raise HTTPException(400,str(exc))
+@app.get("/reports/{id}",dependencies=[Depends(auth)])
+def read(id:str):
+    try: return Store().read(id)
+    except KeyError: raise HTTPException(404,"Not found")
+@app.post("/reports/{id}/review",dependencies=[Depends(auth)])
+def review(id:str,req:Review):
+    try: return Store().review(id,**req.model_dump())
+    except KeyError: raise HTTPException(404,"Not found")
+    except ValueError as exc: raise HTTPException(409,str(exc))
+@app.get("/reports/{id}/export",dependencies=[Depends(auth)])
+def export(id:str):
+    try: return Store().export(id)
+    except KeyError: raise HTTPException(404,"Not found")
+    except ValueError as exc: raise HTTPException(409,str(exc))

@@ -732,3 +732,19 @@ jobs:
         with:
           name: uk-cost-sensitivity
           path: uk-cost-sensitivity.json
+  uk-price-audit:
+    if: contains(github.event.head_commit.message, '[uk-price-audit]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3'
+      - run: python uk_price_audit.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: uk-price-audit
+          path: uk-price-audit.json

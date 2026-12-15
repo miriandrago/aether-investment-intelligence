@@ -35,7 +35,7 @@ flowchart TD
 
 ## What is implemented
 
-- **Evidence retrieval:** BM25 over a small curated, source-linked corpus, with article/section locators, short original excerpts and separately labeled summaries. Optional LLM selects evidence IDs and tool order; ungrounded generated free text is not accepted. This is constrained retrieval-augmented generation, not a full-document semantic RAG system.
+- **Evidence retrieval:** BM25 over a small curated, source-linked corpus, with article/section locators, short original excerpts and separately labeled summaries. Optional LLM selects evidence IDs and tool order and drafts a cited research synthesis. Invalid citation IDs are rejected; semantic support is not automatically proven. The default is constrained lexical RAG, not embedding-based semantic retrieval.
 - **Investigation:** historical SMARD hourly prices, generation, demand and forecast comparisons; Open-Meteo contextual historical wind. Explicit opt-in for network calls; missing tools are recorded, never substituted with invented observations. Existing price-event detector remains available through the CLI.
 - **Synthetic portfolio:** three fictional wind/solar assets with editable duration, baseline/stress prices and generation multipliers. Numerical results are calculated in Python, not by a model.
 - **Governance:** local SQLite report storage, SHA-256 fingerprints, tool traces, explicit review decisions and export gate. Reviewer identity is self-reported in the UI; this is not production-grade identity management or tamper-proof logging. EU AI Act/DORA references are informational; classification and current legal applicability require review.
@@ -56,6 +56,10 @@ See [curated corpus](data/evidence.json) for provenance, exact locators and shor
 - [SMARD](https://www.smard.de/en), [Open-Meteo historical API](https://open-meteo.com/en/docs/historical-weather-api)
 
 SMARD chart endpoints are unofficial and may change. Forecast vintage is not verified; retrospective comparisons are not trading backtests. Weather points are contextual, not fleet-weighted. Respect third-party data terms. No private institutional data are included.
+
+## Optional full-text legal ingestion
+
+Run `python ingest.py` to download the original official EUR-Lex HTML for the AI Act and DORA, extract article-linked text passages and record source-document SHA-256 and retrieval time. Enable the local full-text index in the UI/API. The index is not bundled and ingestion is not validated against live endpoints yet; an unexpected HTML format fails rather than silently substituting data. Review EU reuse terms and current consolidated legislation before institutional use. The ECB and BaFin entries remain curated short excerpts.
 
 ## API
 
@@ -79,7 +83,7 @@ Docker's default command runs Streamlit; local Ollama needs a separate network c
 
 Check [GitHub Actions](https://github.com/miriandrago/aether-investment-intelligence/actions) for actual CI outcomes. The previous core passed five local tests on synthetic fixtures. Version 2 adds unit tests and a development evaluation; do not treat the workflow configuration as proof of a passing run. Live API integration, actual local LLM operation, full browser execution and Docker execution require separate validation. No hosted demo or measured commercial performance is claimed.
 
-The corpus is deliberately small; keyword matches can be irrelevant. Citation matching proves provenance, not semantic correctness. No full PDF ingestion, vector database, LangGraph integration, independent benchmark, calibrated asset forecasting, causal inference, individual investment recommendation or enterprise compliance. Gross spot revenue excludes hedges, costs, taxes, contracts and balancing. Human approval permits research export only.
+The default corpus is deliberately small; keyword matches can be irrelevant. Citation matching proves provenance, not semantic correctness. No PDF ingestion, vector database, LangGraph integration, independent benchmark, calibrated asset forecasting, causal inference, individual investment recommendation or enterprise compliance. Gross spot revenue excludes hedges, costs, taxes, contracts and balancing. Human approval permits research export only.
 
 ## Technical walkthrough
 

@@ -222,3 +222,34 @@ jobs:
         with:
           name: heft-calibration-report
           path: heft-calibration-report.json
+  rebap-audit:
+    if: contains(github.event.head_commit.message, '[risk-api]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python rebap_audit.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: rebap-audit
+          path: rebap-audit.json
+  wind-model-export:
+    if: contains(github.event.head_commit.message, '[risk-api]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'xgboost>=2.1,<4'
+      - run: python train_wind_model.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: experimental-wind-model
+          path: wind-model/

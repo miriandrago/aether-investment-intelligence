@@ -11,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from aether import SMARD, investigate, timestamp, get_json
+from orchestration import execute_graph
 
 ROOT = Path(__file__).resolve().parent
 DB = os.environ.get("AETHER_DB", str(ROOT / "aether.sqlite3"))
@@ -37,7 +38,7 @@ def evidence_corpus(full_text=False):
         raise ValueError("Full-text index is empty or invalid")
     return CORPUS+extra
 
-def retrieve(question, k=3, full_text=False):
+def retrieve(question, k=3, full_text=False, retrieval_mode='lexical'):
     # Lexical BM25. No embedding claims.
     corpus=evidence_corpus(full_text)
     docs = [Counter(tokens(" ".join(x[t] for t in ("title","summary","tags","locator")))) for x in corpus]
@@ -54,7 +55,13 @@ def retrieve(question, k=3, full_text=False):
             idf = math.log(1+(len(docs)-n+.5)/(n+.5))
             score += idf*d[w]*2.2/(d[w]+1.2*(.25+.75*sum(d.values())/avg))
         scores.append((score,item))
-    return [{**item,"score":round(score,4)} for score,item in sorted(scores,key=lambda x:(-x[0],x[1]["id"]))[:k] if score >= 1.2]
+    lexical=[{**item,"score":round(score,4),"retrieval":"bm25"} for score,item in sorted(scores,key=lambda x:(-x[0],x[1]["id"]))[:max(k*3,10)] if score >= 1.2]
+    if retrieval_mode=="hybrid":
+        from semantic import hybrid
+        return hybrid(question,corpus,lexical,k)
+    if retrieval_mode!="lexical":
+        raise ValueError("Unknown retrieval mode")
+    return lexical[:k]
 
 def portfolio(hours=24, base_price=80., stress_price=120., wind_factor=.5, solar_factor=.8):
     vals=(hours,base_price,stress_price,wind_factor,solar_factor)
@@ -76,8 +83,11 @@ def portfolio(hours=24, base_price=80., stress_price=120., wind_factor=.5, solar
             "limitation":"Illustrative gross spot revenue, not profit, market valuation, expected return or observed asset output. Fixed assumptions; no hedges, costs, contracts or probabilities."}
 
 def ask_model(model, prompt):
-    body=json.dumps({"model":model,"prompt":prompt,"stream":False,"format":"json","options":{"temperature":0}}).encode()
-    return json.loads(get_json("http://127.0.0.1:11434/api/generate",body)["response"])
+    body=json.dumps({"model":model,"prompt":prompt,"stream":False,"format":"json","options":{"temperature":0,"num_predict":512}}).encode()
+    import urllib.request
+    req=urllib.request.Request("http://127.0.0.1:11434/api/generate",data=body,headers={"Content-Type":"application/json"})
+    with urllib.request.urlopen(req,timeout=180) as response:
+        return json.loads(json.load(response)["response"])
 
 def plan(question, live, model=None, model_fn=ask_model):
     q=set(tokens(question))
@@ -101,20 +111,22 @@ def plan(question, live, model=None, model_fn=ask_model):
             mode="llm_unavailable_fallback"
     return selected,mode
 
-def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, scenario=None, model_fn=ask_model, market_fn=None, full_text=False):
+def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, scenario=None, model_fn=ask_model, market_fn=None, full_text=False, retrieval_mode='lexical'):
     if not isinstance(question,str) or not question.strip() or len(question)>2000:
         raise ValueError("Research question must have 1–2000 characters")
+    if retrieval_mode not in ("lexical","hybrid"):
+        raise ValueError("Unknown retrieval mode")
     order,mode=plan(question,live,model,model_fn)
     report={"id":str(uuid.uuid4()),"created_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
             "question":question,"planner":mode,"model_requested":model,"trace":[],"evidence":[],"claims":[],
-            "portfolio":None,"market":None,"status":"pending_review","generation":"extractive","corpus_mode":"curated_plus_local" if full_text else "curated","llm_draft":[],
+            "portfolio":None,"market":None,"status":"pending_review","generation":"extractive","corpus_mode":"curated_plus_local" if full_text else "curated","llm_draft":[],"retrieval_mode":retrieval_mode,
             "limitations":["Curated, small historical evidence corpus; not comprehensive or current legal advice.",
                            "No automated recommendations, trades or external publication. Human review is a demo control.",
                            "Financial scenarios use synthetic assets and assumptions, not forecasts."]}
-    for tool in order:
+    def execute_tool(tool,report):
         try:
             if tool=="evidence":
-                report["evidence"]=retrieve(question,full_text=full_text)
+                report["evidence"]=retrieve(question,full_text=full_text,retrieval_mode=retrieval_mode)
                 status="ok" if report["evidence"] else "insufficient_evidence"
             elif tool=="portfolio":
                 report["portfolio"]=portfolio(**(scenario or {}))
@@ -128,8 +140,10 @@ def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, 
         except Exception as exc:
             status="unavailable"
             report["trace"].append({"tool":tool,"status":status,"error":str(exc)[:240]})
-            continue
+            return report
         report["trace"].append({"tool":tool,"status":status})
+        return report
+    report=execute_graph(order,report,execute_tool)
     evidence=report["evidence"]
     if evidence:
         # Optional GenAI selects and orders supported evidence only; generated free text is not trusted.

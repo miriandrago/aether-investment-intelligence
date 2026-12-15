@@ -58,7 +58,7 @@ def select(operator,q,history,target_start):
         scores.append((1-RISK_WEIGHT)*mean+RISK_WEIGHT*tail)
     return int(np.argmax(scores))
 
-def evaluate(test,bq,hq,actual,da,rebap):
+def evaluate(test,bq,hq,actual,da,rebap,report_start=None,available=None):
     history=[]; result=[]; counts={"conventional":{},"hybrid":{}}
     for ix in full_days(test):
         start=test[ix[0]][0]
@@ -71,8 +71,8 @@ def evaluate(test,bq,hq,actual,da,rebap):
         p=np.array([da[t] for t in keys]);over,under=np.array([rebap[t] for t in keys]).T
         op=np.array([test[i][3] for i in ix])
         # Only data from prior completed days, with explicit conservative latency.
-        eligible=[d for d in history if d["start"]+24*HOUR<=start-EMBARGO][-LOOKBACK:]
-        if len(eligible)==LOOKBACK:
+        eligible=[d for d in history if d["start"]+24*HOUR<=start-EMBARGO and (available is None or available(d["start"],start))][-LOOKBACK:]
+        if len(eligible)==LOOKBACK and (report_start is None or start>=report_start):
             row={"date":iso(start)[:10],"raw":float(cash(y,candidates(op,bq[ix])[0],p,over,under))}
             for key,q in (("conventional",bq[ix]),("hybrid",hq[ix])):
                 hs=[{"start":d["start"],"error":d[key+"_error"],"da":d["da"],"over":d["over"],"under":d["under"]} for d in eligible]

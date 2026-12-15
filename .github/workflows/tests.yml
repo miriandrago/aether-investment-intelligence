@@ -7,15 +7,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -v
       - run: python -m py_compile app.py aether.py copilot.py api.py evaluate.py ingest.py
       - run: python evaluate.py > evaluation.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: development-evaluation
           path: evaluation.json
@@ -23,13 +23,13 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python aether.py --start 2024-12-09 --end 2024-12-16 --output report.json
       - run: python -c "import json; r=json.load(open('report.json')); assert r['status']=='investigated',r"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: historical-investigation
           path: report.json
@@ -37,10 +37,59 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: pip install beautifulsoup4
       - run: python ingest.py
       - run: python -c "from copilot import retrieve; print([(e['id'], e['locator']) for e in retrieve('human oversight high-risk AI', full_text=True)])"
+  advanced-model-smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[advanced-smoke]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-semantic.txt
+      - run: python evaluate_hybrid.py > hybrid-evaluation.json
+      - run: |
+          docker run -d --name aether-ollama -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:11434/api/tags && break; sleep 2; done
+          docker exec aether-ollama ollama pull qwen2.5:1.5b
+          docker exec aether-ollama ollama list
+      - run: python advanced_smoke.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: real-model-and-hybrid-evaluation
+          path: |
+            advanced-report.json
+            hybrid-evaluation.json
+  docker-browser-smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[advanced-smoke]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: docker build -t aether:ci .
+      - run: |
+          docker run -d --name aether-ui -p 127.0.0.1:8501:8501 aether:ci
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8501/_stcore/health && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8501/_stcore/health
+      - run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          python capture_demo.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: browser-screenshots
+          path: screenshots/
+      - run: docker logs aether-ui
+        if: always()

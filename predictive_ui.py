@@ -110,6 +110,23 @@ def render():
         st.warning("The interval includes zero. Economic advantage is not statistically conclusive; forecast issuance vintage is unverified and penalties are hypothetical.")
         st.markdown("[New temporal holdout and evidence]("+c["workflow"]+")")
 
+    gp=Path(__file__).resolve().parent/"data/german_settlement_case.json"
+    if gp.exists():
+        g=json.loads(gp.read_text(encoding="utf-8"))
+        st.divider()
+        st.subheader("German historical-price settlement")
+        st.caption("October–December 2025 · 91 complete UTC days · hypothetical 0.1% national share · observed quarter-hour prices and generation.")
+        a,b,c=st.columns(3)
+        a.metric("Settled quarters",f"{g['settled_quarters']:,}")
+        b.metric("Hybrid simulated cash flow",f"€{g['strategies']['hybrid_p20']['cash_flow_eur']:,.0f}")
+        c.metric("Hybrid vs calibrated baseline",f"€{g['hybrid_minus_calibrated_eur']:,.0f}")
+        labels={"raw":"Published point forecast","calibrated_p20":"Conventional P20","hybrid_p20":"Conditional XGBoost P20","perfect_generation_reference":"Perfect generation reference"}
+        st.dataframe(pd.DataFrame([{"Strategy":label,"Simulated cash flow (EUR)":round(g["strategies"][k]["cash_flow_eur"],2),"Daily P05 cash flow (EUR)":round(g["strategies"][k]["daily_cash_flow_p05_eur"],2),"Lower-tail mean (EUR)":round(g["strategies"][k]["lower_tail_mean_daily_cash_flow_eur"],2)} for k,label in labels.items()]),hide_index=True)
+        st.warning("The hybrid model did not outperform conventional calibration under observed settlement prices. The earlier hypothetical penalty improvement is not evidence of actual revenue gains.")
+        with st.expander("Settlement methodology and limitations"):
+            for item in g["limitations"]: st.write("• "+item)
+            st.markdown("[Verified experiment]("+g["workflow"]+")")
+
     ukp=Path(__file__).resolve().parent/"data/heft_wind_case.json"
     if ukp.exists():
         uk=json.loads(ukp.read_text(encoding="utf-8"))

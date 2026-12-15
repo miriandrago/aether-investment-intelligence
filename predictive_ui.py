@@ -20,6 +20,8 @@ def render():
     a.metric("Held-out hours",f"{m['test_n']:,}")
     c.metric("Raw forecast MAE",f"{m['raw_point_mae_mwh']:,.0f} MWh")
     d.metric("Calibrated median MAE",f"{r['mae_mwh']:,.0f} MWh")
+    if r["mean_pinball_loss_mwh"]>=b["mean_pinball_loss_mwh"]:
+        st.warning("The experimental ridge model did not outperform the raw forecast with empirical residual calibration on this holdout. No accuracy improvement is claimed.")
     st.caption(f"Observed interval coverage: {r['coverage_p10_p90']:.1%} (nominal 80%). Coverage is measured on this holdout, not guaranteed for future periods.")
     st.markdown("#### Forecast and observed generation · 12 December 2024")
     df=pd.DataFrame(case["reference_day"])
@@ -31,7 +33,8 @@ def render():
     line=alt.Chart(lines).mark_line(strokeWidth=2).encode(x=x,y=alt.Y("Generation:Q",title="National onshore generation (MWh/hour)"),color=alt.Color("Series:N",scale=alt.Scale(domain=["Observed","Published forecast","Calibrated median"],range=["#e8eaf0","#8193a9","#62d3c6"])),tooltip=[alt.Tooltip("Time (UTC):T"),"Series",alt.Tooltip("Generation:Q",format=",.0f")])
     st.altair_chart(alt.layer(area,line).properties(height=285).configure_view(stroke=None).configure_legend(orient="bottom"),use_container_width=True)
     st.caption("Shaded band: empirical P10–P90. National wind generation, not actual portfolio production.")
-    st.markdown("#### Illustrative financial exposure")
+    st.markdown("#### Illustrative financial exposure · experimental ridge scenarios")
+    st.caption("Assumed exposure: 0.1% of German onshore generation; fixed delivery 25 MW; PPA/day-ahead €80, intraday €180, imbalance €250 per MWh. Not a specific wind farm or actual settlement.")
     fin=case["illustrative_financial_scenarios"]
     a,b,c=st.columns(3)
     for col,label,value in zip((a,b,c),("P10 cash flow","P50 cash flow","P90 cash flow"),fin["cash_flow_p10_p50_p90_eur"]):

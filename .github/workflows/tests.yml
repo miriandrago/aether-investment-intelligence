@@ -391,3 +391,20 @@ jobs:
         with:
           name: joint-tail-report
           path: joint-tail-report.json
+  q2-calibration:
+    if: contains(github.event.head_commit.message, '[q2-calibration]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scikit-learn>=1.5,<2' 'xgboost>=2.1,<4'
+      - run: python financial_calibration.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: q2-calibration-report
+          path: q2-calibration-report.json

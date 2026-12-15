@@ -76,3 +76,19 @@ def render():
         for item in w["limitations"]: st.write("• "+item)
         st.markdown("[Verified public-data experiment]("+w["workflow"]+")")
         st.caption("Input SHA-256: "+w["input_sha256"])
+
+    hp=Path(__file__).resolve().parent/"data/hybrid_weather_case.json"
+    if hp.exists():
+        h=json.loads(hp.read_text(encoding="utf-8"))
+        st.markdown("#### Conditional forecast-error model · development comparison")
+        model=h["hybrid_experimental"]; base=h["operator_calibrated"]
+        a,b,c=st.columns(3)
+        a.metric("Selected model",model["selected_model"].upper())
+        b.metric("Pinball loss reduction",f"{(1-model['mean_pinball_loss_mwh']/base['mean_pinball_loss_mwh']):.2%}")
+        c.metric("Illustrative penalty reduction",f"{(1-model['p20_cost_eur']/h['economic_scenario']['operator_p20_cost_eur']):.2%}")
+        st.caption("Compared with published forecast + residual calibration. Same previously inspected July–September 2025 period; not independent confirmation.")
+        st.dataframe(pd.DataFrame([{"Model":label,"Median MAE (MWh)":round(m["mae_mwh"],2),
+             "Pinball loss":round(m["mean_pinball_loss_mwh"],2),"Recall":f"{m['low_generation_recall']:.1%}",
+             "Coverage":f"{m['coverage_p10_p90']:.1%}"} for label,m in [("Conventional residual calibration",base),("Conditional ML",model)]]),hide_index=True)
+        st.caption("Point accuracy and recall deteriorated. Operator issue time is unverified; hypothetical asymmetric penalties are not observed cash savings.")
+        st.markdown("[Experiment and reproducibility artifacts]("+h["workflow"]+")")

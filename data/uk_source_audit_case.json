@@ -1,0 +1,217 @@
+{
+  "status": "source_audit_only",
+  "neso_resource": "81413643-508e-4358-8414-c87e7c4bcc43",
+  "samples": [
+    {
+      "date": "2025-02-03",
+      "period": 1,
+      "forecast_rows": 209,
+      "actual_rows": 0,
+      "forecast_units": 209,
+      "actual_units": 0,
+      "exact_identifier_overlap": 0,
+      "before_noon_d_minus_1_units": 209,
+      "before_cutoff_and_matched": 0,
+      "forecast_datetime_offset_minutes_from_expected_start": {
+        "0.0": 209
+      },
+      "actual_end_offset_minutes_from_expected_start": {},
+      "actual_publish_time_present": 0,
+      "forecast_fields": [
+        "Capacity",
+        "Date",
+        "Datetime",
+        "Generator_Full_Name",
+        "Generator_Name",
+        "Region",
+        "Settlement_Period",
+        "Timestamp",
+        "Wind_Forecast",
+        "_id"
+      ],
+      "actual_fields": []
+    },
+    {
+      "date": "2025-02-03",
+      "period": 12,
+      "forecast_rows": 209,
+      "actual_rows": 0,
+      "forecast_units": 209,
+      "actual_units": 0,
+      "exact_identifier_overlap": 0,
+      "before_noon_d_minus_1_units": 209,
+      "before_cutoff_and_matched": 0,
+      "forecast_datetime_offset_minutes_from_expected_start": {
+        "0.0": 209
+      },
+      "actual_end_offset_minutes_from_expected_start": {},
+      "actual_publish_time_present": 0,
+      "forecast_fields": [
+        "Capacity",
+        "Date",
+        "Datetime",
+        "Generator_Full_Name",
+        "Generator_Name",
+        "Region",
+        "Settlement_Period",
+        "Timestamp",
+        "Wind_Forecast",
+        "_id"
+      ],
+      "actual_fields": []
+    },
+    {
+      "date": "2025-07-07",
+      "period": 1,
+      "forecast_rows": 211,
+      "actual_rows": 0,
+      "forecast_units": 211,
+      "actual_units": 0,
+      "exact_identifier_overlap": 0,
+      "before_noon_d_minus_1_units": 211,
+      "before_cutoff_and_matched": 0,
+      "forecast_datetime_offset_minutes_from_expected_start": {
+        "0.0": 211
+      },
+      "actual_end_offset_minutes_from_expected_start": {},
+      "actual_publish_time_present": 0,
+      "forecast_fields": [
+        "Capacity",
+        "Date",
+        "Datetime",
+        "Generator_Full_Name",
+        "Generator_Name",
+        "Region",
+        "Settlement_Period",
+        "Timestamp",
+        "Wind_Forecast",
+        "_id"
+      ],
+      "actual_fields": []
+    },
+    {
+      "date": "2025-07-07",
+      "period": 12,
+      "forecast_rows": 211,
+      "actual_rows": 0,
+      "forecast_units": 211,
+      "actual_units": 0,
+      "exact_identifier_overlap": 0,
+      "before_noon_d_minus_1_units": 211,
+      "before_cutoff_and_matched": 0,
+      "forecast_datetime_offset_minutes_from_expected_start": {
+        "0.0": 211
+      },
+      "actual_end_offset_minutes_from_expected_start": {},
+      "actual_publish_time_present": 0,
+      "forecast_fields": [
+        "Capacity",
+        "Date",
+        "Datetime",
+        "Generator_Full_Name",
+        "Generator_Name",
+        "Region",
+        "Settlement_Period",
+        "Timestamp",
+        "Wind_Forecast",
+        "_id"
+      ],
+      "actual_fields": []
+    },
+    {
+      "date": "2025-10-26",
+      "period": 1,
+      "forecast_rows": 210,
+      "actual_rows": 1,
+      "forecast_units": 210,
+      "actual_units": 0,
+      "exact_identifier_overlap": 0,
+      "before_noon_d_minus_1_units": 210,
+      "before_cutoff_and_matched": 0,
+      "forecast_datetime_offset_minutes_from_expected_start": {
+        "0.0": 210
+      },
+      "actual_end_offset_minutes_from_expected_start": {
+        "30.0": 1
+      },
+      "actual_publish_time_present": 0,
+      "forecast_fields": [
+        "Capacity",
+        "Date",
+        "Datetime",
+        "Generator_Full_Name",
+        "Generator_Name",
+        "Region",
+        "Settlement_Period",
+        "Timestamp",
+        "Wind_Forecast",
+        "_id"
+      ],
+      "actual_fields": [
+        "bmUnit",
+        "dataset",
+        "halfHourEndTime",
+        "nationalGridBmUnitId",
+        "psrType",
+        "publishTime",
+        "quantity",
+        "settlementDate",
+        "settlementPeriod",
+        "settlementRunType"
+      ]
+    },
+    {
+      "date": "2025-10-26",
+      "period": 12,
+      "forecast_rows": 210,
+      "actual_rows": 1,
+      "forecast_units": 210,
+      "actual_units": 0,
+      "exact_identifier_overlap": 0,
+      "before_noon_d_minus_1_units": 210,
+      "before_cutoff_and_matched": 0,
+      "forecast_datetime_offset_minutes_from_expected_start": {
+        "0.0": 210
+      },
+      "actual_end_offset_minutes_from_expected_start": {
+        "30.0": 1
+      },
+      "actual_publish_time_present": 0,
+      "forecast_fields": [
+        "Capacity",
+        "Date",
+        "Datetime",
+        "Generator_Full_Name",
+        "Generator_Name",
+        "Region",
+        "Settlement_Period",
+        "Timestamp",
+        "Wind_Forecast",
+        "_id"
+      ],
+      "actual_fields": [
+        "bmUnit",
+        "dataset",
+        "halfHourEndTime",
+        "nationalGridBmUnitId",
+        "psrType",
+        "publishTime",
+        "quantity",
+        "settlementDate",
+        "settlementPeriod",
+        "settlementRunType"
+      ]
+    }
+  ],
+  "limitations": [
+    "Forecast publication timestamp documented as UK local time; audit dates avoid ambiguous publication hour, not a general DST parser.",
+    "Interim settlement quantities are MWh, not MW; observation vintage and release lag must be established separately.",
+    "Exact ID overlap is not proof of metering equivalence or asset identity. No forecast accuracy, customer value or license clearance claim."
+  ],
+  "provenance": {
+    "run_id": 49605096018,
+    "job_id": 152758723653,
+    "commit": "cfcc25e579b9864f63501b1b3f4d6905fc9f8131",
+    "verified_on": "2026-12-15"
+  }
+}

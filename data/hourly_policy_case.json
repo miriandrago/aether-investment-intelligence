@@ -1,0 +1,76 @@
+{
+  "days": 89,
+  "strategies": {
+    "conventional_fixed_p10": {
+      "total_cash_flow_eur": 2896900.1891097,
+      "daily_lower_tail_mean_10pct_eur": 10276.155610544944
+    },
+    "conventional_whole_day": {
+      "total_cash_flow_eur": 2896782.335820975,
+      "daily_lower_tail_mean_10pct_eur": 10276.155610544944
+    },
+    "conventional_uniform_hourly": {
+      "total_cash_flow_eur": 2893791.1611948125,
+      "daily_lower_tail_mean_10pct_eur": 10241.517335953371
+    },
+    "conventional_conditional_hourly": {
+      "total_cash_flow_eur": 2894655.3980489,
+      "daily_lower_tail_mean_10pct_eur": 10243.328905308426
+    },
+    "hybrid_fixed_p10": {
+      "total_cash_flow_eur": 2893039.4355519605,
+      "daily_lower_tail_mean_10pct_eur": 10643.777996394188
+    },
+    "hybrid_whole_day": {
+      "total_cash_flow_eur": 2893039.4355519605,
+      "daily_lower_tail_mean_10pct_eur": 10643.777996394188
+    },
+    "hybrid_uniform_hourly": {
+      "total_cash_flow_eur": 2885364.2304882584,
+      "daily_lower_tail_mean_10pct_eur": 10516.535184472179
+    },
+    "hybrid_conditional_hourly": {
+      "total_cash_flow_eur": 2891401.333238934,
+      "daily_lower_tail_mean_10pct_eur": 10540.169648895655
+    }
+  },
+  "hourly_policy_counts": {
+    "conventional_uniform_hourly": [
+      11,
+      1685,
+      14,
+      7,
+      419
+    ],
+    "conventional_conditional_hourly": [
+      9,
+      1731,
+      10,
+      5,
+      381
+    ],
+    "hybrid_uniform_hourly": [
+      3,
+      1702,
+      17,
+      13,
+      401
+    ],
+    "hybrid_conditional_hourly": [
+      3,
+      1749,
+      7,
+      5,
+      372
+    ]
+  },
+  "status": "post_holdout_development_hourly_optimizer",
+  "input_sha256": "607d106a594dd885edd82ed93bf1d7c4fc460620f00bd4f7e70a88d551c8870a",
+  "model_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "limitations": [
+    "Q1 already inspected; development diagnostic, not independent validation.",
+    "Conditional weighting is a heuristic based on published wind profiles, not a trained price model. Price and error paths paired, 45-day month-end availability assumption; original vintages unverified.",
+    "Hourly nominations constant within each quarter-hour block; no asset data, fees, PPA or market impact. No global optimum or forward risk calibration claim."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49566854421"
+}

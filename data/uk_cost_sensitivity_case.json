@@ -1,0 +1,1588 @@
+{
+  "status": "alternate_dates_retrospective_followup",
+  "scheduled_slots": 40,
+  "joined_rows": 8308,
+  "audit": [
+    {
+      "date": "2025-01-01",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 32,
+      "above_operational_capacity": 10,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-01-01",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 5,
+      "above_operational_capacity": 14,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-01-15",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 11,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-01-15",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 24,
+      "above_operational_capacity": 8,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-02-05",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 15,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-02-05",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 8,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-02-19",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 23,
+      "above_operational_capacity": 11,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 205
+    },
+    {
+      "date": "2025-02-19",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 27,
+      "above_operational_capacity": 7,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 205
+    },
+    {
+      "date": "2025-03-05",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 52,
+      "above_operational_capacity": 7,
+      "negative_forecast": 0,
+      "invalid_numeric": 3,
+      "joined": 206
+    },
+    {
+      "date": "2025-03-05",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 25,
+      "above_operational_capacity": 12,
+      "negative_forecast": 0,
+      "invalid_numeric": 3,
+      "joined": 206
+    },
+    {
+      "date": "2025-03-19",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 74,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-03-19",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 93,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-02",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 13,
+      "above_operational_capacity": 3,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-02",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 15,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-16",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 9,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-16",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 29,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 207
+    },
+    {
+      "date": "2025-05-07",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 74,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-05-07",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 40,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-05-21",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 44,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-05-21",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 6,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-04",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 24,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-04",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 38,
+      "above_operational_capacity": 3,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-18",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 13,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-18",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 42,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-02",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 70,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-02",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 20,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-16",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 47,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-16",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 102,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-08-06",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 42,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-08-06",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 14,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-08-20",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 11,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-08-20",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 26,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-09-03",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 34,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-09-03",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 13,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-09-17",
+      "period": 13,
+      "forecast_keys": 210,
+      "negative_meter": 21,
+      "above_operational_capacity": 3,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-09-17",
+      "period": 37,
+      "forecast_keys": 210,
+      "negative_meter": 10,
+      "above_operational_capacity": 9,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-01",
+      "period": 13,
+      "forecast_keys": 210,
+      "negative_meter": 31,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-01",
+      "period": 37,
+      "forecast_keys": 210,
+      "negative_meter": 10,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-15",
+      "period": 13,
+      "forecast_keys": 210,
+      "negative_meter": 74,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-15",
+      "period": 37,
+      "forecast_keys": 210,
+      "negative_meter": 68,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    }
+  ],
+  "limitations": [
+    "Protocol designed after prior pilot results; dates disjoint, assets and months overlap.",
+    "RF outcomes revised; no historical observation availability or operational claim.",
+    "Sparse delivery slots, six evaluation days; no statistical significance, financial result or commercial license clearance.",
+    "Conditional residual bins fixed before evaluation; all methods use the same rows and calibration dates."
+  ],
+  "input_sha256": "6c1c1578811d2499229df0879c83d4e736080da21d3293e5322b95acb4b7ef7a",
+  "evaluation": {
+    "train_rows": 3288,
+    "calibration_rows": 2508,
+    "test_rows": 2512,
+    "test_units": 210,
+    "test_dates": [
+      "2025-08-06",
+      "2025-08-20",
+      "2025-09-03",
+      "2025-09-17",
+      "2025-10-01",
+      "2025-10-15"
+    ],
+    "official_mae_mw": 16.64677068272293,
+    "methods": {
+      "pooled": {
+        "raw": {
+          "mae_mw": 16.554885536262248,
+          "normalized_mae": 0.13785615825461814,
+          "coverage": 0.8753980891719745,
+          "lower_miss": 0.05692675159235669,
+          "upper_miss": 0.06767515923566879,
+          "width_mw": 74.37958193724513,
+          "interval_score_mw": 97.0653509231054
+        },
+        "calibrated": {
+          "mae_mw": 16.554885536262248,
+          "normalized_mae": 0.13785615825461814,
+          "coverage": 0.8753980891719745,
+          "lower_miss": 0.05692675159235669,
+          "upper_miss": 0.06767515923566879,
+          "width_mw": 74.37958193724513,
+          "interval_score_mw": 97.0653509231054
+        },
+        "expansion": 0
+      },
+      "conditional": {
+        "raw": {
+          "mae_mw": 16.616413953712463,
+          "normalized_mae": 0.13755489146298308,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "calibrated": {
+          "mae_mw": 16.616413953712463,
+          "normalized_mae": 0.13755489146298308,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "expansion": 0
+      },
+      "ml": {
+        "raw": {
+          "mae_mw": 15.914080987814765,
+          "normalized_mae": 0.13057157855224888,
+          "coverage": 0.7894108280254777,
+          "lower_miss": 0.10549363057324841,
+          "upper_miss": 0.10509554140127389,
+          "width_mw": 47.45121900278027,
+          "interval_score_mw": 68.35097103721847
+        },
+        "calibrated": {
+          "mae_mw": 15.914080987814765,
+          "normalized_mae": 0.13057157855224888,
+          "coverage": 0.8136942675159236,
+          "lower_miss": 0.08837579617834394,
+          "upper_miss": 0.09792993630573249,
+          "width_mw": 47.98686240731718,
+          "interval_score_mw": 68.28929701475042
+        },
+        "expansion": 0.002396205055129417
+      },
+      "conditional_official_center": {
+        "raw": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "calibrated": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "expansion": 0
+      },
+      "ml_official_center": {
+        "raw": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.7973726114649682,
+          "lower_miss": 0.10549363057324841,
+          "upper_miss": 0.09713375796178345,
+          "width_mw": 47.47612124473443,
+          "interval_score_mw": 68.29606105728149
+        },
+        "calibrated": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.8192675159235668,
+          "lower_miss": 0.08877388535031847,
+          "upper_miss": 0.09195859872611464,
+          "width_mw": 47.98506438338467,
+          "interval_score_mw": 68.24524186007024
+        },
+        "expansion": 0.0022767612020939596
+      }
+    },
+    "paired_interval_diagnostics": {
+      "ml_vs_pooled": {
+        "dates": 6,
+        "days_improved": 6,
+        "days_tied": 0,
+        "equal_day_mean_gain": 28.79272087591666,
+        "row_weighted_mean_gain": 28.776053908355,
+        "leave_one_day_out_gain_range": [
+          25.279771156694984,
+          32.018250436446905
+        ],
+        "daily": [
+          {
+            "date": "2025-08-06",
+            "rows": 418,
+            "baseline_loss": 118.45358802299535,
+            "candidate_loss": 82.76840972630285,
+            "gain": 35.6851782966925
+          },
+          {
+            "date": "2025-08-20",
+            "rows": 420,
+            "baseline_loss": 80.03610109887234,
+            "candidate_loss": 56.04944367776308,
+            "gain": 23.986657421109257
+          },
+          {
+            "date": "2025-09-03",
+            "rows": 420,
+            "baseline_loss": 79.75882132649713,
+            "candidate_loss": 67.09374825323165,
+            "gain": 12.665073073265475
+          },
+          {
+            "date": "2025-09-17",
+            "rows": 418,
+            "baseline_loss": 98.03030931853698,
+            "candidate_loss": 80.29185122070596,
+            "gain": 17.738458097831014
+          },
+          {
+            "date": "2025-10-01",
+            "rows": 418,
+            "baseline_loss": 130.15888990076027,
+            "candidate_loss": 93.8354010061836,
+            "gain": 36.32348889457667
+          },
+          {
+            "date": "2025-10-15",
+            "rows": 418,
+            "baseline_loss": 76.11868189690745,
+            "candidate_loss": 29.76121242488237,
+            "gain": 46.35746947202507
+          }
+        ],
+        "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+      },
+      "ml_vs_conditional": {
+        "dates": 6,
+        "days_improved": 4,
+        "days_tied": 0,
+        "equal_day_mean_gain": 2.8940904839879598,
+        "row_weighted_mean_gain": 2.9020146566622063,
+        "leave_one_day_out_gain_range": [
+          1.2398276283360565,
+          4.904071921715064
+        ],
+        "daily": [
+          {
+            "date": "2025-08-06",
+            "rows": 418,
+            "baseline_loss": 77.45609963775898,
+            "candidate_loss": 82.76840972630285,
+            "gain": -5.312310088543867
+          },
+          {
+            "date": "2025-08-20",
+            "rows": 420,
+            "baseline_loss": 60.62498076233983,
+            "candidate_loss": 56.04944367776308,
+            "gain": 4.575537084576752
+          },
+          {
+            "date": "2025-09-03",
+            "rows": 420,
+            "baseline_loss": 78.25915301547913,
+            "candidate_loss": 67.09374825323165,
+            "gain": 11.165404762247476
+          },
+          {
+            "date": "2025-09-17",
+            "rows": 418,
+            "baseline_loss": 89.54299286950452,
+            "candidate_loss": 80.29185122070596,
+            "gain": 9.251141648798551
+          },
+          {
+            "date": "2025-10-01",
+            "rows": 418,
+            "baseline_loss": 86.67958430153604,
+            "candidate_loss": 93.8354010061836,
+            "gain": -7.155816704647563
+          },
+          {
+            "date": "2025-10-15",
+            "rows": 418,
+            "baseline_loss": 34.60179862637878,
+            "candidate_loss": 29.76121242488237,
+            "gain": 4.840586201496411
+          }
+        ],
+        "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+      },
+      "ml_official_center_vs_conditional_official_center": {
+        "dates": 6,
+        "days_improved": 4,
+        "days_tied": 0,
+        "equal_day_mean_gain": 2.938140877490625,
+        "row_weighted_mean_gain": 2.9460698113423818,
+        "leave_one_day_out_gain_range": [
+          1.2929421969008246,
+          4.939951739071771
+        ],
+        "daily": [
+          {
+            "date": "2025-08-06",
+            "rows": 418,
+            "baseline_loss": 77.45609963775898,
+            "candidate_loss": 82.76978152808282,
+            "gain": -5.313681890323835
+          },
+          {
+            "date": "2025-08-20",
+            "rows": 420,
+            "baseline_loss": 60.62498076233983,
+            "candidate_loss": 55.95409236999579,
+            "gain": 4.67088839234404
+          },
+          {
+            "date": "2025-09-03",
+            "rows": 420,
+            "baseline_loss": 78.25915301547913,
+            "candidate_loss": 67.0950187350395,
+            "gain": 11.164134280439626
+          },
+          {
+            "date": "2025-09-17",
+            "rows": 418,
+            "baseline_loss": 89.54299286950452,
+            "candidate_loss": 80.29885516670072,
+            "gain": 9.244137702803798
+          },
+          {
+            "date": "2025-10-01",
+            "rows": 418,
+            "baseline_loss": 86.67958430153604,
+            "candidate_loss": 93.75049773195114,
+            "gain": -7.070913430415104
+          },
+          {
+            "date": "2025-10-15",
+            "rows": 418,
+            "baseline_loss": 34.60179862637878,
+            "candidate_loss": 29.667518416283556,
+            "gain": 4.934280210095224
+          }
+        ],
+        "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+      }
+    },
+    "cost_sensitivity": {
+      "status": "exploratory_reused_sample_cost_sensitivity",
+      "scenarios": {
+        "1": {
+          "target_quantile": 0.5,
+          "calibration_shifts": {
+            "pooled": -0.005589727814965636,
+            "conditional": -0.0025054024862318676,
+            "ml": 0.0033266802678286606
+          },
+          "methods": {
+            "official": {
+              "mean_loss_units": 8.323385341361465,
+              "mean_commitment_mw": 39.270916323646496,
+              "mean_shortfall_mwh": 5.484195437898089,
+              "mean_surplus_mwh": 2.839189903463376,
+              "shortfall_frequency": 0.6234076433121019
+            },
+            "pooled_raw": {
+              "mean_loss_units": 8.242360835089043,
+              "mean_commitment_mw": 36.70585644817821,
+              "mean_shortfall_mwh": 4.802418215894807,
+              "mean_surplus_mwh": 3.4399426191942353,
+              "shortfall_frequency": 0.5195063694267515
+            },
+            "pooled_adjusted": {
+              "mean_loss_units": 8.251976333803043,
+              "mean_commitment_mw": 36.14271792035977,
+              "mean_shortfall_mwh": 4.666441333297197,
+              "mean_surplus_mwh": 3.585535000505847,
+              "shortfall_frequency": 0.5031847133757962
+            },
+            "conditional_raw": {
+              "mean_loss_units": 8.285977876541907,
+              "mean_commitment_mw": 35.78358890611232,
+              "mean_shortfall_mwh": 4.593659851104769,
+              "mean_surplus_mwh": 3.6923180254371397,
+              "shortfall_frequency": 0.4932324840764331
+            },
+            "conditional_adjusted": {
+              "mean_loss_units": 8.297697891103875,
+              "mean_commitment_mw": 35.52691633315255,
+              "mean_shortfall_mwh": 4.535351715145807,
+              "mean_surplus_mwh": 3.7623461759580663,
+              "shortfall_frequency": 0.48168789808917195
+            },
+            "ml_raw": {
+              "mean_loss_units": 7.941853996731673,
+              "mean_commitment_mw": 34.26403779900581,
+              "mean_shortfall_mwh": 4.041710134423022,
+              "mean_surplus_mwh": 3.9001438623086497,
+              "shortfall_frequency": 0.47770700636942676
+            },
+            "ml_adjusted": {
+              "mean_loss_units": 7.935781107613752,
+              "mean_commitment_mw": 34.612151118827654,
+              "mean_shortfall_mwh": 4.125702019819522,
+              "mean_surplus_mwh": 3.8100790877942305,
+              "shortfall_frequency": 0.49601910828025475
+            }
+          },
+          "paired": {
+            "raw": {
+              "dates": 6,
+              "days_improved": 4,
+              "days_tied": 0,
+              "equal_day_mean_gain": 0.3444814054453507,
+              "row_weighted_mean_gain": 0.34412387981023573,
+              "leave_one_day_out_gain_range": [
+                0.16572795685720781,
+                0.47318241060331284
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 11.44926939964546,
+                  "candidate_loss": 10.629263253781351,
+                  "gain": 0.8200061458641095
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 5.675385464101884,
+                  "candidate_loss": 5.789472989924504,
+                  "gain": -0.11408752582261972
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 8.606197198310948,
+                  "candidate_loss": 8.252199059302585,
+                  "gain": 0.35399813900836286
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 8.5369713619196,
+                  "candidate_loss": 8.469224716338953,
+                  "gain": 0.06774664558064636
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 12.17710228649745,
+                  "candidate_loss": 10.938853638111384,
+                  "gain": 1.2382486483860653
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 3.2819002716979733,
+                  "candidate_loss": 3.580923892042433,
+                  "gain": -0.29902362034445984
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            },
+            "adjusted": {
+              "dates": 6,
+              "days_improved": 4,
+              "days_tied": 0,
+              "equal_day_mean_gain": 0.3623711942039727,
+              "row_weighted_mean_gain": 0.3619167834901217,
+              "leave_one_day_out_gain_range": [
+                0.1807916628860272,
+                0.4762136287263875
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 11.452817298515283,
+                  "candidate_loss": 10.612631982526016,
+                  "gain": 0.8401853159892667
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 5.712039209848882,
+                  "candidate_loss": 5.762958623678573,
+                  "gain": -0.050919413829690896
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 8.543428373049041,
+                  "candidate_loss": 8.338506427407793,
+                  "gain": 0.20492194564124766
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 8.568159637502115,
+                  "candidate_loss": 8.451548192464701,
+                  "gain": 0.11661144503741383
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 12.190951846126316,
+                  "candidate_loss": 10.920682995332616,
+                  "gain": 1.2702688507937
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 3.3299868102864414,
+                  "candidate_loss": 3.5368277886945427,
+                  "gain": -0.20684097840810134
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            }
+          }
+        },
+        "2": {
+          "target_quantile": 0.3333333333333333,
+          "calibration_shifts": {
+            "pooled": 0.04442828180388795,
+            "conditional": 0.0007706317166493999,
+            "ml": 0.0007186692562531962
+          },
+          "methods": {
+            "official": {
+              "mean_loss_units": 13.807580779259554,
+              "mean_commitment_mw": 39.270916323646496,
+              "mean_shortfall_mwh": 5.484195437898089,
+              "mean_surplus_mwh": 2.839189903463376,
+              "shortfall_frequency": 0.6234076433121019
+            },
+            "pooled_raw": {
+              "mean_loss_units": 12.165058593685064,
+              "mean_commitment_mw": 29.622899050978013,
+              "mean_shortfall_mwh": 3.3286851639285113,
+              "mean_surplus_mwh": 5.50768826582804,
+              "shortfall_frequency": 0.35628980891719747
+            },
+            "pooled_adjusted": {
+              "mean_loss_units": 12.477222415891223,
+              "mean_commitment_mw": 33.517565780115675,
+              "mean_shortfall_mwh": 4.081850892853508,
+              "mean_surplus_mwh": 4.313520630184207,
+              "shortfall_frequency": 0.43829617834394907
+            },
+            "conditional_raw": {
+              "mean_loss_units": 12.340868267159282,
+              "mean_commitment_mw": 25.25446364107102,
+              "mean_shortfall_mwh": 2.6592158201020855,
+              "mean_surplus_mwh": 7.022436626955111,
+              "shortfall_frequency": 0.3499203821656051
+            },
+            "conditional_adjusted": {
+              "mean_loss_units": 12.337772660790906,
+              "mean_commitment_mw": 25.329393457371314,
+              "mean_shortfall_mwh": 2.6706722540293426,
+              "mean_surplus_mwh": 6.9964281527322205,
+              "shortfall_frequency": 0.3519108280254777
+            },
+            "ml_raw": {
+              "mean_loss_units": 11.12509995418839,
+              "mean_commitment_mw": 26.656015321105,
+              "mean_shortfall_mwh": 2.487551662450784,
+              "mean_surplus_mwh": 6.149996629286822,
+              "shortfall_frequency": 0.321656050955414
+            },
+            "ml_adjusted": {
+              "mean_loss_units": 11.122926364550711,
+              "mean_commitment_mw": 26.72563744403471,
+              "mean_shortfall_mwh": 2.49843081972651,
+              "mean_surplus_mwh": 6.12606472509769,
+              "shortfall_frequency": 0.3236464968152866
+            }
+          },
+          "paired": {
+            "raw": {
+              "dates": 6,
+              "days_improved": 5,
+              "days_tied": 0,
+              "equal_day_mean_gain": 1.216885523123146,
+              "row_weighted_mean_gain": 1.2157683129708916,
+              "leave_one_day_out_gain_range": [
+                0.9321214158765946,
+                1.4959437435974947
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 16.11620712574246,
+                  "candidate_loss": 14.798273198244202,
+                  "gain": 1.3179339274982578
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 8.667511580580063,
+                  "candidate_loss": 8.316617454004817,
+                  "gain": 0.35089412657524655
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 12.447204269352063,
+                  "candidate_loss": 11.767543300913578,
+                  "gain": 0.6796609684384851
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 15.458329414343462,
+                  "candidate_loss": 12.817623354987559,
+                  "gain": 2.640706059355903
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 16.889064607235483,
+                  "candidate_loss": 14.398540971115901,
+                  "gain": 2.4905236361195815
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 4.483959690316442,
+                  "candidate_loss": 4.66236526956504,
+                  "gain": -0.17840557924859812
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            },
+            "adjusted": {
+              "dates": 6,
+              "days_improved": 5,
+              "days_tied": 0,
+              "equal_day_mean_gain": 1.2159642829456496,
+              "row_weighted_mean_gain": 1.2148462962401962,
+              "leave_one_day_out_gain_range": [
+                0.9330052115827367,
+                1.4949343143624378
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 16.118887052845608,
+                  "candidate_loss": 14.79414265529041,
+                  "gain": 1.3247443975551985
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 8.654079347515058,
+                  "candidate_loss": 8.308332737756208,
+                  "gain": 0.34574660975884974
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 12.47623232099066,
+                  "candidate_loss": 11.7942416669081,
+                  "gain": 0.6819906540825595
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 15.44278957046873,
+                  "candidate_loss": 12.812029930708515,
+                  "gain": 2.630759639760214
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 16.88473418241863,
+                  "candidate_loss": 14.393303911763262,
+                  "gain": 2.4914302706553677
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 4.466876330952093,
+                  "candidate_loss": 4.645762205090385,
+                  "gain": -0.1788858741382917
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            }
+          }
+        },
+        "4": {
+          "target_quantile": 0.2,
+          "calibration_shifts": {
+            "pooled": 0.12246636828358301,
+            "conditional": 0.003621208605217024,
+            "ml": -0.0012868308879952826
+          },
+          "methods": {
+            "official": {
+              "mean_loss_units": 24.77597165505573,
+              "mean_commitment_mw": 39.270916323646496,
+              "mean_shortfall_mwh": 5.484195437898089,
+              "mean_surplus_mwh": 2.839189903463376,
+              "shortfall_frequency": 0.6234076433121019
+            },
+            "pooled_raw": {
+              "mean_loss_units": 16.56371172828541,
+              "mean_commitment_mw": 20.26857699538959,
+              "mean_shortfall_mwh": 1.9415095197183345,
+              "mean_surplus_mwh": 8.797673649412072,
+              "shortfall_frequency": 0.2249203821656051
+            },
+            "pooled_adjusted": {
+              "mean_loss_units": 18.638572239724994,
+              "mean_commitment_mw": 29.15478416334493,
+              "mean_shortfall_mwh": 3.245102338801785,
+              "mean_surplus_mwh": 5.6581628845178535,
+              "shortfall_frequency": 0.34912420382165604
+            },
+            "conditional_raw": {
+              "mean_loss_units": 16.11649231568069,
+              "mean_commitment_mw": 10.087353789794184,
+              "mean_shortfall_mwh": 0.8339433166378494,
+              "mean_surplus_mwh": 12.780719049129292,
+              "shortfall_frequency": 0.2300955414012739
+            },
+            "conditional_adjusted": {
+              "mean_loss_units": 16.110131851748363,
+              "mean_commitment_mw": 10.39622269020531,
+              "mean_shortfall_mwh": 0.863558113892497,
+              "mean_surplus_mwh": 12.655899396178375,
+              "shortfall_frequency": 0.23845541401273884
+            },
+            "ml_raw": {
+              "mean_loss_units": 14.081130487237292,
+              "mean_commitment_mw": 19.78201456170621,
+              "mean_shortfall_mwh": 1.396337028140372,
+              "mean_surplus_mwh": 8.495782374675803,
+              "shortfall_frequency": 0.24880573248407642
+            },
+            "ml_adjusted": {
+              "mean_loss_units": 14.073398389351528,
+              "mean_commitment_mw": 19.66880624177173,
+              "mean_shortfall_mwh": 1.3834697765697719,
+              "mean_surplus_mwh": 8.539519283072442,
+              "shortfall_frequency": 0.24522292993630573
+            }
+          },
+          "paired": {
+            "raw": {
+              "dates": 6,
+              "days_improved": 4,
+              "days_tied": 0,
+              "equal_day_mean_gain": 2.03271955982295,
+              "row_weighted_mean_gain": 2.0353618284434,
+              "leave_one_day_out_gain_range": [
+                0.7370122942897257,
+                3.1125105628964764
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 16.80562211405776,
+                  "candidate_loss": 20.17185756960244,
+                  "gain": -3.3662354555446825
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 12.944700670196069,
+                  "candidate_loss": 9.978506122287012,
+                  "gain": 2.9661945479090566
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 18.42171694474655,
+                  "candidate_loss": 14.003782985724571,
+                  "gain": 4.417933959021978
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 24.628012854220902,
+                  "candidate_loss": 16.11675696673183,
+                  "gain": 8.511255887489071
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 18.00400812944509,
+                  "candidate_loss": 18.546732272202764,
+                  "gain": -0.5427241427576739
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 5.899039435084849,
+                  "candidate_loss": 5.689146872264899,
+                  "gain": 0.2098925628199506
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            },
+            "adjusted": {
+              "dates": 6,
+              "days_improved": 4,
+              "days_tied": 0,
+              "equal_day_mean_gain": 2.0339942035085197,
+              "row_weighted_mean_gain": 2.0367334623968345,
+              "leave_one_day_out_gain_range": [
+                0.7494035245057915,
+                3.1079043521373464
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 16.8248979838704,
+                  "candidate_loss": 20.160454523506015,
+                  "gain": -3.335556539635615
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 12.894693236003288,
+                  "candidate_loss": 9.99252524596727,
+                  "gain": 2.902167990036018
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 18.530378645714116,
+                  "candidate_loss": 13.924049065009758,
+                  "gain": 4.606329580704358
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 24.580274657661665,
+                  "candidate_loss": 16.123327059139505,
+                  "gain": 8.45694759852216
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 17.98894462664438,
+                  "candidate_loss": 18.542613093734207,
+                  "gain": -0.5536684670898282
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 5.845406706155095,
+                  "candidate_loss": 5.71766164764107,
+                  "gain": 0.12774505851402473
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            }
+          }
+        },
+        "9": {
+          "target_quantile": 0.1,
+          "calibration_shifts": {
+            "pooled": 0.2543612124866115,
+            "conditional": 0.0054533497949668394,
+            "ml": -0.002231568922516902
+          },
+          "methods": {
+            "official": {
+              "mean_loss_units": 52.19694884454618,
+              "mean_commitment_mw": 39.270916323646496,
+              "mean_shortfall_mwh": 5.484195437898089,
+              "mean_surplus_mwh": 2.839189903463376,
+              "shortfall_frequency": 0.6234076433121019
+            },
+            "pooled_raw": {
+              "mean_loss_units": 20.700989601402803,
+              "mean_commitment_mw": 8.900564188556212,
+              "mean_shortfall_mwh": 0.8160819068292376,
+              "mean_surplus_mwh": 13.356252439939668,
+              "shortfall_frequency": 0.16839171974522293
+            },
+            "pooled_adjusted": {
+              "mean_loss_units": 28.135330006549314,
+              "mean_commitment_mw": 22.75866533605915,
+              "mean_shortfall_mwh": 2.2524210047190354,
+              "mean_surplus_mwh": 7.863540964077996,
+              "shortfall_frequency": 0.2515923566878981
+            },
+            "conditional_raw": {
+              "mean_loss_units": 17.423159515177773,
+              "mean_commitment_mw": 3.312083469993076,
+              "mean_shortfall_mwh": 0.20887486227857766,
+              "mean_surplus_mwh": 15.543285754670576,
+              "shortfall_frequency": 0.1715764331210191
+            },
+            "conditional_adjusted": {
+              "mean_loss_units": 17.454122370394977,
+              "mean_commitment_mw": 3.6368913236626637,
+              "mean_shortfall_mwh": 0.22821154048377745,
+              "mean_surplus_mwh": 15.40021850604098,
+              "shortfall_frequency": 0.17754777070063693
+            },
+            "ml_raw": {
+              "mean_loss_units": 16.959419361962265,
+              "mean_commitment_mw": 10.61056869385531,
+              "mean_shortfall_mwh": 0.5274251081501383,
+              "mean_surplus_mwh": 12.212593388611019,
+              "shortfall_frequency": 0.18272292993630573
+            },
+            "ml_adjusted": {
+              "mean_loss_units": 16.92574874562892,
+              "mean_commitment_mw": 10.44804983718198,
+              "mean_shortfall_mwh": 0.5159321036831372,
+              "mean_surplus_mwh": 12.282359812480681,
+              "shortfall_frequency": 0.17953821656050956
+            }
+          },
+          "paired": {
+            "raw": {
+              "dates": 6,
+              "days_improved": 4,
+              "days_tied": 0,
+              "equal_day_mean_gain": 0.45904985932837183,
+              "row_weighted_mean_gain": 0.46374015321551026,
+              "leave_one_day_out_gain_range": [
+                -0.4785176698602248,
+                1.7132101629412424
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 16.485118256558994,
+                  "candidate_loss": 20.100017637333305,
+                  "gain": -3.614899380774311
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 15.751632077833069,
+                  "candidate_loss": 12.797339808461064,
+                  "gain": 2.9542922693720044
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 20.952306324815154,
+                  "candidate_loss": 17.09748975328347,
+                  "gain": 3.8548165715316856
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 26.925942406229254,
+                  "candidate_loss": 21.7790549009579,
+                  "gain": 5.146887505271355
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 17.38826053393049,
+                  "candidate_loss": 23.200012192666474,
+                  "gain": -5.811751658735982
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 7.026809360731777,
+                  "candidate_loss": 6.8018555114262975,
+                  "gain": 0.22495384930547946
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            },
+            "adjusted": {
+              "dates": 6,
+              "days_improved": 4,
+              "days_tied": 0,
+              "equal_day_mean_gain": 0.5235649075565697,
+              "row_weighted_mean_gain": 0.5283736247660614,
+              "leave_one_day_out_gain_range": [
+                -0.3987597812677057,
+                1.77547110862005
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 16.540401627402872,
+                  "candidate_loss": 20.01514938606745,
+                  "gain": -3.474747758664577
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 15.73809936654451,
+                  "candidate_loss": 12.840374693804781,
+                  "gain": 2.897724672739729
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 21.157556503761796,
+                  "candidate_loss": 16.96840254626681,
+                  "gain": 4.189153957494987
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 26.894212604590948,
+                  "candidate_loss": 21.759024252913,
+                  "gain": 5.135188351677947
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 17.415459248573125,
+                  "candidate_loss": 23.15142534633396,
+                  "gain": -5.7359660977608335
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 6.969495727336254,
+                  "candidate_loss": 6.839459407484088,
+                  "gain": 0.13003631985216568
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            }
+          }
+        },
+        "19": {
+          "target_quantile": 0.05,
+          "calibration_shifts": {
+            "pooled": 0.30868243732388184,
+            "conditional": 0.0062730446394858985,
+            "ml": -0.002679266063131515
+          },
+          "methods": {
+            "official": {
+              "mean_loss_units": 107.03890322352707,
+              "mean_commitment_mw": 39.270916323646496,
+              "mean_shortfall_mwh": 5.484195437898089,
+              "mean_surplus_mwh": 2.839189903463376,
+              "shortfall_frequency": 0.6234076433121019
+            },
+            "pooled_raw": {
+              "mean_loss_units": 19.990323615556015,
+              "mean_commitment_mw": 2.36345062164527,
+              "mean_shortfall_mwh": 0.2090798149495055,
+              "mean_surplus_mwh": 16.017807131515408,
+              "shortfall_frequency": 0.14729299363057324
+            },
+            "pooled_adjusted": {
+              "mean_loss_units": 32.66672634852701,
+              "mean_commitment_mw": 11.668676101975773,
+              "mean_shortfall_mwh": 1.075530588606318,
+              "mean_surplus_mwh": 12.231645165006967,
+              "shortfall_frequency": 0.1767515923566879
+            },
+            "conditional_raw": {
+              "mean_loss_units": 18.15168504500389,
+              "mean_commitment_mw": 0.89918762220245,
+              "mean_shortfall_mwh": 0.08054131143582903,
+              "mean_surplus_mwh": 16.62140012772314,
+              "shortfall_frequency": 0.151671974522293
+            },
+            "conditional_adjusted": {
+              "mean_loss_units": 18.254867736775086,
+              "mean_commitment_mw": 1.1025419555421776,
+              "mean_shortfall_mwh": 0.09078430435788203,
+              "mean_surplus_mwh": 16.529965953975328,
+              "shortfall_frequency": 0.1552547770700637
+            },
+            "ml_raw": {
+              "mean_loss_units": 17.462470134529763,
+              "mean_commitment_mw": 6.0195468777733705,
+              "mean_shortfall_mwh": 0.1740895473013956,
+              "mean_surplus_mwh": 14.154768735803245,
+              "shortfall_frequency": 0.16361464968152867
+            },
+            "ml_adjusted": {
+              "mean_loss_units": 17.37497273497668,
+              "mean_commitment_mw": 5.858208200929151,
+              "mean_shortfall_mwh": 0.16568121040263617,
+              "mean_surplus_mwh": 14.227029737326594,
+              "shortfall_frequency": 0.1588375796178344
+            }
+          },
+          "paired": {
+            "raw": {
+              "dates": 6,
+              "days_improved": 4,
+              "days_tied": 0,
+              "equal_day_mean_gain": 0.687972936799426,
+              "row_weighted_mean_gain": 0.6892149104741292,
+              "leave_one_day_out_gain_range": [
+                -0.15653090162934102,
+                1.2260594643406288
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 16.486004657697322,
+                  "candidate_loss": 18.460983593291285,
+                  "gain": -1.9749789355939633
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 16.681576639023596,
+                  "candidate_loss": 15.964021760058273,
+                  "gain": 0.7175548789653234
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 21.27269965071613,
+                  "candidate_loss": 19.05438972065539,
+                  "gain": 2.218309930060741
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 28.016334648325863,
+                  "candidate_loss": 23.105842519382602,
+                  "gain": 4.910492128943261
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 18.287954858289336,
+                  "candidate_loss": 20.290414559195924,
+                  "gain": -2.002459700906588
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 8.157640743245105,
+                  "candidate_loss": 7.898721423917324,
+                  "gain": 0.25891931932778167
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            },
+            "adjusted": {
+              "dates": 6,
+              "days_improved": 4,
+              "days_tied": 0,
+              "equal_day_mean_gain": 0.8783764465137801,
+              "row_weighted_mean_gain": 0.879895001798404,
+              "leave_one_day_out_gain_range": [
+                0.07837884571757545,
+                1.4118654266159518
+              ],
+              "daily": [
+                {
+                  "date": "2025-08-06",
+                  "rows": 418,
+                  "baseline_loss": 16.602471864480336,
+                  "candidate_loss": 18.266234660168482,
+                  "gain": -1.6637627956881467
+                },
+                {
+                  "date": "2025-08-20",
+                  "rows": 420,
+                  "baseline_loss": 16.78727812661803,
+                  "candidate_loss": 15.915880099705733,
+                  "gain": 0.8713980269122974
+                },
+                {
+                  "date": "2025-09-03",
+                  "rows": 420,
+                  "baseline_loss": 21.66138037116338,
+                  "candidate_loss": 18.868720067560655,
+                  "gain": 2.792660303602723
+                },
+                {
+                  "date": "2025-09-17",
+                  "rows": 418,
+                  "baseline_loss": 27.975799654901422,
+                  "candidate_loss": 23.09743520440662,
+                  "gain": 4.878364450494804
+                },
+                {
+                  "date": "2025-10-01",
+                  "rows": 418,
+                  "baseline_loss": 18.366596214632697,
+                  "candidate_loss": 20.155664668629775,
+                  "gain": -1.7890684539970785
+                },
+                {
+                  "date": "2025-10-15",
+                  "rows": 418,
+                  "baseline_loss": 8.126403045198044,
+                  "candidate_loss": 7.945735897439962,
+                  "gain": 0.1806671477580819
+                }
+              ],
+              "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+            }
+          }
+        }
+      },
+      "limitations": [
+        "Fixed hypothetical ratios, not actual market prices; cost units cannot be monetized.",
+        "Quantiles refit for each ratio; signed calibration correction is empirical, not a coverage guarantee.",
+        "Nonnegative commitments, signed RF outcomes, no portfolio netting or contract constraints.",
+        "Same six previously inspected test dates; no confirmatory or commercial claim."
+      ]
+    }
+  },
+  "provenance": {
+    "run_id": 49611820984,
+    "job_id": 152782909984,
+    "commit": "4666c7345d425c01684869a100dac9f7436a1adb",
+    "verified_on": "2026-12-15"
+  }
+}

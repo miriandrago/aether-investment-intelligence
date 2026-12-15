@@ -87,6 +87,18 @@ As a second data path, `heft_audit.py` downloads and verifies four pinned files 
 
 [Independent data audit](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547975474). Future benchmark requires validating the forecast availability cutoff, units and time alignment before fitting and evaluating on the separate competition period.
 
+### Conditional forecast-error experiment — verified developmental result
+
+[Actual hybrid run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49550475979) · [Recorded metrics](data/hybrid_weather_case.json)
+
+XGBoost was selected on validation pinball loss for the conditional residual model. On the previously inspected July–September 2025 period it reduced pinball loss from 359.80 to 341.81 (5.00%) and hypothetical P20 penalty from €131,618.78 to €124,147.78 (5.68%), compared to conventional residual calibration. Median MAE worsened from 1,039.83 to 1,057.42 MWh/hour, recall fell from 83.49% to 75.23%, and precision rose from 82.73% to 88.17%. Do not infer operational superiority from this development comparison: forecast vintage is unverified, prices are assumed, and this is not a fresh holdout.
+
+### UK wind-only historical-price experiment
+
+The [HEFTcom source audit](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49550429536) verified all four downloads. The actual forecast schema has `reference_time` (datetime), `valid_time` (integer lead axis 0–120), latitude and longitude. `heft_wind.py` implements a separate Hornsea 1 wind-only experiment using the documented previous-day 00 UTC reference run, same-run interpolation and 30-minute generation, day-ahead and single-system settlement price observations. The competition submission cutoff is 09:20 UTC on the previous day ([official guide](https://github.com/jbrowell/HEFTcom24)); actual source delivery latency is not independently recorded. A fixed UTC day rather than exact market-day calendar is used. Training, validation and February–May 2024 test dates are separated; a bidding quantile is chosen on validation revenue only. The cash flow uses the competition-inspired quadratic imbalance penalty and historical GBP prices, not German reBAP. It is wind-only, retrospective and compared to a simple training climatology; no official competition rank or commercial savings are claimed. 
+
+Reproduce: install `xarray netCDF4 scikit-learn` with the existing dependencies and run `python heft_wind.py`. The external-data execution must complete before any result is claimed.
+
 ## Explore the workspace
 
 ```bash

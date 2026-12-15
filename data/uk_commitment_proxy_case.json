@@ -1,0 +1,881 @@
+{
+  "status": "alternate_dates_retrospective_followup",
+  "scheduled_slots": 40,
+  "joined_rows": 8308,
+  "audit": [
+    {
+      "date": "2025-01-01",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 32,
+      "above_operational_capacity": 10,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-01-01",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 5,
+      "above_operational_capacity": 14,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-01-15",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 11,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-01-15",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 24,
+      "above_operational_capacity": 8,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-02-05",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 15,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-02-05",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 8,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-02-19",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 23,
+      "above_operational_capacity": 11,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 205
+    },
+    {
+      "date": "2025-02-19",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 27,
+      "above_operational_capacity": 7,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 205
+    },
+    {
+      "date": "2025-03-05",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 52,
+      "above_operational_capacity": 7,
+      "negative_forecast": 0,
+      "invalid_numeric": 3,
+      "joined": 206
+    },
+    {
+      "date": "2025-03-05",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 25,
+      "above_operational_capacity": 12,
+      "negative_forecast": 0,
+      "invalid_numeric": 3,
+      "joined": 206
+    },
+    {
+      "date": "2025-03-19",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 74,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-03-19",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 93,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-02",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 13,
+      "above_operational_capacity": 3,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-02",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 15,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-16",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 9,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-16",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 29,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 207
+    },
+    {
+      "date": "2025-05-07",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 74,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-05-07",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 40,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-05-21",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 44,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-05-21",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 6,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-04",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 24,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-04",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 38,
+      "above_operational_capacity": 3,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-18",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 13,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-18",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 42,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-02",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 70,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-02",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 20,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-16",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 47,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-16",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 102,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-08-06",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 42,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-08-06",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 14,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-08-20",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 11,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-08-20",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 26,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-09-03",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 34,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-09-03",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 13,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-09-17",
+      "period": 13,
+      "forecast_keys": 210,
+      "negative_meter": 21,
+      "above_operational_capacity": 3,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-09-17",
+      "period": 37,
+      "forecast_keys": 210,
+      "negative_meter": 10,
+      "above_operational_capacity": 9,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-01",
+      "period": 13,
+      "forecast_keys": 210,
+      "negative_meter": 31,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-01",
+      "period": 37,
+      "forecast_keys": 210,
+      "negative_meter": 10,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-15",
+      "period": 13,
+      "forecast_keys": 210,
+      "negative_meter": 74,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-15",
+      "period": 37,
+      "forecast_keys": 210,
+      "negative_meter": 68,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    }
+  ],
+  "limitations": [
+    "Protocol designed after prior pilot results; dates disjoint, assets and months overlap.",
+    "RF outcomes revised; no historical observation availability or operational claim.",
+    "Sparse delivery slots, six evaluation days; no statistical significance, financial result or commercial license clearance.",
+    "Conditional residual bins fixed before evaluation; all methods use the same rows and calibration dates."
+  ],
+  "input_sha256": "6c1c1578811d2499229df0879c83d4e736080da21d3293e5322b95acb4b7ef7a",
+  "evaluation": {
+    "train_rows": 3288,
+    "calibration_rows": 2508,
+    "test_rows": 2512,
+    "test_units": 210,
+    "test_dates": [
+      "2025-08-06",
+      "2025-08-20",
+      "2025-09-03",
+      "2025-09-17",
+      "2025-10-01",
+      "2025-10-15"
+    ],
+    "official_mae_mw": 16.64677068272293,
+    "methods": {
+      "pooled": {
+        "raw": {
+          "mae_mw": 16.554885536262248,
+          "normalized_mae": 0.13785615825461814,
+          "coverage": 0.8753980891719745,
+          "lower_miss": 0.05692675159235669,
+          "upper_miss": 0.06767515923566879,
+          "width_mw": 74.37958193724513,
+          "interval_score_mw": 97.0653509231054
+        },
+        "calibrated": {
+          "mae_mw": 16.554885536262248,
+          "normalized_mae": 0.13785615825461814,
+          "coverage": 0.8753980891719745,
+          "lower_miss": 0.05692675159235669,
+          "upper_miss": 0.06767515923566879,
+          "width_mw": 74.37958193724513,
+          "interval_score_mw": 97.0653509231054
+        },
+        "expansion": 0
+      },
+      "conditional": {
+        "raw": {
+          "mae_mw": 16.616413953712463,
+          "normalized_mae": 0.13755489146298308,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "calibrated": {
+          "mae_mw": 16.616413953712463,
+          "normalized_mae": 0.13755489146298308,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "expansion": 0
+      },
+      "ml": {
+        "raw": {
+          "mae_mw": 15.914080987814765,
+          "normalized_mae": 0.13057157855224888,
+          "coverage": 0.7894108280254777,
+          "lower_miss": 0.10549363057324841,
+          "upper_miss": 0.10509554140127389,
+          "width_mw": 47.45121900278027,
+          "interval_score_mw": 68.35097103721847
+        },
+        "calibrated": {
+          "mae_mw": 15.914080987814765,
+          "normalized_mae": 0.13057157855224888,
+          "coverage": 0.8136942675159236,
+          "lower_miss": 0.08837579617834394,
+          "upper_miss": 0.09792993630573249,
+          "width_mw": 47.98686240731718,
+          "interval_score_mw": 68.28929701475042
+        },
+        "expansion": 0.002396205055129417
+      },
+      "conditional_official_center": {
+        "raw": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "calibrated": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "expansion": 0
+      },
+      "ml_official_center": {
+        "raw": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.7973726114649682,
+          "lower_miss": 0.10549363057324841,
+          "upper_miss": 0.09713375796178345,
+          "width_mw": 47.47612124473443,
+          "interval_score_mw": 68.29606105728149
+        },
+        "calibrated": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.8192675159235668,
+          "lower_miss": 0.08877388535031847,
+          "upper_miss": 0.09195859872611464,
+          "width_mw": 47.98506438338467,
+          "interval_score_mw": 68.24524186007024
+        },
+        "expansion": 0.0022767612020939596
+      }
+    },
+    "paired_interval_diagnostics": {
+      "ml_vs_pooled": {
+        "dates": 6,
+        "days_improved": 6,
+        "days_tied": 0,
+        "equal_day_mean_gain": 28.79272087591666,
+        "row_weighted_mean_gain": 28.776053908355,
+        "leave_one_day_out_gain_range": [
+          25.279771156694984,
+          32.018250436446905
+        ],
+        "daily": [
+          {
+            "date": "2025-08-06",
+            "rows": 418,
+            "baseline_loss": 118.45358802299535,
+            "candidate_loss": 82.76840972630285,
+            "gain": 35.6851782966925
+          },
+          {
+            "date": "2025-08-20",
+            "rows": 420,
+            "baseline_loss": 80.03610109887234,
+            "candidate_loss": 56.04944367776308,
+            "gain": 23.986657421109257
+          },
+          {
+            "date": "2025-09-03",
+            "rows": 420,
+            "baseline_loss": 79.75882132649713,
+            "candidate_loss": 67.09374825323165,
+            "gain": 12.665073073265475
+          },
+          {
+            "date": "2025-09-17",
+            "rows": 418,
+            "baseline_loss": 98.03030931853698,
+            "candidate_loss": 80.29185122070596,
+            "gain": 17.738458097831014
+          },
+          {
+            "date": "2025-10-01",
+            "rows": 418,
+            "baseline_loss": 130.15888990076027,
+            "candidate_loss": 93.8354010061836,
+            "gain": 36.32348889457667
+          },
+          {
+            "date": "2025-10-15",
+            "rows": 418,
+            "baseline_loss": 76.11868189690745,
+            "candidate_loss": 29.76121242488237,
+            "gain": 46.35746947202507
+          }
+        ],
+        "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+      },
+      "ml_vs_conditional": {
+        "dates": 6,
+        "days_improved": 4,
+        "days_tied": 0,
+        "equal_day_mean_gain": 2.8940904839879598,
+        "row_weighted_mean_gain": 2.9020146566622063,
+        "leave_one_day_out_gain_range": [
+          1.2398276283360565,
+          4.904071921715064
+        ],
+        "daily": [
+          {
+            "date": "2025-08-06",
+            "rows": 418,
+            "baseline_loss": 77.45609963775898,
+            "candidate_loss": 82.76840972630285,
+            "gain": -5.312310088543867
+          },
+          {
+            "date": "2025-08-20",
+            "rows": 420,
+            "baseline_loss": 60.62498076233983,
+            "candidate_loss": 56.04944367776308,
+            "gain": 4.575537084576752
+          },
+          {
+            "date": "2025-09-03",
+            "rows": 420,
+            "baseline_loss": 78.25915301547913,
+            "candidate_loss": 67.09374825323165,
+            "gain": 11.165404762247476
+          },
+          {
+            "date": "2025-09-17",
+            "rows": 418,
+            "baseline_loss": 89.54299286950452,
+            "candidate_loss": 80.29185122070596,
+            "gain": 9.251141648798551
+          },
+          {
+            "date": "2025-10-01",
+            "rows": 418,
+            "baseline_loss": 86.67958430153604,
+            "candidate_loss": 93.8354010061836,
+            "gain": -7.155816704647563
+          },
+          {
+            "date": "2025-10-15",
+            "rows": 418,
+            "baseline_loss": 34.60179862637878,
+            "candidate_loss": 29.76121242488237,
+            "gain": 4.840586201496411
+          }
+        ],
+        "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+      },
+      "ml_official_center_vs_conditional_official_center": {
+        "dates": 6,
+        "days_improved": 4,
+        "days_tied": 0,
+        "equal_day_mean_gain": 2.938140877490625,
+        "row_weighted_mean_gain": 2.9460698113423818,
+        "leave_one_day_out_gain_range": [
+          1.2929421969008246,
+          4.939951739071771
+        ],
+        "daily": [
+          {
+            "date": "2025-08-06",
+            "rows": 418,
+            "baseline_loss": 77.45609963775898,
+            "candidate_loss": 82.76978152808282,
+            "gain": -5.313681890323835
+          },
+          {
+            "date": "2025-08-20",
+            "rows": 420,
+            "baseline_loss": 60.62498076233983,
+            "candidate_loss": 55.95409236999579,
+            "gain": 4.67088839234404
+          },
+          {
+            "date": "2025-09-03",
+            "rows": 420,
+            "baseline_loss": 78.25915301547913,
+            "candidate_loss": 67.0950187350395,
+            "gain": 11.164134280439626
+          },
+          {
+            "date": "2025-09-17",
+            "rows": 418,
+            "baseline_loss": 89.54299286950452,
+            "candidate_loss": 80.29885516670072,
+            "gain": 9.244137702803798
+          },
+          {
+            "date": "2025-10-01",
+            "rows": 418,
+            "baseline_loss": 86.67958430153604,
+            "candidate_loss": 93.75049773195114,
+            "gain": -7.070913430415104
+          },
+          {
+            "date": "2025-10-15",
+            "rows": 418,
+            "baseline_loss": 34.60179862637878,
+            "candidate_loss": 29.667518416283556,
+            "gain": 4.934280210095224
+          }
+        ],
+        "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+      }
+    },
+    "illustrative_decisions": {
+      "status": "illustrative_reused_sample_decision_loss",
+      "shortfall_cost_units_per_mwh": 9,
+      "surplus_cost_units_per_mwh": 1,
+      "duration_hours": 0.5,
+      "methods": {
+        "official_point": {
+          "mean_loss_units": 52.19694884454618,
+          "mean_commitment_mw": 39.270916323646496,
+          "mean_shortfall_mwh": 5.484195437898089,
+          "mean_surplus_mwh": 2.839189903463376,
+          "shortfall_frequency": 0.6234076433121019
+        },
+        "pooled_lower": {
+          "mean_loss_units": 20.700989601402803,
+          "mean_commitment_mw": 8.900564188556212,
+          "mean_shortfall_mwh": 0.8160819068292376,
+          "mean_surplus_mwh": 13.356252439939668,
+          "shortfall_frequency": 0.16839171974522293
+        },
+        "conditional_lower": {
+          "mean_loss_units": 17.423159515177773,
+          "mean_commitment_mw": 3.312083469993076,
+          "mean_shortfall_mwh": 0.20887486227857766,
+          "mean_surplus_mwh": 15.543285754670576,
+          "shortfall_frequency": 0.1715764331210191
+        },
+        "ml_lower": {
+          "mean_loss_units": 16.923611611733147,
+          "mean_commitment_mw": 10.435671565140735,
+          "mean_shortfall_mwh": 0.5150994766914977,
+          "mean_surplus_mwh": 12.287716321509665,
+          "shortfall_frequency": 0.17953821656050956
+        },
+        "conditional_official_center_lower": {
+          "mean_loss_units": 17.423159515177773,
+          "mean_commitment_mw": 3.312083469993076,
+          "mean_shortfall_mwh": 0.20887486227857766,
+          "mean_surplus_mwh": 15.543285754670576,
+          "shortfall_frequency": 0.1715764331210191
+        },
+        "ml_official_center_lower": {
+          "mean_loss_units": 16.925395642806972,
+          "mean_commitment_mw": 10.444175072311081,
+          "mean_shortfall_mwh": 0.5157030551573978,
+          "mean_surplus_mwh": 12.284068146390391,
+          "shortfall_frequency": 0.17953821656050956
+        }
+      },
+      "paired": {
+        "ml_lower_vs_conditional_lower": {
+          "dates": 6,
+          "days_improved": 4,
+          "days_tied": 0,
+          "equal_day_mean_gain": 0.49484204293335193,
+          "row_weighted_mean_gain": 0.49954790344462985,
+          "leave_one_day_out_gain_range": [
+            -0.43970308502775096,
+            1.7457251996225929
+          ],
+          "daily": [
+            {
+              "date": "2025-08-06",
+              "rows": 418,
+              "baseline_loss": 16.485118256558994,
+              "candidate_loss": 20.008940255608778,
+              "gain": -3.523821999049783
+            },
+            {
+              "date": "2025-08-20",
+              "rows": 420,
+              "baseline_loss": 15.751632077833069,
+              "candidate_loss": 12.844737796089682,
+              "gain": 2.906894281743387
+            },
+            {
+              "date": "2025-09-03",
+              "rows": 420,
+              "baseline_loss": 20.952306324815154,
+              "candidate_loss": 16.958955718525974,
+              "gain": 3.99335060628918
+            },
+            {
+              "date": "2025-09-17",
+              "rows": 418,
+              "baseline_loss": 26.925942406229254,
+              "candidate_loss": 21.758374723490387,
+              "gain": 5.167567682738866
+            },
+            {
+              "date": "2025-10-01",
+              "rows": 418,
+              "baseline_loss": 17.38826053393049,
+              "candidate_loss": 23.147834274443344,
+              "gain": -5.759573740512852
+            },
+            {
+              "date": "2025-10-15",
+              "rows": 418,
+              "baseline_loss": 7.026809360731777,
+              "candidate_loss": 6.8421739343404635,
+              "gain": 0.18463542639131347
+            }
+          ],
+          "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+        },
+        "ml_official_center_lower_vs_conditional_official_center_lower": {
+          "dates": 6,
+          "days_improved": 4,
+          "days_tied": 0,
+          "equal_day_mean_gain": 0.49305874843106484,
+          "row_weighted_mean_gain": 0.49776387237080144,
+          "leave_one_day_out_gain_range": [
+            -0.4416256487178082,
+            1.744103572874976
+          ],
+          "daily": [
+            {
+              "date": "2025-08-06",
+              "rows": 418,
+              "baseline_loss": 16.485118256558994,
+              "candidate_loss": 20.013439112743693,
+              "gain": -3.528320856184699
+            },
+            {
+              "date": "2025-08-20",
+              "rows": 420,
+              "baseline_loss": 15.751632077833069,
+              "candidate_loss": 12.842365392327038,
+              "gain": 2.909266685506031
+            },
+            {
+              "date": "2025-09-03",
+              "rows": 420,
+              "baseline_loss": 20.952306324815154,
+              "candidate_loss": 16.965819845149213,
+              "gain": 3.986486479665942
+            },
+            {
+              "date": "2025-09-17",
+              "rows": 418,
+              "baseline_loss": 26.925942406229254,
+              "candidate_loss": 21.759461672053824,
+              "gain": 5.16648073417543
+            },
+            {
+              "date": "2025-10-01",
+              "rows": 418,
+              "baseline_loss": 17.38826053393049,
+              "candidate_loss": 23.150425907718983,
+              "gain": -5.762165373788491
+            },
+            {
+              "date": "2025-10-15",
+              "rows": 418,
+              "baseline_loss": 7.026809360731777,
+              "candidate_loss": 6.8402045395196005,
+              "gain": 0.18660482121217647
+            }
+          ],
+          "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+        }
+      },
+      "limitations": [
+        "Hypothetical cost ratio, not market prices, PPA revenues or settlement simulation.",
+        "No portfolio aggregation, dispatch, curtailment adjustment or transaction costs.",
+        "Retrospective RF labels and reused alternate-date development sample. No independent economic claim."
+      ]
+    }
+  },
+  "provenance": {
+    "run_id": 49610263853,
+    "job_id": 152777324566,
+    "commit": "e12bad12ccb772d6630000609464bb3cfdf93cc2",
+    "verified_on": "2026-12-15"
+  }
+}

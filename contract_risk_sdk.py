@@ -8,10 +8,10 @@ import pandas as pd
 from risk_moment_reconciliation import reconcile,support_from_training
 from uk_fixed_position_risk import FEATURES,THRESHOLDS,targets
 
-def features(frame):
+def features(frame,max_rows=10000):
     required=["forecast","capacity","period","issue_lead_h"]
-    if not isinstance(frame,pd.DataFrame) or not set(required)<=set(frame) or not 1<=len(frame)<=10000:
-        raise ValueError("Require 1–10000 rows with forecast, capacity, period and issue_lead_h")
+    if not isinstance(frame,pd.DataFrame) or not set(required)<=set(frame) or not 1<=len(frame)<=max_rows:
+        raise ValueError("Require nonempty bounded rows with forecast, capacity, period and issue_lead_h")
     f=frame[required].astype(float).copy()
     if not np.isfinite(f.to_numpy()).all() or (f.capacity<=0).any() or (f.forecast<0).any() or (f.issue_lead_h<=0).any() or not f.period.isin([13,37]).all():
         raise ValueError("Invalid inputs; only evaluated periods 13 and 37 supported")
@@ -36,7 +36,7 @@ class ContractRiskModel:
         td=pd.to_datetime(train.date,errors="raise");cd=pd.to_datetime(cal.date,errors="raise")
         if td.isna().any() or cd.isna().any() or td.max()>=cd.min():
             raise ValueError("Training must precede calibration")
-        X,C=features(train),features(cal)
+        X,C=features(train,100000),features(cal,100000)
         opts=dict(max_iter=100,max_leaf_nodes=12,min_samples_leaf=40,l2_regularization=1.,early_stopping=False,random_state=42)
         models=[]
         for q in THRESHOLDS:
@@ -56,7 +56,7 @@ class ContractRiskModel:
         return self
     def predict(self,frame,commitment_mw):
         if self._models is None:raise ValueError("Fit model before prediction")
-        X=features(frame)
+        X=features(frame,max_rows=1000)
         c=np.asarray(commitment_mw,float)
         cap=frame.capacity.to_numpy(dtype=float)
         if c.ndim==0:c=np.full(len(X),c)

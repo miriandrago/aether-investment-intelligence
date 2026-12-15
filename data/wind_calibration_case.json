@@ -1,0 +1,237 @@
+{
+  "status": "public_data_experiment",
+  "source": "SMARD published German onshore wind generation and forecast, hourly MWh",
+  "training_period": "2024-10-01 to 2024-10-31 UTC",
+  "calibration_period": "2024-11-01 to 2024-11-30 UTC",
+  "test_period": "2024-12-01 to 2024-12-15 UTC",
+  "metrics": {
+    "test_n": 360,
+    "test_start": 1733011200000,
+    "test_end": 1734303600000,
+    "calibrated_ridge": {
+      "mae_mwh": 1095.4922698279925,
+      "coverage_p10_p90": 0.825,
+      "mean_interval_width_mwh": 3613.1204583506214,
+      "mean_pinball_loss_mwh": 343.37774068767266
+    },
+    "raw_forecast_with_residual_calibration": {
+      "mae_mwh": 1016.85,
+      "coverage_p10_p90": 0.8444444444444444,
+      "mean_interval_width_mwh": 3443.301388888889,
+      "mean_pinball_loss_mwh": 319.27671296296296
+    },
+    "raw_point_mae_mwh": 1015.2291666666666
+  },
+  "reference_day": [
+    {
+      "timestamp": "2024-12-12T00:00:00+00:00",
+      "published_forecast_mwh": 1448.5,
+      "actual_mwh": 1035.75,
+      "p10": 554.4523002256533,
+      "p50": 1976.1862986562155,
+      "p90": 4184.3166083708675
+    },
+    {
+      "timestamp": "2024-12-12T01:00:00+00:00",
+      "published_forecast_mwh": 1418.75,
+      "actual_mwh": 839.25,
+      "p10": 520.8396859315067,
+      "p50": 1942.573684362069,
+      "p90": 4150.703994076721
+    },
+    {
+      "timestamp": "2024-12-12T02:00:00+00:00",
+      "published_forecast_mwh": 1388.75,
+      "actual_mwh": 751.25,
+      "p10": 472.8837973764171,
+      "p50": 1894.6177958069793,
+      "p90": 4102.748105521632
+    },
+    {
+      "timestamp": "2024-12-12T03:00:00+00:00",
+      "published_forecast_mwh": 1356.25,
+      "actual_mwh": 646.5,
+      "p10": 409.6636121515867,
+      "p50": 1831.397610582149,
+      "p90": 4039.5279202968013
+    },
+    {
+      "timestamp": "2024-12-12T04:00:00+00:00",
+      "published_forecast_mwh": 1278.25,
+      "actual_mwh": 530.75,
+      "p10": 291.3814700394355,
+      "p50": 1713.1154684699977,
+      "p90": 3921.24577818465
+    },
+    {
+      "timestamp": "2024-12-12T05:00:00+00:00",
+      "published_forecast_mwh": 1145,
+      "actual_mwh": 433.75,
+      "p10": 111.40198774277246,
+      "p50": 1533.1359861733345,
+      "p90": 3741.2662958879873
+    },
+    {
+      "timestamp": "2024-12-12T06:00:00+00:00",
+      "published_forecast_mwh": 1045.25,
+      "actual_mwh": 337.75,
+      "p10": 0,
+      "p50": 1381.439959997846,
+      "p90": 3589.570269712499
+    },
+    {
+      "timestamp": "2024-12-12T07:00:00+00:00",
+      "published_forecast_mwh": 950,
+      "actual_mwh": 241.5,
+      "p10": 0,
+      "p50": 1233.4453006091026,
+      "p90": 3441.5756103237554
+    },
+    {
+      "timestamp": "2024-12-12T08:00:00+00:00",
+      "published_forecast_mwh": 825.75,
+      "actual_mwh": 191.5,
+      "p10": 0,
+      "p50": 1060.2271779343127,
+      "p90": 3268.3574876489656
+    },
+    {
+      "timestamp": "2024-12-12T09:00:00+00:00",
+      "published_forecast_mwh": 667,
+      "actual_mwh": 129.25,
+      "p10": 0,
+      "p50": 859.9652140696275,
+      "p90": 3068.09552378428
+    },
+    {
+      "timestamp": "2024-12-12T10:00:00+00:00",
+      "published_forecast_mwh": 514.75,
+      "actual_mwh": 114.75,
+      "p10": 0,
+      "p50": 675.7482364740439,
+      "p90": 2883.8785461886964
+    },
+    {
+      "timestamp": "2024-12-12T11:00:00+00:00",
+      "published_forecast_mwh": 429.75,
+      "actual_mwh": 149.75,
+      "p10": 0,
+      "p50": 569.2694024380361,
+      "p90": 2777.3997121526886
+    },
+    {
+      "timestamp": "2024-12-12T12:00:00+00:00",
+      "published_forecast_mwh": 401,
+      "actual_mwh": 148,
+      "p10": 0,
+      "p50": 531.4042667186176,
+      "p90": 2739.53457643327
+    },
+    {
+      "timestamp": "2024-12-12T13:00:00+00:00",
+      "published_forecast_mwh": 432.75,
+      "actual_mwh": 177.75,
+      "p10": 0,
+      "p50": 566.9678347091327,
+      "p90": 2775.098144423785
+    },
+    {
+      "timestamp": "2024-12-12T14:00:00+00:00",
+      "published_forecast_mwh": 532.75,
+      "actual_mwh": 281.75,
+      "p10": 0,
+      "p50": 683.207102637106,
+      "p90": 2891.3374123517588
+    },
+    {
+      "timestamp": "2024-12-12T15:00:00+00:00",
+      "published_forecast_mwh": 714.75,
+      "actual_mwh": 435,
+      "p10": 0,
+      "p50": 892.2610766654533,
+      "p90": 3100.391386380106
+    },
+    {
+      "timestamp": "2024-12-12T16:00:00+00:00",
+      "published_forecast_mwh": 943.25,
+      "actual_mwh": 520,
+      "p10": 0,
+      "p50": 1157.3524844293047,
+      "p90": 3365.482794143957
+    },
+    {
+      "timestamp": "2024-12-12T17:00:00+00:00",
+      "published_forecast_mwh": 1170,
+      "actual_mwh": 619,
+      "p10": 6.805053600615565,
+      "p50": 1428.5390520311776,
+      "p90": 3636.6693617458304
+    },
+    {
+      "timestamp": "2024-12-12T18:00:00+00:00",
+      "published_forecast_mwh": 1345,
+      "actual_mwh": 754.5,
+      "p10": 231.90571260195384,
+      "p50": 1653.639711032516,
+      "p90": 3861.7700207471685
+    },
+    {
+      "timestamp": "2024-12-12T19:00:00+00:00",
+      "published_forecast_mwh": 1485.5,
+      "actual_mwh": 952.5,
+      "p10": 424.04069937102577,
+      "p50": 1845.774697801588,
+      "p90": 4053.9050075162404
+    },
+    {
+      "timestamp": "2024-12-12T20:00:00+00:00",
+      "published_forecast_mwh": 1693,
+      "actual_mwh": 1256,
+      "p10": 678.4672696571383,
+      "p50": 2100.2012680877006,
+      "p90": 4308.331577802353
+    },
+    {
+      "timestamp": "2024-12-12T21:00:00+00:00",
+      "published_forecast_mwh": 1905,
+      "actual_mwh": 1473.5,
+      "p10": 930.6733756876251,
+      "p50": 2352.4073741181874,
+      "p90": 4560.537683832839
+    },
+    {
+      "timestamp": "2024-12-12T22:00:00+00:00",
+      "published_forecast_mwh": 2097.5,
+      "actual_mwh": 1880.5,
+      "p10": 1154.1532964226176,
+      "p50": 2575.88729485318,
+      "p90": 4784.017604567833
+    },
+    {
+      "timestamp": "2024-12-12T23:00:00+00:00",
+      "published_forecast_mwh": 2532.75,
+      "actual_mwh": 2185.25,
+      "p10": 1602.2928965350916,
+      "p50": 3024.026894965654,
+      "p90": 5232.157204680307
+    }
+  ],
+  "illustrative_financial_scenarios": {
+    "scenario_count": 30,
+    "cash_flow_p10_p50_p90_eur": [
+      115.93110430000007,
+      3217.350415,
+      14051.736275700001
+    ],
+    "cash_flow_negative_fraction": 0.1,
+    "assumptions": "Historical residual-day scenarios; proportional national exposure, fixed assumed prices; equal weighting is not a calibrated financial probability. Hourly output is split equally into quarters."
+  },
+  "limitations": [
+    "Published forecast vintage and observation release timing not verified; chronological retrospective validation, not a trading backtest.",
+    "National onshore wind only; no asset-level or weather-model calibration. No independent test across seasons.",
+    "Prices fixed and synthetic; reference day chosen as historical case, not for model fitting."
+  ],
+  "input_sha256": "dd4b44535aefc059b1cf5dfe06df3b7ca246cedcd58f14d0bd72372c4d349634",
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49545585192",
+  "commit": "330a9ceccdb068db3ef8f14bb319bf7fce96ea35"
+}

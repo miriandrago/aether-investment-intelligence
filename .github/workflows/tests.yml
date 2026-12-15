@@ -321,3 +321,20 @@ jobs:
         with:
           name: q1-policy-report
           path: q1-policy-report.json
+  hourly-policy:
+    if: contains(github.event.head_commit.message, '[hourly-policy]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scikit-learn>=1.5,<2' 'xgboost>=2.1,<4'
+      - run: python hourly_policy.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: hourly-policy-report
+          path: hourly-policy-report.json

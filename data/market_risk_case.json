@@ -1,0 +1,130 @@
+{
+  "folds": [
+    {
+      "origin": "2026-01-01",
+      "train_n": 2208,
+      "test_n": 2976,
+      "last_training_delivery": "2025-10-30T23:45:00+00:00"
+    },
+    {
+      "origin": "2026-02-01",
+      "train_n": 5088,
+      "test_n": 2688,
+      "last_training_delivery": "2025-11-29T23:45:00+00:00"
+    },
+    {
+      "origin": "2026-03-01",
+      "train_n": 8064,
+      "test_n": 2968,
+      "last_training_delivery": "2025-12-30T23:45:00+00:00"
+    }
+  ],
+  "test_quarters": 8632,
+  "scores": {
+    "seasonal": {
+      "day_ahead_eur_mwh": {
+        "mean_pinball_eur_mwh": 11.40079857893111,
+        "median_mae_eur_mwh": 30.928195088044493,
+        "coverage_p10_p90": 0.580746061167748,
+        "mean_width_eur_mwh": 84.76453313253015,
+        "upper_tail_pinball_eur_mwh": 9.525341438832251
+      },
+      "surplus_spread_eur_mwh": {
+        "mean_pinball_eur_mwh": 13.760346346926166,
+        "median_mae_eur_mwh": 40.71218952734013,
+        "coverage_p10_p90": 0.7732854494902688,
+        "mean_width_eur_mwh": 111.11814295644116,
+        "upper_tail_pinball_eur_mwh": 12.07697550973123
+      },
+      "shortfall_spread_eur_mwh": {
+        "mean_pinball_eur_mwh": 13.760346346926166,
+        "median_mae_eur_mwh": 40.71218952734013,
+        "coverage_p10_p90": 0.7732854494902688,
+        "mean_width_eur_mwh": 111.11814295644116,
+        "upper_tail_pinball_eur_mwh": 12.07697550973123
+      }
+    },
+    "lagged_seasonal": {
+      "day_ahead_eur_mwh": {
+        "mean_pinball_eur_mwh": 10.98481828467717,
+        "median_mae_eur_mwh": 31.738843257645968,
+        "coverage_p10_p90": 0.7882298424467099,
+        "mean_width_eur_mwh": 107.06573076923077,
+        "upper_tail_pinball_eur_mwh": 8.636484012974977
+      },
+      "surplus_spread_eur_mwh": {
+        "mean_pinball_eur_mwh": 13.760346346926166,
+        "median_mae_eur_mwh": 40.71218952734013,
+        "coverage_p10_p90": 0.7732854494902688,
+        "mean_width_eur_mwh": 111.11814295644116,
+        "upper_tail_pinball_eur_mwh": 12.07697550973123
+      },
+      "shortfall_spread_eur_mwh": {
+        "mean_pinball_eur_mwh": 13.760346346926166,
+        "median_mae_eur_mwh": 40.71218952734013,
+        "coverage_p10_p90": 0.7732854494902688,
+        "mean_width_eur_mwh": 111.11814295644116,
+        "upper_tail_pinball_eur_mwh": 12.07697550973123
+      }
+    },
+    "xgboost": {
+      "day_ahead_eur_mwh": {
+        "mean_pinball_eur_mwh": 10.696909439551975,
+        "median_mae_eur_mwh": 30.31051776847981,
+        "coverage_p10_p90": 0.6730769230769231,
+        "mean_width_eur_mwh": 77.67131893024965,
+        "upper_tail_pinball_eur_mwh": 8.01513393605385
+      },
+      "surplus_spread_eur_mwh": {
+        "mean_pinball_eur_mwh": 13.702050016467453,
+        "median_mae_eur_mwh": 40.32655857392719,
+        "coverage_p10_p90": 0.7995829471733086,
+        "mean_width_eur_mwh": 113.32907184082895,
+        "upper_tail_pinball_eur_mwh": 11.891162771080023
+      },
+      "shortfall_spread_eur_mwh": {
+        "mean_pinball_eur_mwh": 13.702050016467453,
+        "median_mae_eur_mwh": 40.32655857392719,
+        "coverage_p10_p90": 0.7995829471733086,
+        "mean_width_eur_mwh": 113.32907184082895,
+        "upper_tail_pinball_eur_mwh": 11.891162771080023
+      }
+    },
+    "lightgbm": {
+      "day_ahead_eur_mwh": {
+        "mean_pinball_eur_mwh": 11.626018618375683,
+        "median_mae_eur_mwh": 31.59414040760765,
+        "coverage_p10_p90": 0.5332483781278962,
+        "mean_width_eur_mwh": 58.856123330095144,
+        "upper_tail_pinball_eur_mwh": 10.08314100150219
+      },
+      "surplus_spread_eur_mwh": {
+        "mean_pinball_eur_mwh": 14.376170962652271,
+        "median_mae_eur_mwh": 41.701339181119394,
+        "coverage_p10_p90": 0.7355189990732159,
+        "mean_width_eur_mwh": 107.9283048174608,
+        "upper_tail_pinball_eur_mwh": 12.945045773539757
+      },
+      "shortfall_spread_eur_mwh": {
+        "mean_pinball_eur_mwh": 14.376170962652271,
+        "median_mae_eur_mwh": 41.701339181119394,
+        "coverage_p10_p90": 0.7355189990732159,
+        "mean_width_eur_mwh": 107.9283048174608,
+        "upper_tail_pinball_eur_mwh": 12.945045773539757
+      }
+    }
+  },
+  "status": "market_price_development_benchmark",
+  "period": "Q1 2026",
+  "feature_cutoff": "nominal D-1 00 UTC; latest feature D-2 23:45 UTC",
+  "availability": "45 days after local delivery month end for final reBAP training labels; monthly model refits",
+  "input_sha256": "936594131e6b888b6b1fb7248a61e35e1bb3fe24faef713e62cbf8b813edb961",
+  "limitations": [
+    "Q1 has already been inspected for settlement; new price task is a development benchmark, not untouched validation.",
+    "SMARD historical values may have been revised; exact original availability not verified. Nominal cutoff not verified auction gate.",
+    "Only lagged DA/wind observations and calendar; no current target-day prices or final reBAP features.",
+    "Separate marginal quantiles for DA and signed spreads; do not add quantiles as if joint scenarios. No bidding or financial superiority claimed.",
+    "Training history short and seasonal; model hyperparameters fixed, no model winner selected on Q1 for a claimed independent result."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49568460088"
+}

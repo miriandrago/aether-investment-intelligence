@@ -97,7 +97,15 @@ XGBoost was selected on validation pinball loss for the conditional residual mod
 
 The [HEFTcom source audit](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49550429536) verified all four downloads. The actual forecast schema has `reference_time` (datetime), `valid_time` (integer lead axis 0–120), latitude and longitude. `heft_wind.py` implements a separate Hornsea 1 wind-only experiment using the documented previous-day 00 UTC reference run, same-run interpolation and 30-minute generation, day-ahead and single-system settlement price observations. The competition submission cutoff is 09:20 UTC on the previous day ([official guide](https://github.com/jbrowell/HEFTcom24)); actual source delivery latency is not independently recorded. A fixed UTC day rather than exact market-day calendar is used. Training, validation and February–May 2024 test dates are separated; a bidding quantile is chosen on validation revenue only. The cash flow uses the competition-inspired quadratic imbalance penalty and historical GBP prices, not German reBAP. It is wind-only, retrospective and compared to a simple training climatology; no official competition rank or commercial savings are claimed. 
 
-Reproduce: install `xarray netCDF4 scikit-learn` with the existing dependencies and run `python heft_wind.py`. The external-data execution must complete before any result is claimed.
+Reproduce: install `xarray netCDF4 scikit-learn` with the existing dependencies and run `python heft_wind.py`. The external-data execution completed successfully: [run 49552249201](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49552249201) · [recorded result](data/heft_wind_case.json).
+
+### UK historical-price results (wind-only)
+
+The complete-day sample contains 3,504 training, 1,008 validation and 4,224 test half-hours. The test is 20 February–19 May 2024 (88 matched days). Weather ML MAE was 248.30 MW versus 465.63 MW for training climatology; mean pinball loss 91.63 versus 110.59. P10–P90 coverage was only 56.75% (nominal 80%), indicating substantial undercoverage. Validation-selected quantile commitments yielded simulated revenue of £47.697M versus £40.884M for climatology (+16.67%), with mean absolute imbalance 94.12 versus 167.23 MWh. Actual historical prices, a competition-inspired penalty and a weak climatological comparator are used; these are not actual trading revenues or official competition standings. The model needs independent calibration and a stronger baseline before commercial conclusions.
+
+### New German temporal holdout (pre-specified)
+
+`confirmatory_weather.py` reuses the original training and validation windows and model-selection rule; it excludes the inspected July–September 2025 period from evaluation and instead tests October–December 2025. The public archive can be revised; the original operator forecast issue times remain unverified. The paired daily penalty difference is evaluated with a seven-day circular block bootstrap (2,000 resamples), conditional on hypothetical prices and exposure; uncertainty does not make the scenario an actual financial backtest. The results are pending. Reproduce with `python confirmatory_weather.py` using the optional quantile model dependencies.
 
 ## Explore the workspace
 

@@ -41,6 +41,23 @@ The unadjusted published forecast has MAE 1,015.23 MWh/hour. The ridge model **d
 
 The forecast archive's issue vintage is not independently verified, so this is not a trading backtest. Asset-level production, actual settlement prices, weather model inputs with verifiable issuance times, additional seasons and independent model selection remain future work. [Open-Meteo Previous Runs](https://open-meteo.com/en/docs/previous-runs-api) is a candidate for the next weather-input experiment; it is not integrated here.
 
+## Aether 3.2 — Weather-to-financial risk pilot
+
+`weather_risk.py` implements a research benchmark using the Open-Meteo Previous Runs archive (ICON-EU wind at 10 and 100 m, 24-hour offset) at three illustrative German locations and SMARD national onshore generation. The initial requested window is October 2024–September 2025, not a two-year dataset. Training is October–April, validation May–June, test July–September, with 48-hour embargoes before the later partitions. The weather-only model never uses observed weather or actual generation as input.
+
+The fixed HistGradientBoosting quantile models estimate P10, P20, P50 and P90; the benchmark compares median errors, low-generation recall/precision, interval coverage and pinball loss against raw and validation-residual-calibrated published SMARD forecasts. Quantile outputs are sorted to handle crossing. An illustrative asymmetric deviation penalty uses €120/MWh of shortfall and €30/MWh of surplus, for a hypothetical 0.1% national exposure; P20 follows the corresponding penalty ratio. This is not actual reBAP settlement, a trading backtest, or a forecast of profit. The operator forecast issuance vintage is unverified.
+
+Reproduce locally:
+
+```bash
+pip install 'scikit-learn>=1.5,<2' 'numpy>=1.26,<3'
+python weather_risk.py
+```
+
+[Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api) · [Initial CI experiment](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49546590878)
+
+The data join checks UTC timestamps, units, duplicate records and minimum partition coverage; failure is explicit. The pilot is experimental until its external-data run is verified. There is no claim of improved accuracy or economic savings. A two-year archive, additional lead times, asset-level validation, XGBoost/LightGBM comparison, observed price integration and production inference remain separate future work. Confirm source licensing and provider access before commercial use.
+
 ## Explore the workspace
 
 ```bash

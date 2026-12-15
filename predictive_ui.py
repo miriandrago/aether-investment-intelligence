@@ -1,0 +1,44 @@
+"""Recorded public-data forecast evaluation; never fabricate missing observations."""
+import json
+from pathlib import Path
+import altair as alt
+import pandas as pd
+import streamlit as st
+
+def render():
+    st.subheader("Predictive wind intelligence")
+    st.caption("FORECAST CALIBRATION / CHRONOLOGICAL HOLDOUT")
+    st.write("A statistical learning model calibrates published wind generation forecasts and estimates an empirical range of plausible hourly production.")
+    st.caption("Training: October 2024 · Residual calibration: November 2024 · Held-out evaluation: 1–15 December 2024 (UTC)")
+    path=Path(__file__).resolve().parent/"data/wind_calibration_case.json"
+    if not path.exists():
+        st.info("The public-data evaluation has not yet been recorded. No simulated data are substituted for observations.")
+        return
+    case=json.loads(path.read_text(encoding="utf-8"))
+    m=case["metrics"]; r=m["calibrated_ridge"]; b=m["raw_forecast_with_residual_calibration"]
+    a,c,d=st.columns(3)
+    a.metric("Held-out hours",f"{m['test_n']:,}")
+    c.metric("Raw forecast MAE",f"{m['raw_point_mae_mwh']:,.0f} MWh")
+    d.metric("Calibrated median MAE",f"{r['mae_mwh']:,.0f} MWh")
+    st.caption(f"Observed interval coverage: {r['coverage_p10_p90']:.1%} (nominal 80%). Coverage is measured on this holdout, not guaranteed for future periods.")
+    st.markdown("#### Forecast and observed generation · 12 December 2024")
+    df=pd.DataFrame(case["reference_day"])
+    df["Time (UTC)"]=pd.to_datetime(df["timestamp"],utc=True)
+    x=alt.X("Time (UTC):T",title="Hour (UTC)",axis=alt.Axis(format="%H:%M",grid=False))
+    area=alt.Chart(df).mark_area(color="#62d3c6",opacity=.15).encode(x=x,y=alt.Y("p10:Q",title="National onshore generation (MWh/hour)"),y2="p90:Q")
+    lines=df.melt(id_vars=["Time (UTC)"],value_vars=["published_forecast_mwh","actual_mwh","p50"],var_name="Series",value_name="Generation")
+    lines["Series"]=lines["Series"].map({"published_forecast_mwh":"Published forecast","actual_mwh":"Observed","p50":"Calibrated median"})
+    line=alt.Chart(lines).mark_line(strokeWidth=2).encode(x=x,y=alt.Y("Generation:Q",title="National onshore generation (MWh/hour)"),color=alt.Color("Series:N",scale=alt.Scale(domain=["Observed","Published forecast","Calibrated median"],range=["#e8eaf0","#8193a9","#62d3c6"])),tooltip=[alt.Tooltip("Time (UTC):T"),"Series",alt.Tooltip("Generation:Q",format=",.0f")])
+    st.altair_chart(alt.layer(area,line).properties(height=285).configure_view(stroke=None).configure_legend(orient="bottom"),use_container_width=True)
+    st.caption("Shaded band: empirical P10–P90. National wind generation, not actual portfolio production.")
+    st.markdown("#### Illustrative financial exposure")
+    fin=case["illustrative_financial_scenarios"]
+    a,b,c=st.columns(3)
+    for col,label,value in zip((a,b,c),("P10 cash flow","P50 cash flow","P90 cash flow"),fin["cash_flow_p10_p50_p90_eur"]):
+        col.metric(label,f"€{value:,.0f}")
+    st.caption(f"{fin['scenario_count']} historical residual-day scenarios. {fin['assumptions']}")
+    with st.expander("Model evaluation and provenance"):
+        st.dataframe(pd.DataFrame([{"Model":"Ridge calibration",**r},{"Model":"Raw forecast + empirical residuals",**m["raw_forecast_with_residual_calibration"]}]),hide_index=True)
+        for item in case["limitations"]: st.write("• "+item)
+        st.caption("Input SHA-256: "+case["input_sha256"])
+        st.markdown("[Reproduce in GitHub Actions]("+case["workflow"]+") · [SMARD](https://www.smard.de/en)")

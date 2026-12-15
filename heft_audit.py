@@ -1,5 +1,5 @@
 """Audit a pinned HEFTcom24 data subset before training. No fabricated fallback."""
-import hashlib,json,argparse,urllib.request
+import hashlib,json,argparse,urllib.request,urllib.error,time,http.client
 from pathlib import Path
 RECORD="https://zenodo.org/records/13950764"
 FILES={
@@ -8,27 +8,41 @@ FILES={
     "Energy_Data_20200920_20240118.csv":"52b7c2538b6c1fc0a33dfb43ecfab87c",
     "Energy_Data_20240119_20240519.csv":"12333f81f5fe052545fc26613609fd9f",
 }
+def download_verified(url,path,md5,attempts=4,fetch=None,sleep=None):
+    """Retry transient transport errors, never accept a partial or wrong file."""
+    fetch=urllib.request.urlopen if fetch is None else fetch
+    sleep=time.sleep if sleep is None else sleep
+    tmp=path.with_suffix(path.suffix+".part")
+    for attempt in range(attempts):
+        try:
+            req=urllib.request.Request(url,headers={"User-Agent":"Aether-research/0.4"})
+            with fetch(req,timeout=90) as src,tmp.open("wb") as dst:
+                size=0;digest=hashlib.md5()
+                while chunk:=src.read(1024*1024):
+                    size+=len(chunk)
+                    if size>80*1024*1024:raise ValueError("Unexpectedly large response")
+                    digest.update(chunk);dst.write(chunk)
+            if digest.hexdigest()!=md5:raise ValueError("Dataset checksum mismatch: "+path.name)
+            tmp.replace(path)
+            return
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408,429,500,502,503,504) or attempt+1==attempts:raise
+        except (urllib.error.URLError,TimeoutError,ConnectionError,http.client.IncompleteRead):
+            if attempt+1==attempts:raise
+        finally:
+            tmp.unlink(missing_ok=True)
+        print(f"Transient download failure: {path.name}; retry {attempt+1}/{attempts-1}",flush=True)
+        sleep(5*2**attempt)
+
 def acquire(directory):
     directory.mkdir(parents=True,exist_ok=True)
     paths={}
     for name,md5 in FILES.items():
         path=directory/name
         if not path.exists():
-            url=f"{RECORD}/files/{name}?download=1"
             print("Download "+name,flush=True)
-            req=urllib.request.Request(url,headers={"User-Agent":"Aether-research/0.3"})
-            tmp=path.with_suffix(path.suffix+".part")
-            with urllib.request.urlopen(req,timeout=90) as src,tmp.open("wb") as dst:
-                size=0
-                while chunk:=src.read(1024*1024):
-                    size+=len(chunk)
-                    if size>80*1024*1024: raise ValueError("Unexpectedly large response")
-                    dst.write(chunk)
-            if hashlib.md5(tmp.read_bytes()).hexdigest()!=md5:
-                tmp.unlink()
-                raise ValueError("Dataset checksum mismatch: "+name)
-            tmp.replace(path)
-        if hashlib.md5(path.read_bytes()).hexdigest()!=md5: raise ValueError("Dataset checksum mismatch: "+name)
+            download_verified(f"{RECORD}/files/{name}?download=1",path,md5)
+        if hashlib.md5(path.read_bytes()).hexdigest()!=md5:raise ValueError("Dataset checksum mismatch: "+name)
         paths[name]=path
     return paths
 

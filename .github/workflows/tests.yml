@@ -94,3 +94,18 @@ jobs:
           path: screenshots/
       - run: docker logs aether-ui
         if: always()
+  wind-calibration-smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[wind-smoke]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3'
+      - run: python evaluate_wind.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: wind-calibration-report
+          path: wind-calibration-report.json

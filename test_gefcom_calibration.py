@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 import pandas as pd
-from gefcom_calibration import split, eligible, interval, conformity, adjustment, bounds, interval_metrics
+from gefcom_calibration import split, eligible, interval, conformity, adjustment, bounds, interval_metrics, tail_scores, asymmetric_bounds, tail_metrics
 
 class GEFComCalibrationTests(unittest.TestCase):
     def test_split_excludes_frozen_period(self):
@@ -33,5 +33,18 @@ class GEFComCalibrationTests(unittest.TestCase):
 
     def test_weighted_midpoint(self):
         np.testing.assert_allclose(interval(np.array([3.,1.,2.]),np.array([.3,.3,.4])),[1.,3.])
+
+    def test_asymmetric_tail_scores(self):
+        self.assertEqual(tail_scores(2,5,1),(1.,0.))
+        self.assertEqual(tail_scores(2,5,7),(0.,2.))
+        self.assertEqual(tail_scores(2,5,3),(0.,0.))
+        self.assertEqual(tail_metrics(2,5,1),{"lower_miss":1.,"upper_miss":0.})
+        self.assertEqual(tail_metrics(2,5,7),{"lower_miss":0.,"upper_miss":1.})
+
+    def test_asymmetric_bounds_and_rank(self):
+        self.assertEqual(asymmetric_bounds(2,5,1,3,10),(1.,8.))
+        self.assertEqual(asymmetric_bounds(2,5,4,9,6),(0.,6.))
+        self.assertEqual(adjustment(np.arange(60),.1),54.)
+        with self.assertRaises(ValueError):asymmetric_bounds(2,5,-1,3,10)
 
 if __name__=="__main__":unittest.main()

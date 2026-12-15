@@ -561,3 +561,20 @@ jobs:
         with:
           name: asset-regime-report
           path: asset-regime-report.json
+  gefcom-multiasset:
+    if: contains(github.event.head_commit.message, '[gefcom-multiasset]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
+      - run: python gefcom_multiasset.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: gefcom-multiasset-report
+          path: gefcom-multiasset-report.json

@@ -126,3 +126,16 @@ jobs:
         with:
           name: weather-risk-report
           path: weather-risk-report.json
+  weather-model-smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[model-smoke]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scikit-learn>=1.5,<2' 'lightgbm>=4.5,<5' 'xgboost>=2.1,<4'
+      - run: python smoke_weather_models.py

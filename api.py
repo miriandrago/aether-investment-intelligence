@@ -145,3 +145,31 @@ def joint_contract_risk(req:JointContractRequest):
         paths=tuple([getattr(s,k) for s in req.scenarios] for k in ("generation_mwh","day_ahead_eur_mwh","surplus_eur_mwh","shortfall_eur_mwh"))
         return {"day_start_utc":start.isoformat(),**compare_contracts(paths,req.nomination_mwh,[c.model_dump() for c in req.contracts],req.cash_floor_eur)}
     except ValueError as exc:raise HTTPException(422,str(exc))
+
+
+class MarketHistory(BaseModel):
+    d2_day_utc:str=Field(max_length=40)
+    d7_day_utc:str=Field(max_length=40)
+    d2_da:list[float]=Field(min_length=96,max_length=96)
+    d7_da:list[float]=Field(min_length=96,max_length=96)
+    d2_wind:list[float]=Field(min_length=96,max_length=96)
+    d7_wind:list[float]=Field(min_length=96,max_length=96)
+class JointForecastRequest(BaseModel):
+    day_start_utc:str=Field(max_length=40)
+    hours:list[WindInferenceRequest]=Field(min_length=24,max_length=24)
+    market_history:MarketHistory
+    national_share:float=Field(default=.001,ge=.000001,le=.01)
+    nomination_mwh:list[float]=Field(min_length=96,max_length=96)
+    contracts:list[ContractAlternative]=Field(min_length=1,max_length=8)
+    cash_floor_eur:float=Field(default=0,ge=-1e9,le=1e9)
+@app.post("/energy-risk/joint-forecast-contract",dependencies=[Depends(auth)])
+def joint_forecast_contract(req:JointForecastRequest):
+    from joint_inference import validate_request,evaluate_request
+    data=req.model_dump()
+    try:validate_request(data)
+    except ValueError as exc:raise HTTPException(422,str(exc))
+    directory=os.environ.get("AETHER_JOINT_MODEL_DIR")
+    if not directory:raise HTTPException(503,"Experimental joint model not provisioned")
+    try:return evaluate_request(directory,data)
+    except ValueError as exc:raise HTTPException(422,str(exc))
+    except Exception:raise HTTPException(503,"Experimental joint model unavailable")

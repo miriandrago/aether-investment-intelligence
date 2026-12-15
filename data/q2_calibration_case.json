@@ -1,0 +1,116 @@
+{
+  "days": 90,
+  "first_day": "2026-04-01",
+  "last_day": "2026-06-29",
+  "scores": {
+    "hybrid_bounded": {
+      "crps_eur": 5240.872146398964,
+      "coverage": 0.7777777777777778,
+      "below_p10": 0.14444444444444443,
+      "above_p90": 0.07777777777777778,
+      "width_eur": 11858.441168925303,
+      "interval_score_eur": 40460.58406532863
+    },
+    "hybrid_bounded_calibrated": {
+      "crps_eur": 5408.307725352447,
+      "coverage": 0.7333333333333333,
+      "below_p10": 0.17777777777777778,
+      "above_p90": 0.08888888888888889,
+      "width_eur": 13639.882911909155,
+      "interval_score_eur": 42731.270583074045
+    },
+    "hybrid_extended": {
+      "crps_eur": 5125.142943184159,
+      "coverage": 0.8111111111111111,
+      "below_p10": 0.12222222222222222,
+      "above_p90": 0.06666666666666667,
+      "width_eur": 14950.11452173541,
+      "interval_score_eur": 39873.5273047327
+    },
+    "hybrid_extended_calibrated": {
+      "crps_eur": 5344.001422133609,
+      "coverage": 0.7777777777777778,
+      "below_p10": 0.14444444444444443,
+      "above_p90": 0.07777777777777778,
+      "width_eur": 14867.882766374785,
+      "interval_score_eur": 42787.99966961269
+    },
+    "conventional_bounded": {
+      "crps_eur": 7162.906979021611,
+      "coverage": 0.6,
+      "below_p10": 0.16666666666666666,
+      "above_p90": 0.23333333333333334,
+      "width_eur": 15171.12263027956,
+      "interval_score_eur": 53577.3781054678
+    },
+    "conventional_bounded_calibrated": {
+      "crps_eur": 7094.428276261645,
+      "coverage": 0.6555555555555556,
+      "below_p10": 0.13333333333333333,
+      "above_p90": 0.2111111111111111,
+      "width_eur": 15084.299823448799,
+      "interval_score_eur": 53248.17525496826
+    },
+    "conventional_extended": {
+      "crps_eur": 6950.70641930832,
+      "coverage": 0.6888888888888889,
+      "below_p10": 0.13333333333333333,
+      "above_p90": 0.17777777777777778,
+      "width_eur": 18493.52055526405,
+      "interval_score_eur": 50779.35957826288
+    },
+    "conventional_extended_calibrated": {
+      "crps_eur": 6957.363588721961,
+      "coverage": 0.6777777777777778,
+      "below_p10": 0.12222222222222222,
+      "above_p90": 0.2,
+      "width_eur": 16090.10113688907,
+      "interval_score_eur": 52237.01781240517
+    }
+  },
+  "folds": [
+    {
+      "origin": "2026-01-01",
+      "train_quarters": 2208,
+      "test_quarters": 2976
+    },
+    {
+      "origin": "2026-02-01",
+      "train_quarters": 5088,
+      "test_quarters": 2688
+    },
+    {
+      "origin": "2026-03-01",
+      "train_quarters": 8064,
+      "test_quarters": 2976
+    },
+    {
+      "origin": "2026-04-01",
+      "train_quarters": 11040,
+      "test_quarters": 2880
+    },
+    {
+      "origin": "2026-05-01",
+      "train_quarters": 13728,
+      "test_quarters": 2976
+    },
+    {
+      "origin": "2026-06-01",
+      "train_quarters": 16704,
+      "test_quarters": 2872
+    }
+  ],
+  "status": "prespecified_q2_temporal_calibration_evaluation",
+  "period": "April–June 2026",
+  "wind_input_sha256": "b966a72be63ae96fdbae3949449ad8997bfaa46c4ee1433aa7c0adf68f467815",
+  "market_input_sha256": "486d0e2ad63ce25fe21bd8d1c814464f636704617e472722d31cf5a86e72e586",
+  "model_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "limitations": [
+    "Q2 was not evaluated in previous repository experiments; pre-specified comparison, no selecting a winner and relabeling it independent.",
+    "Asymmetric empirical scale calibration, not guaranteed conformal coverage. Serial dependence and seasonal drift remain.",
+    "Calibration applies to daily cash-flow samples for identical fixed operator nomination only; not a calibrated joint physical distribution or prospective VaR/ES.",
+    "Assumed 45-day month-end publication lag and nominal D-1 cutoff; actual vintage and market gate unverified.",
+    "Hypothetical national share, no actual asset, fees, PPA or trading. Tail extension is heuristic."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49575317005"
+}

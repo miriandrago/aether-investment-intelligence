@@ -1,0 +1,322 @@
+{
+  "selected_model": "lightgbm",
+  "selection_metric": "validation_pinball_loss_mwh",
+  "candidate_validation": {
+    "hist_gradient_boosting": {
+      "validation_pinball_loss_mwh": 816.4869071692135,
+      "validation_median_mae_mwh": 2557.6839130177896,
+      "validation_p20_cost_eur": 179716.93240314163
+    },
+    "lightgbm": {
+      "validation_pinball_loss_mwh": 805.6862783713212,
+      "validation_median_mae_mwh": 2522.514760056545,
+      "validation_p20_cost_eur": 177472.67820156942
+    },
+    "xgboost": {
+      "validation_pinball_loss_mwh": 842.1497424012524,
+      "validation_median_mae_mwh": 2513.6924591064453,
+      "validation_p20_cost_eur": 184262.780993042
+    }
+  },
+  "counts": {
+    "train": 5040,
+    "validation": 1416,
+    "test": 2208
+  },
+  "validation": {
+    "weather_median_mae": 2522.514760056545,
+    "operator_raw_mae": 1157.036193502825
+  },
+  "weather_ml": {
+    "mae_mwh": 2384.2073495691666,
+    "rmse_mwh": 3121.6178282068636,
+    "low_generation_recall": 0.3853211009174312,
+    "low_generation_precision": 0.6885245901639344,
+    "low_generation_events": 218,
+    "coverage_p10_p90": 0.7196557971014492,
+    "mean_pinball_loss_mwh": 774.3721652199622,
+    "mean_interval_width_mwh": 7144.601878886121
+  },
+  "operator_raw": {
+    "mae_mwh": 1022.8691259057972,
+    "rmse_mwh": 1427.3406674515074,
+    "low_generation_recall": 0.7752293577981652,
+    "low_generation_precision": 0.8711340206185567,
+    "low_generation_events": 218
+  },
+  "operator_calibrated": {
+    "mae_mwh": 1039.8341983695652,
+    "rmse_mwh": 1446.7940857820265,
+    "low_generation_recall": 0.8348623853211009,
+    "low_generation_precision": 0.8272727272727273,
+    "low_generation_events": 218,
+    "coverage_p10_p90": 0.8265398550724637,
+    "mean_pinball_loss_mwh": 359.80303136322465,
+    "mean_interval_width_mwh": 3544.0278532608695
+  },
+  "low_generation_threshold_mwh": 2178.15,
+  "economic_scenario": {
+    "weather_p20_cost_eur": 262070.9749521009,
+    "operator_p20_cost_eur": 131618.7807,
+    "operator_raw_cost_eur": 166079.6007,
+    "shortfall_cost_eur_per_mwh": 120,
+    "surplus_cost_eur_per_mwh": 30,
+    "national_share": 0.001,
+    "limitation": "Illustrative deviation penalties only. No actual reBAP, contracts, transaction costs or verified operator vintage. Not a trading backtest."
+  },
+  "test_example": [
+    {
+      "timestamp": "2025-07-01T00:00:00+00:00",
+      "actual_mwh": 11524.61,
+      "operator_mwh": 11960.75,
+      "p10": 5609.886710981456,
+      "p50": 7825.86499969193,
+      "p90": 10835.399744597118
+    },
+    {
+      "timestamp": "2025-07-01T01:00:00+00:00",
+      "actual_mwh": 11114.18,
+      "operator_mwh": 11782.25,
+      "p10": 5945.245240663089,
+      "p50": 7747.473181467031,
+      "p90": 12060.772692032046
+    },
+    {
+      "timestamp": "2025-07-01T02:00:00+00:00",
+      "actual_mwh": 10822.79,
+      "operator_mwh": 11464.25,
+      "p10": 4808.638517306151,
+      "p50": 7174.878819185488,
+      "p90": 9716.151605708334
+    },
+    {
+      "timestamp": "2025-07-01T03:00:00+00:00",
+      "actual_mwh": 10242.2,
+      "operator_mwh": 10856.25,
+      "p10": 4503.46030955499,
+      "p50": 7104.68155326608,
+      "p90": 9237.501471863976
+    },
+    {
+      "timestamp": "2025-07-01T04:00:00+00:00",
+      "actual_mwh": 8851.47,
+      "operator_mwh": 9573,
+      "p10": 4353.173286777804,
+      "p50": 6814.78763693274,
+      "p90": 9219.90391471682
+    },
+    {
+      "timestamp": "2025-07-01T05:00:00+00:00",
+      "actual_mwh": 5710.07,
+      "operator_mwh": 6903.5,
+      "p10": 4245.663560896792,
+      "p50": 7029.791201278038,
+      "p90": 9609.686528844479
+    },
+    {
+      "timestamp": "2025-07-01T06:00:00+00:00",
+      "actual_mwh": 2145.88,
+      "operator_mwh": 3818.75,
+      "p10": 3462.0731329314185,
+      "p50": 6458.80849160512,
+      "p90": 8449.972164707333
+    },
+    {
+      "timestamp": "2025-07-01T07:00:00+00:00",
+      "actual_mwh": 918.24,
+      "operator_mwh": 2028.25,
+      "p10": 1539.2629242469784,
+      "p50": 3828.1897145876724,
+      "p90": 5344.606329178921
+    },
+    {
+      "timestamp": "2025-07-01T08:00:00+00:00",
+      "actual_mwh": 685.5,
+      "operator_mwh": 1206.75,
+      "p10": 1188.9714219260848,
+      "p50": 2192.84407631176,
+      "p90": 4071.015578770635
+    },
+    {
+      "timestamp": "2025-07-01T09:00:00+00:00",
+      "actual_mwh": 709.14,
+      "operator_mwh": 842.5,
+      "p10": 1368.2652376934866,
+      "p50": 2226.387197450375,
+      "p90": 5030.54084125553
+    },
+    {
+      "timestamp": "2025-07-01T10:00:00+00:00",
+      "actual_mwh": 608.76,
+      "operator_mwh": 635.75,
+      "p10": 1330.0280612994845,
+      "p50": 2111.9033831293955,
+      "p90": 5358.413726268348
+    },
+    {
+      "timestamp": "2025-07-01T11:00:00+00:00",
+      "actual_mwh": 563.3,
+      "operator_mwh": 507.75,
+      "p10": 1317.6856990075498,
+      "p50": 2081.4749997684453,
+      "p90": 4249.696306904928
+    },
+    {
+      "timestamp": "2025-07-01T12:00:00+00:00",
+      "actual_mwh": 519.37,
+      "operator_mwh": 440.75,
+      "p10": 1280.597538361172,
+      "p50": 2098.825678507313,
+      "p90": 4276.628821124117
+    },
+    {
+      "timestamp": "2025-07-01T13:00:00+00:00",
+      "actual_mwh": 529.59,
+      "operator_mwh": 434.5,
+      "p10": 1092.1693268810232,
+      "p50": 1836.6792992440041,
+      "p90": 3579.8449327626245
+    },
+    {
+      "timestamp": "2025-07-01T14:00:00+00:00",
+      "actual_mwh": 602.32,
+      "operator_mwh": 469.75,
+      "p10": 1007.9404427217688,
+      "p50": 2038.3866799551843,
+      "p90": 3361.1030647087914
+    },
+    {
+      "timestamp": "2025-07-01T15:00:00+00:00",
+      "actual_mwh": 861.31,
+      "operator_mwh": 536.25,
+      "p10": 928.0100831228712,
+      "p50": 1262.6404031470815,
+      "p90": 3450.7688320449597
+    },
+    {
+      "timestamp": "2025-07-01T16:00:00+00:00",
+      "actual_mwh": 841.31,
+      "operator_mwh": 741.5,
+      "p10": 1027.4711712163923,
+      "p50": 1751.6002634470826,
+      "p90": 4048.7662119849297
+    },
+    {
+      "timestamp": "2025-07-01T17:00:00+00:00",
+      "actual_mwh": 1086.53,
+      "operator_mwh": 1367.25,
+      "p10": 1263.9312098640917,
+      "p50": 2144.7962637508813,
+      "p90": 5017.485911904728
+    },
+    {
+      "timestamp": "2025-07-01T18:00:00+00:00",
+      "actual_mwh": 1529.48,
+      "operator_mwh": 2761.75,
+      "p10": 1548.8694691653309,
+      "p50": 2791.9118574076037,
+      "p90": 6146.13796172412
+    },
+    {
+      "timestamp": "2025-07-01T19:00:00+00:00",
+      "actual_mwh": 2744.94,
+      "operator_mwh": 4895.25,
+      "p10": 2602.328467292027,
+      "p50": 4747.083717630866,
+      "p90": 7814.884027160939
+    },
+    {
+      "timestamp": "2025-07-01T20:00:00+00:00",
+      "actual_mwh": 4421.48,
+      "operator_mwh": 7524.75,
+      "p10": 4167.517218772491,
+      "p50": 6476.663699504063,
+      "p90": 9048.806120232028
+    },
+    {
+      "timestamp": "2025-07-01T21:00:00+00:00",
+      "actual_mwh": 6533.64,
+      "operator_mwh": 9783,
+      "p10": 4891.714855022377,
+      "p50": 8066.6196005922875,
+      "p90": 14397.699109153653
+    },
+    {
+      "timestamp": "2025-07-01T22:00:00+00:00",
+      "actual_mwh": 8409.78,
+      "operator_mwh": 11266,
+      "p10": 4931.174840242817,
+      "p50": 8785.936828459868,
+      "p90": 15802.124829700313
+    },
+    {
+      "timestamp": "2025-07-01T23:00:00+00:00",
+      "actual_mwh": 9847.07,
+      "operator_mwh": 12496.75,
+      "p10": 5982.902137226114,
+      "p50": 9014.14028598876,
+      "p90": 12181.893041726762
+    }
+  ],
+  "hybrid_experimental": {
+    "selected_model": "xgboost",
+    "candidate_validation": {
+      "hist_gradient_boosting": {
+        "validation_pinball_loss_mwh": 421.2151833675392,
+        "validation_median_mae_mwh": 1269.4012701042946
+      },
+      "lightgbm": {
+        "validation_pinball_loss_mwh": 407.2185702394549,
+        "validation_median_mae_mwh": 1243.936082391266
+      },
+      "xgboost": {
+        "validation_pinball_loss_mwh": 399.53091596744497,
+        "validation_median_mae_mwh": 1228.6728029630153
+      }
+    },
+    "mae_mwh": 1057.418518598369,
+    "rmse_mwh": 1447.2014322713242,
+    "low_generation_recall": 0.7522935779816514,
+    "low_generation_precision": 0.8817204301075269,
+    "low_generation_events": 218,
+    "coverage_p10_p90": 0.8093297101449275,
+    "mean_pinball_loss_mwh": 341.81347602885626,
+    "mean_interval_width_mwh": 3298.1600136826005,
+    "p20_cost_eur": 124147.78022962446,
+    "limitations": [
+      "Operator forecast vintage unverified; not an operational 24-hour forecast or trading backtest.",
+      "July–September 2025 results were previously inspected; this is a development comparison requiring a fresh confirmatory holdout."
+    ]
+  },
+  "status": "public_data_experiment",
+  "weather_model": "icon_eu",
+  "lead_hours": 24,
+  "periods": {
+    "train": "Oct 2024–Apr 2025",
+    "validation": "May–Jun 2025",
+    "test": "Jul–Sep 2025"
+  },
+  "sites": {
+    "north": [
+      53.55,
+      9.99
+    ],
+    "east": [
+      52.52,
+      13.405
+    ],
+    "central": [
+      51.31,
+      9.49
+    ]
+  },
+  "input_sha256": "1c6d99bac2b8c97931e6c2005faf8f290631bc1cab86aa6d1b7f1deaa17099c7",
+  "limitations": [
+    "Fixed 24-hour archive offset, not verified release timestamps of individual runs; operator forecast vintage unknown.",
+    "Three geographic proxy points, not capacity-weighted national weather or asset-level forecasts.",
+    "One-year pilot, not two years. Noncommercial API use; confirm licensing before commercial deployment.",
+    "Historical illustrative penalty costs, not actual financial savings."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49550475979",
+  "commit": "6fc03c83f3c5536abaaeb09c03ddb27d86c23775"
+}

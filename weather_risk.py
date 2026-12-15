@@ -75,15 +75,17 @@ def joined_rows(weather,actual,baseline):
             rows.append((t,x,actual[t],baseline[t]))
     return rows
 
-def split(rows,lead_hours=24):
+def split(rows,lead_hours=24,test_start=VALID_END,test_end=END):
     if lead_hours not in (24,48,72): raise ValueError('Unsupported lead')
     embargo=max(48,lead_hours+24)*HOUR
-    a,b,c=timestamp(TRAIN_END),timestamp(VALID_END),timestamp(END)
+    a,b,c=timestamp(TRAIN_END),timestamp(VALID_END),timestamp(test_end)
+    t0=timestamp(test_start)
+    if not b<=t0<c: raise ValueError('Test period must follow validation')
     if any(v[0]<=u[0] for u,v in zip(rows,rows[1:])): raise ValueError("Nonchronological or duplicate rows")
     # 48-hour embargo separates partitions; no model is selected on the test.
     parts=[[r for r in rows if lo<=r[0]<hi] for lo,hi in [
-        (timestamp(START),a-embargo),(a,b-embargo),(b,c)]]
-    expected=[(a-embargo-timestamp(START))//HOUR,(b-embargo-a)//HOUR,(c-b)//HOUR]
+        (timestamp(START),a-embargo),(a,b-embargo),(t0,c)]]
+    expected=[(a-embargo-timestamp(START))//HOUR,(b-embargo-a)//HOUR,(c-t0)//HOUR]
     for part,n in zip(parts,expected):
         if len(part)<.90*n: raise ValueError(f"Insufficient matched data: {len(part)}/{n}")
     return parts
@@ -101,10 +103,10 @@ def risk_cost(y,commitment,short_cost=120.,surplus_cost=30.,share=.001):
     d=(commitment-y)*share
     return float(np.sum(np.maximum(d,0)*short_cost+np.maximum(-d,0)*surplus_cost))
 
-def benchmark(rows,lead_hours=24,model_names=('hist_gradient_boosting',),hybrid=False):
+def benchmark(rows,lead_hours=24,model_names=('hist_gradient_boosting',),hybrid=False,test_start=VALID_END,test_end=END):
     if hybrid and lead_hours!=24: raise ValueError('Hybrid comparator is limited to the 24-hour pilot; operator vintage unverified')
     from sklearn.ensemble import HistGradientBoostingRegressor
-    train,val,test=split(rows,lead_hours)
+    train,val,test=split(rows,lead_hours,test_start,test_end)
     arrays=lambda r:(np.array([v[1] for v in r]),np.array([v[2] for v in r]),np.array([v[3] for v in r]))
     x,y,_=arrays(train); xv,yv,bv=arrays(val); xt,yt,bt=arrays(test)
     threshold=float(np.quantile(y,.1))
@@ -183,8 +185,9 @@ def benchmark(rows,lead_hours=24,model_names=('hist_gradient_boosting',),hybrid=
         result["hybrid_experimental"]={"selected_model":chosen,"candidate_validation":hybrid_candidates,
             **scores(yt,hq[:,2],threshold),**interval(hq,yt[:,None]-hq),
             "p20_cost_eur":risk_cost(yt,hq[:,1]),
+            "daily_cost_differences":[{"date":iso(day)[:10],"baseline_eur":risk_cost(yt[mask],bq[mask,1]),"hybrid_eur":risk_cost(yt[mask],hq[mask,1])} for day in sorted({t//(24*HOUR)*(24*HOUR) for t,_,_,_ in test}) for mask in [np.array([day<=t<day+24*HOUR for t,_,_,_ in test])]],
             "limitations":["Operator forecast vintage unverified; not an operational 24-hour forecast or trading backtest.",
-                           "July–September 2025 results were previously inspected; this is a development comparison requiring a fresh confirmatory holdout."]}
+                           ("July–September 2025 results were previously inspected; this is a development comparison requiring a fresh confirmatory holdout." if test_start==VALID_END else "New temporal holdout; no tuning on this period. Source revision and forecast issuance latency remain unverified.")]}
     return result
 
 def main():

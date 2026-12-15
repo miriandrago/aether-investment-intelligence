@@ -45,18 +45,22 @@ The forecast archive's issue vintage is not independently verified, so this is n
 
 `weather_risk.py` implements a research benchmark using the Open-Meteo Previous Runs archive (ICON-EU wind at 10 and 100 m, 24-hour offset) at three illustrative German locations and SMARD national onshore generation. The initial requested window is October 2024–September 2025, not a two-year dataset. Training is October–April, validation May–June, test July–September, with 48-hour embargoes before the later partitions. The weather-only model never uses observed weather or actual generation as input.
 
-The fixed HistGradientBoosting quantile models estimate P10, P20, P50 and P90; the benchmark compares median errors, low-generation recall/precision, interval coverage and pinball loss against raw and validation-residual-calibrated published SMARD forecasts. Quantile outputs are sorted to handle crossing. An illustrative asymmetric deviation penalty uses €120/MWh of shortfall and €30/MWh of surplus, for a hypothetical 0.1% national exposure; P20 follows the corresponding penalty ratio. This is not actual reBAP settlement, a trading backtest, or a forecast of profit. The operator forecast issuance vintage is unverified.
+The quantile model implementations (Histogram Gradient Boosting, LightGBM and XGBoost) estimate P10, P20, P50 and P90. Optional comparison selects the candidate with the lowest validation pinball loss before evaluating the selected candidate on the untouched test partition; the benchmark compares median errors, low-generation recall/precision, interval coverage and pinball loss against raw and validation-residual-calibrated published SMARD forecasts. Quantile outputs are sorted to handle crossing. An illustrative asymmetric deviation penalty uses €120/MWh of shortfall and €30/MWh of surplus, for a hypothetical 0.1% national exposure; P20 follows the corresponding penalty ratio. This is not actual reBAP settlement, a trading backtest, or a forecast of profit. The operator forecast issuance vintage is unverified.
 
 Reproduce locally:
 
 ```bash
 pip install 'scikit-learn>=1.5,<2' 'numpy>=1.26,<3'
-python weather_risk.py
+python weather_risk.py --lead 24
+# Optional multi-model comparison; select only on validation
+pip install 'lightgbm>=4.5,<5' 'xgboost>=2.1,<4'
+python weather_risk.py --lead 24 --compare --output weather-risk-24h.json
+# Repeat with --lead 48 or --lead 72 and distinct output files
 ```
 
 [Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api) · [Initial CI experiment](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49546590878)
 
-The data join checks UTC timestamps, units, duplicate records and minimum partition coverage; failure is explicit. The pilot is experimental until its external-data run is verified. There is no claim of improved accuracy or economic savings. A two-year archive, additional lead times, asset-level validation, XGBoost/LightGBM comparison, observed price integration and production inference remain separate future work. Confirm source licensing and provider access before commercial use.
+The data join checks UTC timestamps, units, duplicate records and minimum partition coverage; failure is explicit. Archive requests now retry transient HTTP/connection errors, use bounded timeouts, and print each requested location/window. The initial live experiment failed during the TLS handshake, before model training. [Retry](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547271499). The embargo is at least 48 hours and increases with the requested lead. [Synthetic integration smoke (not forecasting evidence)](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547477971). The pilot is experimental until its external-data run is verified. There is no claim of improved accuracy or economic savings. A two-year archive, real-data validation of additional lead times and model comparison, asset-level validation, observed price integration and production inference remain separate future work. Confirm source licensing and provider access before commercial use.
 
 ## Explore the workspace
 

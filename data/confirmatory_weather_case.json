@@ -1,0 +1,577 @@
+{
+  "selected_model": "lightgbm",
+  "selection_metric": "validation_pinball_loss_mwh",
+  "candidate_validation": {
+    "hist_gradient_boosting": {
+      "validation_pinball_loss_mwh": 816.4869071692135,
+      "validation_median_mae_mwh": 2557.6839130177896,
+      "validation_p20_cost_eur": 179716.93240314163
+    },
+    "lightgbm": {
+      "validation_pinball_loss_mwh": 805.6862783713212,
+      "validation_median_mae_mwh": 2522.514760056545,
+      "validation_p20_cost_eur": 177472.67820156942
+    },
+    "xgboost": {
+      "validation_pinball_loss_mwh": 842.1497424012524,
+      "validation_median_mae_mwh": 2513.6924591064453,
+      "validation_p20_cost_eur": 184262.780993042
+    }
+  },
+  "counts": {
+    "train": 5040,
+    "validation": 1416,
+    "test": 2208
+  },
+  "validation": {
+    "weather_median_mae": 2522.514760056545,
+    "operator_raw_mae": 1157.036193502825
+  },
+  "weather_ml": {
+    "mae_mwh": 3101.403013321135,
+    "rmse_mwh": 4102.21526019095,
+    "low_generation_recall": 0.23931623931623933,
+    "low_generation_precision": 0.6666666666666666,
+    "low_generation_events": 117,
+    "coverage_p10_p90": 0.6879528985507246,
+    "mean_pinball_loss_mwh": 1010.7678150335939,
+    "mean_interval_width_mwh": 8154.451537850518
+  },
+  "operator_raw": {
+    "mae_mwh": 1261.0486820652175,
+    "rmse_mwh": 1682.529395311336,
+    "low_generation_recall": 0.7948717948717948,
+    "low_generation_precision": 0.8773584905660378,
+    "low_generation_events": 117
+  },
+  "operator_calibrated": {
+    "mae_mwh": 1282.4985733695653,
+    "rmse_mwh": 1711.7199489562142,
+    "low_generation_recall": 0.8632478632478633,
+    "low_generation_precision": 0.8347107438016529,
+    "low_generation_events": 117,
+    "coverage_p10_p90": 0.7418478260869565,
+    "mean_pinball_loss_mwh": 433.76710235507244,
+    "mean_interval_width_mwh": 3569.7702128623187
+  },
+  "low_generation_threshold_mwh": 2178.15,
+  "economic_scenario": {
+    "weather_p20_cost_eur": 322178.72099728,
+    "operator_p20_cost_eur": 152732.664,
+    "operator_raw_cost_eur": 195086.12670000002,
+    "shortfall_cost_eur_per_mwh": 120,
+    "surplus_cost_eur_per_mwh": 30,
+    "national_share": 0.001,
+    "limitation": "Illustrative deviation penalties only. No actual reBAP, contracts, transaction costs or verified operator vintage. Not a trading backtest."
+  },
+  "hybrid_experimental": {
+    "selected_model": "xgboost",
+    "candidate_validation": {
+      "hist_gradient_boosting": {
+        "validation_pinball_loss_mwh": 421.2151833675392,
+        "validation_median_mae_mwh": 1269.4012701042946
+      },
+      "lightgbm": {
+        "validation_pinball_loss_mwh": 407.2185702394549,
+        "validation_median_mae_mwh": 1243.936082391266
+      },
+      "xgboost": {
+        "validation_pinball_loss_mwh": 399.53091596744497,
+        "validation_median_mae_mwh": 1228.6728029630153
+      }
+    },
+    "mae_mwh": 1272.0602273300915,
+    "rmse_mwh": 1673.279988155637,
+    "low_generation_recall": 0.7777777777777778,
+    "low_generation_precision": 0.875,
+    "low_generation_events": 117,
+    "coverage_p10_p90": 0.7975543478260869,
+    "mean_pinball_loss_mwh": 407.6440019560052,
+    "mean_interval_width_mwh": 3774.6363930240577,
+    "p20_cost_eur": 148150.95649770467,
+    "daily_cost_differences": [
+      {
+        "date": "2025-10-01",
+        "baseline_eur": 2020.9470000000001,
+        "hybrid_eur": 1400.830609313965
+      },
+      {
+        "date": "2025-10-02",
+        "baseline_eur": 1751.8209000000002,
+        "hybrid_eur": 1112.148655050659
+      },
+      {
+        "date": "2025-10-03",
+        "baseline_eur": 1978.9073999999996,
+        "hybrid_eur": 1260.7222399658203
+      },
+      {
+        "date": "2025-10-04",
+        "baseline_eur": 10192.6596,
+        "hybrid_eur": 8908.62301845703
+      },
+      {
+        "date": "2025-10-05",
+        "baseline_eur": 4139.2659,
+        "hybrid_eur": 3812.4872562011733
+      },
+      {
+        "date": "2025-10-06",
+        "baseline_eur": 1225.0899,
+        "hybrid_eur": 1368.7030904296873
+      },
+      {
+        "date": "2025-10-07",
+        "baseline_eur": 814.4385000000001,
+        "hybrid_eur": 668.2359819946288
+      },
+      {
+        "date": "2025-10-08",
+        "baseline_eur": 444.13050000000004,
+        "hybrid_eur": 592.6201325683593
+      },
+      {
+        "date": "2025-10-09",
+        "baseline_eur": 647.9585999999999,
+        "hybrid_eur": 967.7474421936034
+      },
+      {
+        "date": "2025-10-10",
+        "baseline_eur": 1622.9526,
+        "hybrid_eur": 1172.0382425170899
+      },
+      {
+        "date": "2025-10-11",
+        "baseline_eur": 1527.4677,
+        "hybrid_eur": 1159.4446487915038
+      },
+      {
+        "date": "2025-10-12",
+        "baseline_eur": 1087.5515999999998,
+        "hybrid_eur": 1306.1705415893557
+      },
+      {
+        "date": "2025-10-13",
+        "baseline_eur": 751.4163000000001,
+        "hybrid_eur": 288.75764948730466
+      },
+      {
+        "date": "2025-10-14",
+        "baseline_eur": 1140.4569000000001,
+        "hybrid_eur": 632.3235782226564
+      },
+      {
+        "date": "2025-10-15",
+        "baseline_eur": 1164.0656999999999,
+        "hybrid_eur": 573.8470119506835
+      },
+      {
+        "date": "2025-10-16",
+        "baseline_eur": 1625.5181999999995,
+        "hybrid_eur": 2273.3578604003906
+      },
+      {
+        "date": "2025-10-17",
+        "baseline_eur": 1092.0582000000002,
+        "hybrid_eur": 766.4663510009766
+      },
+      {
+        "date": "2025-10-18",
+        "baseline_eur": 1926.0399000000002,
+        "hybrid_eur": 1338.5498313354492
+      },
+      {
+        "date": "2025-10-19",
+        "baseline_eur": 2440.8653999999997,
+        "hybrid_eur": 1810.1343219360351
+      },
+      {
+        "date": "2025-10-20",
+        "baseline_eur": 1402.4081999999994,
+        "hybrid_eur": 2487.9731659423824
+      },
+      {
+        "date": "2025-10-21",
+        "baseline_eur": 878.8010999999997,
+        "hybrid_eur": 1933.1127416015624
+      },
+      {
+        "date": "2025-10-22",
+        "baseline_eur": 1063.8042000000003,
+        "hybrid_eur": 2219.9636556884766
+      },
+      {
+        "date": "2025-10-23",
+        "baseline_eur": 1790.3709,
+        "hybrid_eur": 1849.300284155273
+      },
+      {
+        "date": "2025-10-24",
+        "baseline_eur": 1755.5556000000022,
+        "hybrid_eur": 1471.616529199219
+      },
+      {
+        "date": "2025-10-25",
+        "baseline_eur": 2145.9366,
+        "hybrid_eur": 2051.991742089845
+      },
+      {
+        "date": "2025-10-26",
+        "baseline_eur": 2272.578299999999,
+        "hybrid_eur": 1578.0240703857407
+      },
+      {
+        "date": "2025-10-27",
+        "baseline_eur": 1678.881899999999,
+        "hybrid_eur": 1778.0468282226554
+      },
+      {
+        "date": "2025-10-28",
+        "baseline_eur": 1590.3294,
+        "hybrid_eur": 1819.2748833984376
+      },
+      {
+        "date": "2025-10-29",
+        "baseline_eur": 1479.9269999999995,
+        "hybrid_eur": 1480.2079218749996
+      },
+      {
+        "date": "2025-10-30",
+        "baseline_eur": 1837.5108000000005,
+        "hybrid_eur": 1581.1447663696295
+      },
+      {
+        "date": "2025-10-31",
+        "baseline_eur": 1367.0814000000007,
+        "hybrid_eur": 1167.9592013305669
+      },
+      {
+        "date": "2025-11-01",
+        "baseline_eur": 1779.2289,
+        "hybrid_eur": 1642.3224822544098
+      },
+      {
+        "date": "2025-11-02",
+        "baseline_eur": 1178.5269,
+        "hybrid_eur": 1211.0398519042974
+      },
+      {
+        "date": "2025-11-03",
+        "baseline_eur": 1474.2399,
+        "hybrid_eur": 1272.041572119141
+      },
+      {
+        "date": "2025-11-04",
+        "baseline_eur": 1706.9907,
+        "hybrid_eur": 2034.4436119262689
+      },
+      {
+        "date": "2025-11-05",
+        "baseline_eur": 1325.169,
+        "hybrid_eur": 1085.5198233947754
+      },
+      {
+        "date": "2025-11-06",
+        "baseline_eur": 1822.2150000000001,
+        "hybrid_eur": 1338.8517432403569
+      },
+      {
+        "date": "2025-11-07",
+        "baseline_eur": 1051.7307,
+        "hybrid_eur": 777.192001940918
+      },
+      {
+        "date": "2025-11-08",
+        "baseline_eur": 698.8254,
+        "hybrid_eur": 250.22481866455072
+      },
+      {
+        "date": "2025-11-09",
+        "baseline_eur": 695.2827,
+        "hybrid_eur": 341.46953917236317
+      },
+      {
+        "date": "2025-11-10",
+        "baseline_eur": 1313.7635999999998,
+        "hybrid_eur": 742.4855082641602
+      },
+      {
+        "date": "2025-11-11",
+        "baseline_eur": 1551.2996999999996,
+        "hybrid_eur": 1721.0156811401364
+      },
+      {
+        "date": "2025-11-12",
+        "baseline_eur": 1190.1345000000008,
+        "hybrid_eur": 2136.8724475708013
+      },
+      {
+        "date": "2025-11-13",
+        "baseline_eur": 1246.4829,
+        "hybrid_eur": 1413.294785559081
+      },
+      {
+        "date": "2025-11-14",
+        "baseline_eur": 1730.7033,
+        "hybrid_eur": 1817.2118020751955
+      },
+      {
+        "date": "2025-11-15",
+        "baseline_eur": 2007.5745000000002,
+        "hybrid_eur": 1944.3792921752934
+      },
+      {
+        "date": "2025-11-16",
+        "baseline_eur": 750.7305000000001,
+        "hybrid_eur": 893.6804501953126
+      },
+      {
+        "date": "2025-11-17",
+        "baseline_eur": 3896.7029999999995,
+        "hybrid_eur": 5225.834134277344
+      },
+      {
+        "date": "2025-11-18",
+        "baseline_eur": 2590.6344000000004,
+        "hybrid_eur": 2144.9682513565062
+      },
+      {
+        "date": "2025-11-19",
+        "baseline_eur": 754.4609999999996,
+        "hybrid_eur": 1749.2204340820308
+      },
+      {
+        "date": "2025-11-20",
+        "baseline_eur": 631.1847,
+        "hybrid_eur": 987.7512178527832
+      },
+      {
+        "date": "2025-11-21",
+        "baseline_eur": 906.2112000000002,
+        "hybrid_eur": 601.3269725830078
+      },
+      {
+        "date": "2025-11-22",
+        "baseline_eur": 1779.1698,
+        "hybrid_eur": 1200.5211074684141
+      },
+      {
+        "date": "2025-11-23",
+        "baseline_eur": 1635.1563000000003,
+        "hybrid_eur": 2091.385984204103
+      },
+      {
+        "date": "2025-11-24",
+        "baseline_eur": 1626.4613999999995,
+        "hybrid_eur": 2132.3387338623047
+      },
+      {
+        "date": "2025-11-25",
+        "baseline_eur": 898.8261,
+        "hybrid_eur": 411.91256235351557
+      },
+      {
+        "date": "2025-11-26",
+        "baseline_eur": 1413.5034,
+        "hybrid_eur": 946.4922372802735
+      },
+      {
+        "date": "2025-11-27",
+        "baseline_eur": 3341.0181000000002,
+        "hybrid_eur": 2881.0470477539066
+      },
+      {
+        "date": "2025-11-28",
+        "baseline_eur": 1619.2095000000002,
+        "hybrid_eur": 2143.018442871094
+      },
+      {
+        "date": "2025-11-29",
+        "baseline_eur": 1284.4080000000006,
+        "hybrid_eur": 2349.275591674805
+      },
+      {
+        "date": "2025-11-30",
+        "baseline_eur": 1452.3218999999995,
+        "hybrid_eur": 2252.100845251465
+      },
+      {
+        "date": "2025-12-01",
+        "baseline_eur": 2508.4083,
+        "hybrid_eur": 2014.1225221069335
+      },
+      {
+        "date": "2025-12-02",
+        "baseline_eur": 1267.9467000000002,
+        "hybrid_eur": 780.6700090209963
+      },
+      {
+        "date": "2025-12-03",
+        "baseline_eur": 904.0980000000001,
+        "hybrid_eur": 364.10465189208986
+      },
+      {
+        "date": "2025-12-04",
+        "baseline_eur": 644.0712000000001,
+        "hybrid_eur": 237.31249467773418
+      },
+      {
+        "date": "2025-12-05",
+        "baseline_eur": 1197.0822,
+        "hybrid_eur": 680.8194180541992
+      },
+      {
+        "date": "2025-12-06",
+        "baseline_eur": 1092.5295000000006,
+        "hybrid_eur": 940.7899215087889
+      },
+      {
+        "date": "2025-12-07",
+        "baseline_eur": 1392.9413999999997,
+        "hybrid_eur": 2153.917281225585
+      },
+      {
+        "date": "2025-12-08",
+        "baseline_eur": 1110.9479999999996,
+        "hybrid_eur": 1229.7419653930665
+      },
+      {
+        "date": "2025-12-09",
+        "baseline_eur": 2153.615399999999,
+        "hybrid_eur": 3578.424960791015
+      },
+      {
+        "date": "2025-12-10",
+        "baseline_eur": 2088.2808000000005,
+        "hybrid_eur": 1510.404892254639
+      },
+      {
+        "date": "2025-12-11",
+        "baseline_eur": 2665.0740000000005,
+        "hybrid_eur": 2115.4921658935555
+      },
+      {
+        "date": "2025-12-12",
+        "baseline_eur": 1896.4325999999999,
+        "hybrid_eur": 1314.0410802246092
+      },
+      {
+        "date": "2025-12-13",
+        "baseline_eur": 1759.6299,
+        "hybrid_eur": 1205.7158774780273
+      },
+      {
+        "date": "2025-12-14",
+        "baseline_eur": 1688.0301,
+        "hybrid_eur": 1363.483445214844
+      },
+      {
+        "date": "2025-12-15",
+        "baseline_eur": 1117.9001999999998,
+        "hybrid_eur": 931.482031787109
+      },
+      {
+        "date": "2025-12-16",
+        "baseline_eur": 1572.4875000000002,
+        "hybrid_eur": 1377.6082547607425
+      },
+      {
+        "date": "2025-12-17",
+        "baseline_eur": 1304.5671,
+        "hybrid_eur": 961.4234266754149
+      },
+      {
+        "date": "2025-12-18",
+        "baseline_eur": 1513.6017,
+        "hybrid_eur": 1595.3395048095704
+      },
+      {
+        "date": "2025-12-19",
+        "baseline_eur": 1037.028,
+        "hybrid_eur": 668.3218720092771
+      },
+      {
+        "date": "2025-12-20",
+        "baseline_eur": 1341.1419,
+        "hybrid_eur": 1886.79306998291
+      },
+      {
+        "date": "2025-12-21",
+        "baseline_eur": 1659.9243000000001,
+        "hybrid_eur": 1213.8537799804687
+      },
+      {
+        "date": "2025-12-22",
+        "baseline_eur": 2482.0173000000004,
+        "hybrid_eur": 2074.386111035157
+      },
+      {
+        "date": "2025-12-23",
+        "baseline_eur": 2263.9502999999995,
+        "hybrid_eur": 1929.1753982666014
+      },
+      {
+        "date": "2025-12-24",
+        "baseline_eur": 1905.6671999999999,
+        "hybrid_eur": 1884.40950102539
+      },
+      {
+        "date": "2025-12-25",
+        "baseline_eur": 3721.8825,
+        "hybrid_eur": 5186.689562988282
+      },
+      {
+        "date": "2025-12-26",
+        "baseline_eur": 1098.2595000000001,
+        "hybrid_eur": 747.9872576293942
+      },
+      {
+        "date": "2025-12-27",
+        "baseline_eur": 1222.2426,
+        "hybrid_eur": 1031.9780392089847
+      },
+      {
+        "date": "2025-12-28",
+        "baseline_eur": 622.3620000000002,
+        "hybrid_eur": 1632.2624377441402
+      },
+      {
+        "date": "2025-12-29",
+        "baseline_eur": 657.3953999999999,
+        "hybrid_eur": 1153.7884078124998
+      },
+      {
+        "date": "2025-12-30",
+        "baseline_eur": 1178.3963999999999,
+        "hybrid_eur": 885.1165799926761
+      },
+      {
+        "date": "2025-12-31",
+        "baseline_eur": 3455.7888000000003,
+        "hybrid_eur": 2930.237348126221
+      }
+    ],
+    "limitations": [
+      "Operator forecast vintage unverified; not an operational 24-hour forecast or trading backtest.",
+      "New temporal holdout; no tuning on this period. Source revision and forecast issuance latency remain unverified."
+    ]
+  },
+  "status": "new_temporal_holdout",
+  "periods": {
+    "train": "Oct 2024–Apr 2025",
+    "validation": "May–Jun 2025",
+    "test": "Oct–Dec 2025"
+  },
+  "paired_cost_uncertainty": {
+    "daily_count": 92,
+    "total_difference_eur": 4581.707502295305,
+    "bootstrap_95pct_eur": [
+      -6329.033276658755,
+      15624.966155533175
+    ],
+    "method": "Paired circular 7-day blocks, 2,000 resamples; illustrative penalty difference, not actual savings."
+  },
+  "input_sha256": "66899caacd7f6fb1f58274fbb12e3a34c6f690e742880c564c5d6743a80aa2a4",
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49553068686",
+  "commit": "ab241e791b47b4404fab0a07d8901b52f78e0001"
+}

@@ -44,7 +44,7 @@ def official_center(x,pred):
     # Retain learned endpoints, but ensure interval contains official point.
     return np.column_stack([np.minimum(x[:,0],pred),pred,np.maximum(x[:,2],pred)])
 
-def evaluate(df, decision=False, sensitivity=False):
+def evaluate(df, decision=False, sensitivity=False, cashflow=False):
     from sklearn.ensemble import HistGradientBoostingRegressor
     d=df.copy();d["month"]=pd.to_datetime(d.date).dt.month
     d["ratio"]=d.forecast/d.capacity;d["logcap"]=np.log1p(d.capacity)
@@ -92,6 +92,10 @@ def evaluate(df, decision=False, sensitivity=False):
     if sensitivity:
         from uk_cost_sensitivity import evaluate_sensitivity
         result["cost_sensitivity"]=evaluate_sensitivity(train,cal,test,cols)
+    if cashflow:
+        from uk_cashflow_scenarios import evaluate_cashflow
+        price_report=json.loads(Path("data/uk_price_audit_case.json").read_text())
+        result["illustrative_cashflow"]=evaluate_cashflow(test,adjusted,price_report)
     return result
 
 def main():
@@ -100,6 +104,7 @@ def main():
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--decision",action="store_true")
     mode.add_argument("--sensitivity",action="store_true")
+    mode.add_argument("--cashflow",action="store_true")
     args=parser.parse_args()
     slots=schedule();df,audit=acquire_pilot(slots)
     r={"status":"alternate_dates_retrospective_followup","scheduled_slots":len(slots),"joined_rows":len(df),"audit":audit,
@@ -107,9 +112,9 @@ def main():
     try:
         if len(audit)!=40 or any(x.get("joined",0)==0 for x in audit):raise ValueError("Incomplete alternate date schedule")
         r["input_sha256"]=hashlib.sha256(df.to_csv(index=False).encode()).hexdigest()
-        r["evaluation"]=evaluate(df,decision=args.decision,sensitivity=args.sensitivity)
+        r["evaluation"]=evaluate(df,decision=args.decision,sensitivity=args.sensitivity,cashflow=args.cashflow)
     except Exception as exc:r["evaluation_error"]=str(exc)
-    Path("uk-cost-sensitivity.json" if args.sensitivity else "uk-commitment-proxy.json" if args.decision else "uk-alternate-benchmark.json").write_text(json.dumps(r,indent=2,allow_nan=False))
-    print(("UK_COST_SENSITIVITY=" if args.sensitivity else "UK_COMMITMENT_PROXY=" if args.decision else "UK_ALTERNATE=")+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
+    Path("uk-cashflow-scenarios.json" if args.cashflow else "uk-cost-sensitivity.json" if args.sensitivity else "uk-commitment-proxy.json" if args.decision else "uk-alternate-benchmark.json").write_text(json.dumps(r,indent=2,allow_nan=False))
+    print(("UK_CASHFLOW=" if args.cashflow else "UK_COST_SENSITIVITY=" if args.sensitivity else "UK_COMMITMENT_PROXY=" if args.decision else "UK_ALTERNATE=")+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
     if "evaluation_error" in r:raise SystemExit("Alternate benchmark blocked")
 if __name__=="__main__":main()

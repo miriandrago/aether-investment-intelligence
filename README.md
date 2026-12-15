@@ -1,6 +1,8 @@
 # Aether Investment Intelligence
 ### Climate, Energy & Regulatory Risk Copilot
 
+[![Aether tests](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml)
+
 Evidence-first investment research: investigate historical energy-market events, retrieve traceable regulatory evidence, explore synthetic renewable-asset revenue scenarios, and record human review before research export.
 
 **Independent research prototype.** Not affiliated with Allianz or another financial institution. No trading, investment advice, legal advice, or compliance certification.
@@ -19,9 +21,9 @@ Python 3.10+. The reference case, curated evidence retrieval and portfolio scena
 
 ```mermaid
 flowchart TD
- U[Streamlit workspace] --> P[Bounded research planner]
+ U[Streamlit workspace] --> P[LangGraph bounded research workflow]
  A[FastAPI local REST API] --> P
- P --> E[BM25 evidence retrieval]
+ P --> E[BM25 + optional BGE dense retrieval]
  P --> M[SMARD and weather tools]
  P --> S[Portfolio scenario calculator]
  E --> D[Source-linked draft]
@@ -35,8 +37,8 @@ flowchart TD
 
 ## What is implemented
 
-- **Evidence retrieval:** BM25 over a small curated, source-linked corpus, with article/section locators, short original excerpts and separately labeled summaries. Optional LLM selects evidence IDs and tool order and drafts a cited research synthesis. Invalid citation IDs are rejected; semantic support is not automatically proven. The default is constrained lexical RAG, not embedding-based semantic retrieval.
-- **Investigation:** historical SMARD hourly prices, generation, demand and forecast comparisons; Open-Meteo contextual historical wind. Explicit opt-in for network calls; missing tools are recorded, never substituted with invented observations. Existing price-event detector remains available through the CLI.
+- **Evidence retrieval:** BM25 over a small curated, source-linked corpus, with article/section locators, short original excerpts and separately labeled summaries. Optional LLM selects evidence IDs and tool order and drafts a cited research synthesis. Invalid citation IDs are rejected; semantic support is not automatically proven. Default lexical BM25; optional hybrid retrieval uses local BAAI/bge-small-en-v1.5 embeddings (FastEmbed/ONNX) and reciprocal rank fusion. Exact cosine ranking is sufficient for the small corpus; no external vector database is necessary. The score threshold is an uncalibrated heuristic.
+- **Investigation:** a bounded LangGraph StateGraph executes the permitted evidence, portfolio and market nodes in the planned order; model-generated tool orders are validated. Historical SMARD hourly prices, generation, demand and forecast comparisons; Open-Meteo contextual historical wind. Explicit opt-in for network calls; missing tools are recorded, never substituted with invented observations. Existing price-event detector remains available through the CLI.
 - **Synthetic portfolio:** three fictional wind/solar assets with editable duration, baseline/stress prices and generation multipliers. Numerical results are calculated in Python, not by a model.
 - **Governance:** local SQLite report storage, SHA-256 fingerprints, tool traces, explicit review decisions and export gate. Reviewer identity is self-reported in the UI; this is not production-grade identity management or tamper-proof logging. EU AI Act/DORA references are informational; classification and current legal applicability require review.
 - **Evaluation:** twelve manually authored development questions (eight target-source questions and four unrelated questions), with target-ID hit, citation precision proxy and abstention metrics. No independent benchmark or real LLM accuracy claims.
@@ -59,7 +61,22 @@ SMARD chart endpoints are unofficial and may change. Forecast vintage is not ver
 
 ## Optional full-text legal ingestion
 
-Run `python ingest.py` to download the original AI Act and DORA XHTML from the official Publications Office CELLAR content API, extract article-linked text passages and record source-document SHA-256 and retrieval time. Enable the local full-text index in the UI/API. The index is not bundled and ingestion is not validated against live endpoints yet; an unexpected HTML format fails rather than silently substituting data. Review EU reuse terms and current consolidated legislation before institutional use. The ECB and BaFin entries remain curated short excerpts.
+Run `python ingest.py` to download the original AI Act and DORA XHTML from the official Publications Office CELLAR content API, extract article-linked text passages and record source-document SHA-256 and retrieval time. Enable the local full-text index in the UI/API. The index is not bundled; live ingestion passed in run [49473691630](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49473691630), extracting 1,218 AI Act passages and 766 DORA passages from the original publications; an unexpected HTML format fails rather than silently substituting data. Review EU reuse terms and current consolidated legislation before institutional use. The ECB and BaFin entries remain curated short excerpts.
+
+## Hybrid retrieval and local generative AI
+
+```bash
+pip install -r requirements-semantic.txt
+ollama pull qwen2.5:1.5b
+python evaluate_hybrid.py
+python advanced_smoke.py
+```
+
+Enable hybrid retrieval and specify the Ollama model in the workspace. FastEmbed downloads model weights on first use, then embeds locally. The hybrid evaluation compares lexical and hybrid retrieval on twelve developer-authored paraphrase/out-of-domain questions; this is not an independent accuracy benchmark. The real-model smoke test requires an actual Ollama response, a valid tool order and a citation-linked generated draft; a failed or fallback response cannot pass the smoke test.
+
+## Public demonstration (deployment ready, not hosted yet)
+
+`streamlit run demo.py` launches a restricted, stateless demo with predefined questions and editable synthetic scenarios, no live APIs or model calls, no database and no credentials. It can be deployed to Streamlit Community Cloud from this repository by selecting `demo.py`. The full workspace `app.py` is for local use only. The public demo deliberately does not accept private information or expose an unauthenticated research API.
 
 ## API
 
@@ -81,9 +98,12 @@ Docker's default command runs Streamlit; local Ollama needs a separate network c
 
 ## Verification status & limitations
 
-Check [GitHub Actions](https://github.com/miriandrago/aether-investment-intelligence/actions) for actual CI outcomes. The previous core passed five local tests on synthetic fixtures. Version 2 adds unit tests and a development evaluation; do not treat the workflow configuration as proof of a passing run. The 19-test suite passed in run 49473151564, including Streamlit AppTest and REST integration; the historical SMARD investigation smoke job also passed. The legal ingestion job failed on the EUR-Lex HTML endpoint; the CELLAR replacement must pass a fresh live test. A real local LLM, Docker execution and visual browser screenshots require separate validation. No hosted demo or measured commercial performance is claimed.
+- [Run 49473691630](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49473691630): 19 tests, historical SMARD investigation and real CELLAR legal ingestion passed.
+- [Run 49474320058](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49474320058): 23 tests passed, including LangGraph routing, simulated embedding scores, REST integration and Streamlit AppTest.
+- The advanced workflow separately checks actual embedding inference, Ollama generation, Docker and Chromium screenshots. Check [GitHub Actions](https://github.com/miriandrago/aether-investment-intelligence/actions) for confirmed outcomes and downloadable artifacts; configuration alone is not evidence of success.
+- No hosted deployment or measured commercial performance is claimed.
 
-The default corpus is deliberately small; keyword matches can be irrelevant. Citation matching proves provenance, not semantic correctness. No PDF ingestion, vector database, LangGraph integration, independent benchmark, calibrated asset forecasting, causal inference, individual investment recommendation or enterprise compliance. Gross spot revenue excludes hedges, costs, taxes, contracts and balancing. Human approval permits research export only.
+The default corpus is deliberately small; keyword matches can be irrelevant. Citation matching proves provenance, not semantic correctness. No PDF ingestion, external vector database, independent benchmark, calibrated asset forecasting, causal inference, individual investment recommendation or enterprise compliance. Gross spot revenue excludes hedges, costs, taxes, contracts and balancing. Human approval permits research export only.
 
 ## Technical walkthrough
 

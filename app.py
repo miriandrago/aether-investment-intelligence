@@ -32,7 +32,7 @@ elif mode=="Evaluation & architecture":
         b.metric("Abstention accuracy",f"{e['abstention_accuracy']:.0%}")
         c.metric("Target ID precision",f"{e['target_id_precision']:.0%}")
         st.dataframe(pd.DataFrame(e["details"]),hide_index=True)
-    st.code("Streamlit / REST API → bounded planner → evidence + market + scenarios → draft → human review → research export")
+    st.code("Streamlit / REST API → LangGraph bounded planner → evidence + market + scenarios → draft → human review → research export")
     st.write("See the repository for benchmark design, data provenance, and limitations.")
 else:
     st.header("Research workspace")
@@ -40,6 +40,7 @@ else:
         q=st.text_area("Research question","How could a wind generation shortfall and higher electricity price affect a renewable portfolio, and what human oversight is required for high-risk AI?")
         live=st.checkbox("Retrieve historical SMARD and weather data (internet required)",False)
         full_text=st.checkbox("Use locally ingested EU regulations (run python ingest.py first)",False)
+        retrieval=st.selectbox("Evidence retrieval",["lexical","hybrid"],help="Hybrid uses local BGE embeddings and requires pip install -r requirements-semantic.txt. First use downloads model weights.")
         a,b=st.columns(2)
         start=a.date_input("Start date UTC",dt.date(2024,12,9))
         end=b.date_input("End date exclusive UTC",dt.date(2024,12,16))
@@ -56,7 +57,7 @@ else:
     if submit:
         try:
             with st.spinner("Planning and gathering evidence…"):
-                r=run(q,live,str(start),str(end),model.strip() or None,dict(hours=hours,base_price=base,stress_price=stress,wind_factor=wf,solar_factor=sf),full_text=full_text)
+                r=run(q,live,str(start),str(end),model.strip() or None,dict(hours=hours,base_price=base,stress_price=stress,wind_factor=wf,solar_factor=sf),full_text=full_text,retrieval_mode=retrieval)
                 Store().save(r)
                 st.session_state["rid"]=r["id"]
         except Exception as exc:
@@ -64,7 +65,7 @@ else:
             st.error(str(exc))
     if "rid" in st.session_state:
         s=Store(); saved=s.read(st.session_state["rid"]); r=saved["report"]
-        st.caption(f"Report {r['id']} | {r['planner']} | {r['generation']}")
+        st.caption(f"Report {r['id']} | {r['orchestration']} | {r['planner']} | {r['generation']} | {r['retrieval_mode']}")
         st.subheader("Investigation results")
         st.write(r["answer"])
         for claim in r["claims"]:

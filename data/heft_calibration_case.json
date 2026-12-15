@@ -1,0 +1,49 @@
+{
+  "status": "development_recalibration",
+  "source": "https://zenodo.org/records/13950764",
+  "counts": {
+    "train": 3504,
+    "calibration": 528,
+    "policy_selection": 480,
+    "test": 4224
+  },
+  "hgb_raw": {
+    "mae_mw": 248.30128194177826,
+    "pinball_mw": 91.63086371472069,
+    "coverage": 0.5674715909090909,
+    "mean_interval_width_mw": 371.11903565173975
+  },
+  "hgb_expanded_interval": {
+    "coverage": 0.9836647727272727,
+    "mean_interval_width_mw": 985.5867851575031,
+    "expansion_mw": 593.409293642148,
+    "target_coverage": 0.8
+  },
+  "isotonic_power_curve": {
+    "mae_mw": 285.7874665144941,
+    "pinball_mw": 72.50217865038606,
+    "coverage": 0.6768465909090909,
+    "mean_interval_width_mw": 415.561635382093
+  },
+  "strategies": {
+    "hgb": {
+      "selected_quantile": 0.1,
+      "total_revenue_gbp": 47697341.07552247,
+      "mean_abs_imbalance_mwh": 94.11891248948282
+    },
+    "isotonic_power_curve": {
+      "selected_quantile": 0.5,
+      "total_revenue_gbp": 43119012.58422358,
+      "mean_abs_imbalance_mwh": 142.89373325724705
+    }
+  },
+  "limitations": [
+    "Previously inspected Feb–May 2024 period; developmental, not independent confirmation.",
+    "Temporal residual expansion inspired by conformalized quantile regression; serial dependence and distribution shift preclude a guaranteed 80% coverage claim.",
+    "Interval expansion is not used for bidding; no causal financial improvement attributed to interval calibration.",
+    "Empirical monotonic power curve is a stronger weather-informed baseline than climatology, not a commercial operational forecast.",
+    "Actual historical GB prices and competition-inspired penalty; simulated revenue only. Forecast delivery latency unverified."
+  ],
+  "input_sha256": "714c619c084b781c9a5814aa35f3ca274149823bb7dfa96cbe0f083f82831c68",
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49554292631"
+}

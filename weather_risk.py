@@ -101,7 +101,8 @@ def risk_cost(y,commitment,short_cost=120.,surplus_cost=30.,share=.001):
     d=(commitment-y)*share
     return float(np.sum(np.maximum(d,0)*short_cost+np.maximum(-d,0)*surplus_cost))
 
-def benchmark(rows,lead_hours=24,model_names=('hist_gradient_boosting',)):
+def benchmark(rows,lead_hours=24,model_names=('hist_gradient_boosting',),hybrid=False):
+    if hybrid and lead_hours!=24: raise ValueError('Hybrid comparator is limited to the 24-hour pilot; operator vintage unverified')
     from sklearn.ensemble import HistGradientBoostingRegressor
     train,val,test=split(rows,lead_hours)
     arrays=lambda r:(np.array([v[1] for v in r]),np.array([v[2] for v in r]),np.array([v[3] for v in r]))
@@ -158,6 +159,32 @@ def benchmark(rows,lead_hours=24,model_names=('hist_gradient_boosting',)):
             "shortfall_cost_eur_per_mwh":120,"surplus_cost_eur_per_mwh":30,"national_share":.001,
             "limitation":"Illustrative deviation penalties only. No actual reBAP, contracts, transaction costs or verified operator vintage. Not a trading backtest."},
         "test_example":[{"timestamp":iso(t),"actual_mwh":float(a),"operator_mwh":float(b),"p10":float(q[0]),"p50":float(q[2]),"p90":float(q[3])} for (t,_,a,b),q in zip(test[:24],qt[:24])]}
+    if hybrid:
+        # Model conditional errors, not the already strong national point forecast.
+        # The published forecast is an input with UNVERIFIED issuance vintage.
+        def hx(x,b):
+            return np.column_stack([x,b])
+        hybrid_candidates={}
+        hybrid_fitted={}
+        for name in model_names:
+            models={}
+            for q in levels:
+                m=make_model(name,float(q))
+                m.fit(hx(x,np.array([v[3] for v in train])),y-np.array([v[3] for v in train]))
+                models[q]=m
+            def residual_predictions(models,x,b):
+                return np.sort(np.column_stack([np.maximum(0,b+models[q].predict(hx(x,b))) for q in levels]),axis=1)
+            qval=residual_predictions(models,xv,bv)
+            hybrid_candidates[name]={"validation_pinball_loss_mwh":pinball(yv,qval),
+                                     "validation_median_mae_mwh":float(np.mean(abs(yv-qval[:,2])))}
+            hybrid_fitted[name]=models
+        chosen=min(hybrid_candidates,key=lambda k:hybrid_candidates[k]["validation_pinball_loss_mwh"])
+        hq=residual_predictions(hybrid_fitted[chosen],xt,bt)
+        result["hybrid_experimental"]={"selected_model":chosen,"candidate_validation":hybrid_candidates,
+            **scores(yt,hq[:,2],threshold),**interval(hq,yt[:,None]-hq),
+            "p20_cost_eur":risk_cost(yt,hq[:,1]),
+            "limitations":["Operator forecast vintage unverified; not an operational 24-hour forecast or trading backtest.",
+                           "July–September 2025 results were previously inspected; this is a development comparison requiring a fresh confirmatory holdout."]}
     return result
 
 def main():
@@ -165,12 +192,13 @@ def main():
     p.add_argument("--output",default="weather-risk-report.json")
     p.add_argument("--lead",type=int,choices=[24,48,72],default=24)
     p.add_argument("--compare",action="store_true",help="Compare HGB, LightGBM and XGBoost on validation")
+    p.add_argument("--hybrid",action="store_true",help="Experimental conditional operator-error calibration")
     args=p.parse_args()
     weather,urls=weather_archive(lead_hours=args.lead)
     print("WEATHER_COUNTS="+json.dumps({k:len(v) for k,v in weather.items()}),flush=True)
     source=SMARD(timestamp(START),timestamp(END))
     rows=joined_rows(weather,source.series("onshore"),source.series("wind_forecast_on"))
-    result=benchmark(rows,args.lead,("hist_gradient_boosting","lightgbm","xgboost") if args.compare else ("hist_gradient_boosting",))
+    result=benchmark(rows,args.lead,("hist_gradient_boosting","lightgbm","xgboost") if args.compare else ("hist_gradient_boosting",),hybrid=args.hybrid)
     result.update({"status":"public_data_experiment","weather_model":MODEL,"lead_hours":args.lead,"periods":{"train":"Oct 2024–Apr 2025","validation":"May–Jun 2025","test":"Jul–Sep 2025"},
         "weather_urls":urls,"smard_urls":source.sources,"sites":SITES,
         "input_sha256":hashlib.sha256(json.dumps(rows,separators=(",",":")).encode()).hexdigest(),

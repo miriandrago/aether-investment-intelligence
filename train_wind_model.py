@@ -42,5 +42,18 @@ def main():
     assert response.status_code==200,response.text
     assert response.json()["quantiles_mwh"]==result["quantiles_mwh"]
     assert client.post("/energy-risk/predict",json=payload).status_code==401
-    print("MODEL_EXPORT="+json.dumps({"manifest":manifest,"synthetic_input_smoke":result,"authenticated_api_http_status":response.status_code}),flush=True)
+    from datetime import datetime,timedelta
+    hours=[]
+    for i in range(24):
+        t=datetime.fromisoformat("2025-05-01T00:00:00+00:00")+timedelta(hours=i)
+        hours.append({**payload,"target_utc":t.isoformat(),"reference_utc":(t-timedelta(hours=24)).isoformat(),
+                      "day_ahead_prices":[80]*4,"imbalance_prices":[200]*4})
+    stress=client.post("/energy-risk/forecast-stress",json={"hours":hours,"national_share":.001,"contract":"baseload","contract_mw":10,"ppa_price":80},headers={"X-Aether-Token":"ci-local-smoke-token"})
+    assert stress.status_code==200,stress.text
+    body=stress.json()
+    assert body["forecast_hours"]==24 and len(body["forecasts"])==24
+    assert len(body["scenario_cash_flows"])==3
+    assert all(len(v)==3 for v in body["scenario_cash_flows"].values())
+    print("MODEL_EXPORT="+json.dumps({"manifest":manifest,"synthetic_input_smoke":result,"authenticated_api_http_status":response.status_code,
+          "integrated_stress_http_status":stress.status_code,"integrated_stress_hours":24,"scenario_cash_flows":body["scenario_cash_flows"]}),flush=True)
 if __name__=="__main__":main()

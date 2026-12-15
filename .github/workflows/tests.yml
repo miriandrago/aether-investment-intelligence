@@ -696,3 +696,21 @@ jobs:
         with:
           name: uk-alternate-benchmark
           path: uk-alternate-benchmark.json
+  uk-commitment-proxy:
+    if: contains(github.event.head_commit.message, '[uk-commitment-proxy]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
+      - run: python uk_alternate_benchmark.py --decision
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: uk-commitment-proxy
+          path: uk-commitment-proxy.json

@@ -53,9 +53,9 @@ def parse_rebap(data,month):
         result[int(t.timestamp()*1000)]=(price(row[3]),price(row[4]))
     return result
 
-def read_prices():
+def read_prices(files=FILES):
     result={}; hashes={}
-    for month,path in FILES.items():
+    for month,path in files.items():
         url=REBAP_BASE+path
         req=urllib.request.Request(url,headers={"User-Agent":"Aether-research/0.3"})
         with urllib.request.urlopen(req,timeout=60) as f: raw=f.read(2_000_001)

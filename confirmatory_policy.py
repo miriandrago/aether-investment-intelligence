@@ -53,11 +53,11 @@ def main():
     bq=np.maximum(0,op[:,None]+np.quantile([r[2]-r[3] for r in cal],[.1,.2,.5,.9]))
     result=evaluate(test,bq,hq,actual,da,rebap,report_start=timestamp(NEW_START),available=available)
     if result["days"]<85: raise ValueError("Insufficient new-period complete evaluation days")
-    result.update({"status":"new_q1_2026_temporal_holdout","history_price_lag_days_after_month_end":45,"nominal_decision_lead_hours":24,
+    result.update({"status":"q1_2026_post_holdout_diagnostic","history_price_lag_days_after_month_end":45,"nominal_decision_lead_hours":24,
         "lookback_days":LOOKBACK,"tail_probability":TAIL,"tail_weight":RISK_WEIGHT,"national_share":SHARE,
         "input_sha256":hashlib.sha256(json.dumps(rows,separators=(",",":")).encode()).hexdigest(),"model_training_sha256":manifest["input_sha256"],
         "rebap_sources":hashes,"actual_sources":au,"day_ahead_sources":du,"weather_sources":wu,
-        "limitations":["Model, candidate policies and objective frozen before Q1 results; conservative availability filter changes prior developmental protocol.",
+        "limitations":["Post-holdout diagnostic: fixed P10 and P50 comparators added after observing Q1 policy counts. Original frozen evaluation retained separately in data/q1_policy_case.json.",
         "Final monthly reBAP availability assumed 45 days after month end; original publication timestamps and later revisions not verified.",
         "Fixed 24-hour forecast offset and national operator vintage unverified; nominal previous-day decision is not a verified market gate.",
         "Synthetic national share; no asset-specific data, PPA, fees, intraday trading or market impact.",

@@ -82,12 +82,24 @@ def portfolio(hours=24, base_price=80., stress_price=120., wind_factor=.5, solar
             "delta_eur":round(sum(r["delta_eur"] for r in rows),2),
             "limitation":"Illustrative gross spot revenue, not profit, market valuation, expected return or observed asset output. Fixed assumptions; no hedges, costs, contracts or probabilities."}
 
-def ask_model(model, prompt):
-    body=json.dumps({"model":model,"prompt":prompt,"stream":False,"format":"json","options":{"temperature":0,"num_predict":512}}).encode()
+def ask_model(model, prompt, schema=None):
+    body=json.dumps({"model":model,"prompt":prompt,"stream":False,"format":schema or "json","options":{"temperature":0,"num_predict":768,"num_ctx":8192}}).encode()
     import urllib.request
     req=urllib.request.Request("http://127.0.0.1:11434/api/generate",data=body,headers={"Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=180) as response:
-        return json.loads(json.load(response)["response"])
+        result=json.load(response)
+        if result.get("done_reason")=="length":
+            raise ValueError("Model output was truncated")
+        return json.loads(result["response"])
+
+def structured_call(model_fn,model,prompt,schema):
+    # Preserve injected two-argument fixtures; the real provider uses constrained decoding.
+    if model_fn is ask_model:
+        return ask_model(model,prompt+"\nJSON Schema: "+json.dumps(schema),schema)
+    return model_fn(model,prompt)
+
+def object_schema(key,value):
+    return {"type":"object","properties":{key:value},"required":[key],"additionalProperties":False}
 
 def plan(question, live, model=None, model_fn=ask_model):
     q=set(tokens(question))
@@ -100,7 +112,7 @@ def plan(question, live, model=None, model_fn=ask_model):
     if model:
         try:
             # Model can choose order, not bypass mandatory evidence or opt-in boundaries.
-            result=model_fn(model,"Return JSON {tools:[...]}. Order exactly these tools once: "+json.dumps(selected)+". Research question: "+question)
+            result=structured_call(model_fn,model,"Return JSON {tools:[...]}. Order exactly these tools once: "+json.dumps(selected)+". Research question: "+question,object_schema("tools",{"type":"array","items":{"type":"string","enum":selected},"minItems":len(selected),"maxItems":len(selected)}))
             ordered=result["tools"]
             if isinstance(ordered,list) and len(ordered)==len(selected) and set(ordered)==set(selected):
                 selected=ordered
@@ -150,7 +162,7 @@ def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, 
         selected=[e["id"] for e in evidence]
         if model:
             try:
-                res=model_fn(model,"Select evidence IDs relevant to the question. Return JSON {ids:[...]}; empty array if insufficient. No new text. Question: "+question+" Evidence: "+json.dumps(evidence))
+                res=structured_call(model_fn,model,"Select evidence IDs relevant to the question. Return JSON {ids:[...]}; empty array if insufficient. No new text. Question: "+question+" Evidence: "+json.dumps(evidence),object_schema("ids",{"type":"array","items":{"type":"string","enum":selected},"maxItems":len(selected)}))
                 ids=res["ids"]
                 if not isinstance(ids,list) or len(ids)!=len(set(ids)) or not set(ids)<=set(selected):
                     raise ValueError("Invalid evidence IDs")
@@ -164,7 +176,8 @@ def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, 
     if model and report["claims"]:
         try:
             ids={c["citation"] for c in report["claims"]}
-            result=model_fn(model,"Draft a short research synthesis using ONLY the supplied statements and excerpts, without investment or legal recommendations. Return JSON {statements:[{text:string,citations:[id]}]}. If unsupported, return empty statements. Question: "+question+" Evidence: "+json.dumps(report["claims"]))
+            schema=object_schema("statements",{"type":"array","maxItems":3,"items":{"type":"object","properties":{"text":{"type":"string","minLength":1,"maxLength":500},"citations":{"type":"array","minItems":1,"maxItems":3,"items":{"type":"string","enum":sorted(ids)}}},"required":["text","citations"],"additionalProperties":False}})
+            result=structured_call(model_fn,model,"Draft a short research synthesis using ONLY the supplied statements and excerpts, without investment or legal recommendations. Return 1 to 3 concise statements with exact evidence IDs when the source supports an answer. If unsupported, return empty statements. Question: "+question+" Evidence: "+json.dumps(report["claims"]),schema)
             statements=result["statements"]
             if not isinstance(statements,list) or len(statements)>5:
                 raise ValueError("Invalid synthesis")
@@ -173,8 +186,9 @@ def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, 
                     raise ValueError("Unsupported citation ID or invalid statement")
             report["llm_draft"]=statements
             report["llm_draft_status"]="citation_ids_checked_semantic_review_required"
-        except Exception:
+        except Exception as exc:
             report["llm_draft_status"]="unavailable_or_invalid"
+            report["llm_draft_error"]=type(exc).__name__+": "+str(exc)[:200]
     report["answer_status"]="evidence_found" if report["claims"] else "insufficient_evidence"
     report["answer"]=("Retrieved source-grounded statements; relevance and legal applicability require human review." if report["claims"] else "I don't know from the available evidence. No supported answer is available in this corpus.")
     report["governance"]={

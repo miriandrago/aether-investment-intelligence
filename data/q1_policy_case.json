@@ -1,0 +1,91 @@
+{
+  "days": 89,
+  "first_day": "2026-01-01",
+  "last_day": "2026-03-30",
+  "strategies": {
+    "raw": {
+      "total_cash_flow_eur": 2868276.8996170005,
+      "daily_lower_tail_mean_10pct_eur": 10534.588052076404,
+      "daily_cash_flow_p10_eur": 13985.24419385
+    },
+    "conventional_adaptive": {
+      "total_cash_flow_eur": 2896782.335820975,
+      "daily_lower_tail_mean_10pct_eur": 10276.155610544944,
+      "daily_cash_flow_p10_eur": 14428.036490080001
+    },
+    "conventional_fixed_p20": {
+      "total_cash_flow_eur": 2887133.6773902997,
+      "daily_lower_tail_mean_10pct_eur": 10351.394569064047,
+      "daily_cash_flow_p10_eur": 14300.18375575
+    },
+    "hybrid_adaptive": {
+      "total_cash_flow_eur": 2893039.4355519605,
+      "daily_lower_tail_mean_10pct_eur": 10643.777996394188,
+      "daily_cash_flow_p10_eur": 14178.450954599768
+    },
+    "hybrid_fixed_p20": {
+      "total_cash_flow_eur": 2882059.9102535793,
+      "daily_lower_tail_mean_10pct_eur": 10618.669036966361,
+      "daily_cash_flow_p10_eur": 14061.179401345147
+    }
+  },
+  "policy_counts": {
+    "conventional": {
+      "p10": 88,
+      "p20": 1
+    },
+    "hybrid": {
+      "p10": 89
+    }
+  },
+  "status": "new_q1_2026_temporal_holdout",
+  "history_price_lag_days_after_month_end": 45,
+  "nominal_decision_lead_hours": 24,
+  "lookback_days": 28,
+  "tail_probability": 0.1,
+  "tail_weight": 0.25,
+  "national_share": 0.001,
+  "input_sha256": "607d106a594dd885edd82ed93bf1d7c4fc460620f00bd4f7e70a88d551c8870a",
+  "model_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "rebap_sources": {
+    "202510": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202510_reBAP.CSV?ver=ifdTguWKcMm_LZAIWByVNg%3D%3D",
+      "sha256": "7cf452123f43c05d586b45078482087732428187af81d010e188899c98182ccd",
+      "quarters": 2980
+    },
+    "202511": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202511_reBAP.CSV?ver=QSdmj7Vxbn1UDReThX_xag%3D%3D",
+      "sha256": "6829ea9d1a7889f039d9bd49bbbd54e2945b3cb37fda9e3de6b91b611cd8a1b9",
+      "quarters": 2880
+    },
+    "202512": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202512_reBAP.CSV?ver=GvCgvbf3mTbCE3aA6WHA1Q%3D%3D",
+      "sha256": "cd30d86a76413ec81d587a69e9fa0c587903af20c96a70d2afaa7cae29501913",
+      "quarters": 2976
+    },
+    "202601": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202601_reBAP.CSV?ver=cRfsR3YJmOyZyRyK-4Jdog%3D%3D",
+      "sha256": "cc400b8b43f87a2d2d39fb31fa6b036d1d3fa449704f6fa20cd62d569b110c3f",
+      "quarters": 2976
+    },
+    "202602": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202602_reBAP.CSV?ver=th_kFGvHN7N1E1er4b3prA%3D%3D",
+      "sha256": "0227922ed985be48907788e8dceb689b078e4c67719fd26bbfa0515abdd30443",
+      "quarters": 2688
+    },
+    "202603": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202603_reBAP.CSV?ver=cODmXQoQZ8lFgRxNBbtnXA%3D%3D",
+      "sha256": "a060ec9de1080c3491590b26afe6f0a6066a46cf77920a1238d90ee7b98dd239",
+      "quarters": 2972
+    }
+  },
+  "limitations": [
+    "Model, candidate policies and objective frozen before Q1 results; conservative availability filter changes prior developmental protocol.",
+    "Final monthly reBAP availability assumed 45 days after month end; original publication timestamps and later revisions not verified.",
+    "Fixed 24-hour forecast offset and national operator vintage unverified; nominal previous-day decision is not a verified market gate.",
+    "Synthetic national share; no asset-specific data, PPA, fees, intraday trading or market impact.",
+    "Historical price/error scenarios and empirical tail means are not calibrated prospective VaR or ES."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49562268585",
+  "commit": "a4b0925308e4d59336aa9b281701df3a3383344e"
+}

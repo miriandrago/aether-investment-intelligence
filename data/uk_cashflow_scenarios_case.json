@@ -1,0 +1,1003 @@
+{
+  "status": "alternate_dates_retrospective_followup",
+  "scheduled_slots": 40,
+  "joined_rows": 8308,
+  "audit": [
+    {
+      "date": "2025-01-01",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 32,
+      "above_operational_capacity": 10,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-01-01",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 5,
+      "above_operational_capacity": 14,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-01-15",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 11,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-01-15",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 24,
+      "above_operational_capacity": 8,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-02-05",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 15,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-02-05",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 8,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 5,
+      "joined": 204
+    },
+    {
+      "date": "2025-02-19",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 23,
+      "above_operational_capacity": 11,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 205
+    },
+    {
+      "date": "2025-02-19",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 27,
+      "above_operational_capacity": 7,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 205
+    },
+    {
+      "date": "2025-03-05",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 52,
+      "above_operational_capacity": 7,
+      "negative_forecast": 0,
+      "invalid_numeric": 3,
+      "joined": 206
+    },
+    {
+      "date": "2025-03-05",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 25,
+      "above_operational_capacity": 12,
+      "negative_forecast": 0,
+      "invalid_numeric": 3,
+      "joined": 206
+    },
+    {
+      "date": "2025-03-19",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 74,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-03-19",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 93,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-02",
+      "period": 13,
+      "forecast_keys": 209,
+      "negative_meter": 13,
+      "above_operational_capacity": 3,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-02",
+      "period": 37,
+      "forecast_keys": 209,
+      "negative_meter": 15,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-16",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 9,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 207
+    },
+    {
+      "date": "2025-04-16",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 29,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 4,
+      "joined": 207
+    },
+    {
+      "date": "2025-05-07",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 74,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-05-07",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 40,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-05-21",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 44,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-05-21",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 6,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-04",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 24,
+      "above_operational_capacity": 6,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-04",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 38,
+      "above_operational_capacity": 3,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-18",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 13,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-06-18",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 42,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-02",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 70,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-02",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 20,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-16",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 47,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-07-16",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 102,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-08-06",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 42,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-08-06",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 14,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 2,
+      "joined": 209
+    },
+    {
+      "date": "2025-08-20",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 11,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-08-20",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 26,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-09-03",
+      "period": 13,
+      "forecast_keys": 211,
+      "negative_meter": 34,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-09-03",
+      "period": 37,
+      "forecast_keys": 211,
+      "negative_meter": 13,
+      "above_operational_capacity": 2,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 210
+    },
+    {
+      "date": "2025-09-17",
+      "period": 13,
+      "forecast_keys": 210,
+      "negative_meter": 21,
+      "above_operational_capacity": 3,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-09-17",
+      "period": 37,
+      "forecast_keys": 210,
+      "negative_meter": 10,
+      "above_operational_capacity": 9,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-01",
+      "period": 13,
+      "forecast_keys": 210,
+      "negative_meter": 31,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-01",
+      "period": 37,
+      "forecast_keys": 210,
+      "negative_meter": 10,
+      "above_operational_capacity": 1,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-15",
+      "period": 13,
+      "forecast_keys": 210,
+      "negative_meter": 74,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    },
+    {
+      "date": "2025-10-15",
+      "period": 37,
+      "forecast_keys": 210,
+      "negative_meter": 68,
+      "above_operational_capacity": 0,
+      "negative_forecast": 0,
+      "invalid_numeric": 1,
+      "joined": 209
+    }
+  ],
+  "limitations": [
+    "Protocol designed after prior pilot results; dates disjoint, assets and months overlap.",
+    "RF outcomes revised; no historical observation availability or operational claim.",
+    "Sparse delivery slots, six evaluation days; no statistical significance, financial result or commercial license clearance.",
+    "Conditional residual bins fixed before evaluation; all methods use the same rows and calibration dates."
+  ],
+  "input_sha256": "6c1c1578811d2499229df0879c83d4e736080da21d3293e5322b95acb4b7ef7a",
+  "evaluation": {
+    "train_rows": 3288,
+    "calibration_rows": 2508,
+    "test_rows": 2512,
+    "test_units": 210,
+    "test_dates": [
+      "2025-08-06",
+      "2025-08-20",
+      "2025-09-03",
+      "2025-09-17",
+      "2025-10-01",
+      "2025-10-15"
+    ],
+    "official_mae_mw": 16.64677068272293,
+    "methods": {
+      "pooled": {
+        "raw": {
+          "mae_mw": 16.554885536262248,
+          "normalized_mae": 0.13785615825461814,
+          "coverage": 0.8753980891719745,
+          "lower_miss": 0.05692675159235669,
+          "upper_miss": 0.06767515923566879,
+          "width_mw": 74.37958193724513,
+          "interval_score_mw": 97.0653509231054
+        },
+        "calibrated": {
+          "mae_mw": 16.554885536262248,
+          "normalized_mae": 0.13785615825461814,
+          "coverage": 0.8753980891719745,
+          "lower_miss": 0.05692675159235669,
+          "upper_miss": 0.06767515923566879,
+          "width_mw": 74.37958193724513,
+          "interval_score_mw": 97.0653509231054
+        },
+        "expansion": 0
+      },
+      "conditional": {
+        "raw": {
+          "mae_mw": 16.616413953712463,
+          "normalized_mae": 0.13755489146298308,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "calibrated": {
+          "mae_mw": 16.616413953712463,
+          "normalized_mae": 0.13755489146298308,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "expansion": 0
+      },
+      "ml": {
+        "raw": {
+          "mae_mw": 15.914080987814765,
+          "normalized_mae": 0.13057157855224888,
+          "coverage": 0.7894108280254777,
+          "lower_miss": 0.10549363057324841,
+          "upper_miss": 0.10509554140127389,
+          "width_mw": 47.45121900278027,
+          "interval_score_mw": 68.35097103721847
+        },
+        "calibrated": {
+          "mae_mw": 15.914080987814765,
+          "normalized_mae": 0.13057157855224888,
+          "coverage": 0.8136942675159236,
+          "lower_miss": 0.08837579617834394,
+          "upper_miss": 0.09792993630573249,
+          "width_mw": 47.98686240731718,
+          "interval_score_mw": 68.28929701475042
+        },
+        "expansion": 0.002396205055129417
+      },
+      "conditional_official_center": {
+        "raw": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "calibrated": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.8558917197452229,
+          "lower_miss": 0.0696656050955414,
+          "upper_miss": 0.07444267515923567,
+          "width_mw": 59.11556868626672,
+          "interval_score_mw": 71.19131167141262
+        },
+        "expansion": 0
+      },
+      "ml_official_center": {
+        "raw": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.7973726114649682,
+          "lower_miss": 0.10549363057324841,
+          "upper_miss": 0.09713375796178345,
+          "width_mw": 47.47612124473443,
+          "interval_score_mw": 68.29606105728149
+        },
+        "calibrated": {
+          "mae_mw": 16.64677068272293,
+          "normalized_mae": 0.14043715378517654,
+          "coverage": 0.8192675159235668,
+          "lower_miss": 0.08877388535031847,
+          "upper_miss": 0.09195859872611464,
+          "width_mw": 47.98506438338467,
+          "interval_score_mw": 68.24524186007024
+        },
+        "expansion": 0.0022767612020939596
+      }
+    },
+    "paired_interval_diagnostics": {
+      "ml_vs_pooled": {
+        "dates": 6,
+        "days_improved": 6,
+        "days_tied": 0,
+        "equal_day_mean_gain": 28.79272087591666,
+        "row_weighted_mean_gain": 28.776053908355,
+        "leave_one_day_out_gain_range": [
+          25.279771156694984,
+          32.018250436446905
+        ],
+        "daily": [
+          {
+            "date": "2025-08-06",
+            "rows": 418,
+            "baseline_loss": 118.45358802299535,
+            "candidate_loss": 82.76840972630285,
+            "gain": 35.6851782966925
+          },
+          {
+            "date": "2025-08-20",
+            "rows": 420,
+            "baseline_loss": 80.03610109887234,
+            "candidate_loss": 56.04944367776308,
+            "gain": 23.986657421109257
+          },
+          {
+            "date": "2025-09-03",
+            "rows": 420,
+            "baseline_loss": 79.75882132649713,
+            "candidate_loss": 67.09374825323165,
+            "gain": 12.665073073265475
+          },
+          {
+            "date": "2025-09-17",
+            "rows": 418,
+            "baseline_loss": 98.03030931853698,
+            "candidate_loss": 80.29185122070596,
+            "gain": 17.738458097831014
+          },
+          {
+            "date": "2025-10-01",
+            "rows": 418,
+            "baseline_loss": 130.15888990076027,
+            "candidate_loss": 93.8354010061836,
+            "gain": 36.32348889457667
+          },
+          {
+            "date": "2025-10-15",
+            "rows": 418,
+            "baseline_loss": 76.11868189690745,
+            "candidate_loss": 29.76121242488237,
+            "gain": 46.35746947202507
+          }
+        ],
+        "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+      },
+      "ml_vs_conditional": {
+        "dates": 6,
+        "days_improved": 4,
+        "days_tied": 0,
+        "equal_day_mean_gain": 2.8940904839879598,
+        "row_weighted_mean_gain": 2.9020146566622063,
+        "leave_one_day_out_gain_range": [
+          1.2398276283360565,
+          4.904071921715064
+        ],
+        "daily": [
+          {
+            "date": "2025-08-06",
+            "rows": 418,
+            "baseline_loss": 77.45609963775898,
+            "candidate_loss": 82.76840972630285,
+            "gain": -5.312310088543867
+          },
+          {
+            "date": "2025-08-20",
+            "rows": 420,
+            "baseline_loss": 60.62498076233983,
+            "candidate_loss": 56.04944367776308,
+            "gain": 4.575537084576752
+          },
+          {
+            "date": "2025-09-03",
+            "rows": 420,
+            "baseline_loss": 78.25915301547913,
+            "candidate_loss": 67.09374825323165,
+            "gain": 11.165404762247476
+          },
+          {
+            "date": "2025-09-17",
+            "rows": 418,
+            "baseline_loss": 89.54299286950452,
+            "candidate_loss": 80.29185122070596,
+            "gain": 9.251141648798551
+          },
+          {
+            "date": "2025-10-01",
+            "rows": 418,
+            "baseline_loss": 86.67958430153604,
+            "candidate_loss": 93.8354010061836,
+            "gain": -7.155816704647563
+          },
+          {
+            "date": "2025-10-15",
+            "rows": 418,
+            "baseline_loss": 34.60179862637878,
+            "candidate_loss": 29.76121242488237,
+            "gain": 4.840586201496411
+          }
+        ],
+        "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+      },
+      "ml_official_center_vs_conditional_official_center": {
+        "dates": 6,
+        "days_improved": 4,
+        "days_tied": 0,
+        "equal_day_mean_gain": 2.938140877490625,
+        "row_weighted_mean_gain": 2.9460698113423818,
+        "leave_one_day_out_gain_range": [
+          1.2929421969008246,
+          4.939951739071771
+        ],
+        "daily": [
+          {
+            "date": "2025-08-06",
+            "rows": 418,
+            "baseline_loss": 77.45609963775898,
+            "candidate_loss": 82.76978152808282,
+            "gain": -5.313681890323835
+          },
+          {
+            "date": "2025-08-20",
+            "rows": 420,
+            "baseline_loss": 60.62498076233983,
+            "candidate_loss": 55.95409236999579,
+            "gain": 4.67088839234404
+          },
+          {
+            "date": "2025-09-03",
+            "rows": 420,
+            "baseline_loss": 78.25915301547913,
+            "candidate_loss": 67.0950187350395,
+            "gain": 11.164134280439626
+          },
+          {
+            "date": "2025-09-17",
+            "rows": 418,
+            "baseline_loss": 89.54299286950452,
+            "candidate_loss": 80.29885516670072,
+            "gain": 9.244137702803798
+          },
+          {
+            "date": "2025-10-01",
+            "rows": 418,
+            "baseline_loss": 86.67958430153604,
+            "candidate_loss": 93.75049773195114,
+            "gain": -7.070913430415104
+          },
+          {
+            "date": "2025-10-15",
+            "rows": 418,
+            "baseline_loss": 34.60179862637878,
+            "candidate_loss": 29.667518416283556,
+            "gain": 4.934280210095224
+          }
+        ],
+        "interpretation": "Descriptive only; shared weather, small sample and serial dependence preclude significance claims."
+      }
+    },
+    "illustrative_cashflow": {
+      "status": "illustrative_fixed_contract_cashflow",
+      "scenarios": {
+        "60": {
+          "contract_price_gbp_mwh": 60,
+          "methods": {
+            "official_point": {
+              "gross_cashflow_gbp": 2199330.107147795,
+              "contracted_cashflow_gbp": 2959456.2541500004,
+              "signed_imbalance_cashflow_gbp": -760126.1470022046,
+              "committed_mwh": 49324.2709025,
+              "gross_shortfall_mwh": 13776.29894,
+              "gross_surplus_mwh": 7132.0450375,
+              "net_portfolio_shortfall_mwh": 7948.444062500001,
+              "net_portfolio_surplus_mwh": 1304.19016
+            },
+            "conditional_lower": {
+              "gross_cashflow_gbp": 4129385.0044445745,
+              "contracted_cashflow_gbp": 249598.61029867822,
+              "signed_imbalance_cashflow_gbp": 3879786.394145896,
+              "committed_mwh": 4159.976838311303,
+              "gross_shortfall_mwh": 524.6936540437871,
+              "gross_surplus_mwh": 39044.733815732485,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 38520.0401616887
+            },
+            "ml_lower": {
+              "gross_cashflow_gbp": 3770480.1807247167,
+              "contracted_cashflow_gbp": 786432.2091490058,
+              "signed_imbalance_cashflow_gbp": 2984047.971575711,
+              "committed_mwh": 13107.203485816764,
+              "gross_shortfall_mwh": 1293.929885449042,
+              "gross_surplus_mwh": 30866.74339963228,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 29572.81351418323
+            },
+            "conditional_official_center_lower": {
+              "gross_cashflow_gbp": 4129385.0044445745,
+              "contracted_cashflow_gbp": 249598.61029867822,
+              "signed_imbalance_cashflow_gbp": 3879786.394145896,
+              "committed_mwh": 4159.976838311303,
+              "gross_shortfall_mwh": 524.6936540437871,
+              "gross_surplus_mwh": 39044.733815732485,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 38520.0401616887
+            },
+            "ml_official_center_lower": {
+              "gross_cashflow_gbp": 3769988.6268432494,
+              "contracted_cashflow_gbp": 787073.0334493632,
+              "signed_imbalance_cashflow_gbp": 2982915.5933938865,
+              "committed_mwh": 13117.883890822719,
+              "gross_shortfall_mwh": 1295.4460745553833,
+              "gross_surplus_mwh": 30857.57918373266,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 29562.133109177284
+            }
+          },
+          "paired": {
+            "ml_lower_vs_conditional_lower": {
+              "cashflow_difference_gbp": -358904.82371985825,
+              "days_positive": 0,
+              "days": 6,
+              "daily_difference_gbp": {
+                "2025-08-06": -18957.992189804514,
+                "2025-08-20": -72292.53610025765,
+                "2025-09-03": -207860.59571855102,
+                "2025-09-17": -14956.043454604018,
+                "2025-10-01": -39543.05793507014,
+                "2025-10-15": -5294.598321570981
+              },
+              "leave_one_date_out_mean_difference_range_gbp": [
+                -70722.04507965746,
+                -30208.845600261462
+              ]
+            },
+            "ml_official_center_lower_vs_conditional_official_center_lower": {
+              "cashflow_difference_gbp": -359396.37760132534,
+              "days_positive": 0,
+              "days": 6,
+              "daily_difference_gbp": {
+                "2025-08-06": -19020.44182370881,
+                "2025-08-20": -72430.25214677374,
+                "2025-09-03": -208002.3201486324,
+                "2025-09-17": -14982.987619156509,
+                "2025-10-01": -39630.602792340054,
+                "2025-10-15": -5329.773070713846
+              },
+              "leave_one_date_out_mean_difference_range_gbp": [
+                -70813.3209061223,
+                -30278.811490538596
+              ]
+            }
+          }
+        },
+        "90": {
+          "contract_price_gbp_mwh": 90,
+          "methods": {
+            "official_point": {
+              "gross_cashflow_gbp": 3679058.2342227953,
+              "contracted_cashflow_gbp": 4439184.381224999,
+              "signed_imbalance_cashflow_gbp": -760126.1470022046,
+              "committed_mwh": 49324.2709025,
+              "gross_shortfall_mwh": 13776.29894,
+              "gross_surplus_mwh": 7132.0450375,
+              "net_portfolio_shortfall_mwh": 7948.444062500001,
+              "net_portfolio_surplus_mwh": 1304.19016
+            },
+            "conditional_lower": {
+              "gross_cashflow_gbp": 4254184.309593914,
+              "contracted_cashflow_gbp": 374397.9154480173,
+              "signed_imbalance_cashflow_gbp": 3879786.394145896,
+              "committed_mwh": 4159.976838311303,
+              "gross_shortfall_mwh": 524.6936540437871,
+              "gross_surplus_mwh": 39044.733815732485,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 38520.0401616887
+            },
+            "ml_lower": {
+              "gross_cashflow_gbp": 4163696.285299219,
+              "contracted_cashflow_gbp": 1179648.3137235087,
+              "signed_imbalance_cashflow_gbp": 2984047.971575711,
+              "committed_mwh": 13107.203485816764,
+              "gross_shortfall_mwh": 1293.929885449042,
+              "gross_surplus_mwh": 30866.74339963228,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 29572.81351418323
+            },
+            "conditional_official_center_lower": {
+              "gross_cashflow_gbp": 4254184.309593914,
+              "contracted_cashflow_gbp": 374397.9154480173,
+              "signed_imbalance_cashflow_gbp": 3879786.394145896,
+              "committed_mwh": 4159.976838311303,
+              "gross_shortfall_mwh": 524.6936540437871,
+              "gross_surplus_mwh": 39044.733815732485,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 38520.0401616887
+            },
+            "ml_official_center_lower": {
+              "gross_cashflow_gbp": 4163525.143567931,
+              "contracted_cashflow_gbp": 1180609.550174045,
+              "signed_imbalance_cashflow_gbp": 2982915.5933938865,
+              "committed_mwh": 13117.883890822719,
+              "gross_shortfall_mwh": 1295.4460745553833,
+              "gross_surplus_mwh": 30857.57918373266,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 29562.133109177284
+            }
+          },
+          "paired": {
+            "ml_lower_vs_conditional_lower": {
+              "cashflow_difference_gbp": -90488.02429469448,
+              "days_positive": 2,
+              "days": 6,
+              "daily_difference_gbp": {
+                "2025-08-06": 7507.926555423217,
+                "2025-08-20": -40246.693027610956,
+                "2025-09-03": -119042.37956924064,
+                "2025-09-17": 84222.8573156207,
+                "2025-10-01": -19922.9762092629,
+                "2025-10-15": -3006.7593596239067
+              },
+              "leave_one_date_out_mean_difference_range_gbp": [
+                -34942.17632206304,
+                5710.871054909231
+              ]
+            },
+            "ml_official_center_lower_vs_conditional_official_center_lower": {
+              "cashflow_difference_gbp": -90659.16602598285,
+              "days_positive": 2,
+              "days": 6,
+              "daily_difference_gbp": {
+                "2025-08-06": 7509.055742245032,
+                "2025-08-20": -40336.277710359216,
+                "2025-09-03": -119118.35572771737,
+                "2025-09-17": 84262.62075163437,
+                "2025-10-01": -19958.971184072518,
+                "2025-10-15": -3017.2378977131625
+              },
+              "leave_one_date_out_mean_difference_range_gbp": [
+                -34984.35735552345,
+                5691.837940346901
+              ]
+            }
+          }
+        },
+        "120": {
+          "contract_price_gbp_mwh": 120,
+          "methods": {
+            "official_point": {
+              "gross_cashflow_gbp": 5158786.361297796,
+              "contracted_cashflow_gbp": 5918912.508300001,
+              "signed_imbalance_cashflow_gbp": -760126.1470022046,
+              "committed_mwh": 49324.2709025,
+              "gross_shortfall_mwh": 13776.29894,
+              "gross_surplus_mwh": 7132.0450375,
+              "net_portfolio_shortfall_mwh": 7948.444062500001,
+              "net_portfolio_surplus_mwh": 1304.19016
+            },
+            "conditional_lower": {
+              "gross_cashflow_gbp": 4378983.614743253,
+              "contracted_cashflow_gbp": 499197.22059735644,
+              "signed_imbalance_cashflow_gbp": 3879786.394145896,
+              "committed_mwh": 4159.976838311303,
+              "gross_shortfall_mwh": 524.6936540437871,
+              "gross_surplus_mwh": 39044.733815732485,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 38520.0401616887
+            },
+            "ml_lower": {
+              "gross_cashflow_gbp": 4556912.389873723,
+              "contracted_cashflow_gbp": 1572864.4182980116,
+              "signed_imbalance_cashflow_gbp": 2984047.971575711,
+              "committed_mwh": 13107.203485816764,
+              "gross_shortfall_mwh": 1293.929885449042,
+              "gross_surplus_mwh": 30866.74339963228,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 29572.81351418323
+            },
+            "conditional_official_center_lower": {
+              "gross_cashflow_gbp": 4378983.614743253,
+              "contracted_cashflow_gbp": 499197.22059735644,
+              "signed_imbalance_cashflow_gbp": 3879786.394145896,
+              "committed_mwh": 4159.976838311303,
+              "gross_shortfall_mwh": 524.6936540437871,
+              "gross_surplus_mwh": 39044.733815732485,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 38520.0401616887
+            },
+            "ml_official_center_lower": {
+              "gross_cashflow_gbp": 4557061.660292612,
+              "contracted_cashflow_gbp": 1574146.0668987264,
+              "signed_imbalance_cashflow_gbp": 2982915.5933938865,
+              "committed_mwh": 13117.883890822719,
+              "gross_shortfall_mwh": 1295.4460745553833,
+              "gross_surplus_mwh": 30857.57918373266,
+              "net_portfolio_shortfall_mwh": 0,
+              "net_portfolio_surplus_mwh": 29562.133109177284
+            }
+          },
+          "paired": {
+            "ml_lower_vs_conditional_lower": {
+              "cashflow_difference_gbp": 177928.77513046938,
+              "days_positive": 2,
+              "days": 6,
+              "daily_difference_gbp": {
+                "2025-08-06": 33973.84530065095,
+                "2025-08-20": -8200.849954964266,
+                "2025-09-03": -30224.163419930257,
+                "2025-09-17": 183401.75808584542,
+                "2025-10-01": -302.8944834556627,
+                "2025-10-15": -718.9203976768301
+              },
+              "leave_one_date_out_mean_difference_range_gbp": [
+                -1094.5965910752127,
+                41630.587710079926
+              ]
+            },
+            "ml_official_center_lower_vs_conditional_official_center_lower": {
+              "cashflow_difference_gbp": 178078.04554935967,
+              "days_positive": 2,
+              "days": 6,
+              "daily_difference_gbp": {
+                "2025-08-06": 34038.55330819888,
+                "2025-08-20": -8242.303273944686,
+                "2025-09-03": -30234.391306802358,
+                "2025-09-17": 183508.22912242525,
+                "2025-10-01": -287.3395758049868,
+                "2025-10-15": -704.7027247124752
+              },
+              "leave_one_date_out_mean_difference_range_gbp": [
+                -1086.0367146131243,
+                41662.487371232404
+              ]
+            }
+          }
+        }
+      },
+      "single_price_all_slots": true,
+      "market_index_range_gbp_mwh": [
+        49.74,
+        137.35
+      ],
+      "limitations": [
+        "Contract prices 60/90/120 GBP/MWh are hypothetical fixed scenarios; not actual UK day-ahead trades or PPAs.",
+        "Indicative ex-post imbalance prices are not final invoiced amounts, and never enter forecast fitting or commitment selection.",
+        "Gross revenue/cashflow before costs, not profit or savings; no fees, curtailment, credit risk, actual positions or participant-specific terms.",
+        "Netting is a hypothetical common portfolio across all sampled units; these units do not represent one known participant.",
+        "Single-price cashflow is linear in commitments; a quantile policy is not necessarily economically optimal.",
+        "Same six inspected dates and sparse slots; RF revised outcomes, no independent or operational financial validation."
+      ]
+    }
+  },
+  "provenance": {
+    "run_id": 49613004189,
+    "job_id": 152787176133,
+    "commit": "2e8c6c5dcd903d961cfe77b27815df17d49bd6e9",
+    "verified_on": "2026-12-15"
+  }
+}

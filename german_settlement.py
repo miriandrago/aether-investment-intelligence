@@ -44,6 +44,12 @@ def parse_rebap(data,month):
         # and B (second). Determine suffix from the UTC-derived fold.
         if expected.replace(fold=0).utcoffset()!=expected.replace(fold=1).utcoffset():
             accepted.add(label+("B" if expected.fold else "A"))
+        # On spring-forward day the quarter ending at the clock jump may
+        # be labelled with the pre-transition wall-clock endpoint (02:00)
+        # rather than the post-transition wall-clock endpoint (03:00).
+        before=t.astimezone(TZ)
+        if expected.utcoffset()>before.utcoffset():
+            accepted.add((before.replace(tzinfo=None)+timedelta(minutes=15)).strftime("%d.%m.%Y %H:%M"))
         if row[1] not in accepted:
             raise ValueError(f"Nonsequential timestamp {row[1]} expected {label}")
         def price(s):

@@ -1,0 +1,39 @@
+# Aether — MVP consolidation and evidence gates
+
+## Scope
+
+Experimental wind-generation and financial-risk intelligence, initially for renewable-energy analysts. Not a trading engine, live forecast service, or proven revenue optimizer. Preserve the research demo; no commercial platform launch until the integrated demo and data-rights review are complete.
+
+## Verified evidence
+
+| Experiment | Evidence and decision |
+|---|---|
+| Model export | [5,040 training hours; single-hour authenticated inference HTTP 200](../data/wind_model_export_case.json). Four hashed XGBoost JSON models. |
+| German Q4 probabilistic holdout | [Conditional model improved pinball loss, hypothetical penalty savings inconclusive](../data/confirmatory_weather_case.json). |
+| German actual-price settlement | [91 days, 8,736 quarters](../data/german_settlement_case.json). Hybrid €6,481 below conventional P20. |
+| German temporal scenarios | [92 test days](../data/temporal_risk_case.json). Daily CRPS improved 9.76%; daily coverage 71.74%, below 80%. Ramp CRPS deteriorated. |
+| German adaptive development | [61 days](../data/financial_policy_case.json). Hybrid below conventional adaptive by €3,139. |
+| Q1 2026 frozen temporal evaluation | [89 days](../data/q1_policy_case.json). Hybrid €3,743 below conventional adaptive, but worst-decile daily cash-flow mean €10,643.78 vs €10,276.16. P10 selected 89/89 days. No evidence of adaptive value or consistent economic superiority. |
+| UK historical price research | [Stronger comparator](../data/heft_calibration_case.json). Hybrid simulated higher revenue but worse pinball loss than isotonic curve; expanded interval too wide. |
+
+All cash flows are simulated, not earnings, net profits, or forward risk estimates. German national share is hypothetical. Forecast and price availability vintages are unverified; Q1 uses an assumed 45-day post-month-end lag. No asset-specific deployment.
+
+## Reproducible local integration
+
+Install requirements and optional scikit-learn/XGBoost. Run `python train_wind_model.py` to export the model and verify API calls. Set `AETHER_WIND_MODEL_DIR` to the resulting directory, set a private `AETHER_TOKEN`, then run `uvicorn api:app --host 127.0.0.1 --port 8000`. Visit local /docs. Do not expose the API to the Internet.
+
+- POST /energy-risk/predict: one hourly conditional forecast.
+- POST /energy-risk/forecast-stress: up to 24 consecutive hours, caller-supplied price assumptions, merchant or baseload contract, deterministic P10/P50/P90 stress paths and operator/P20/P50 commitments.
+- POST /energy-risk/settlement: supplied quarter-hour observations and contract scenario.
+
+Stress paths are marginal quantiles applied simultaneously, not joint scenarios or calibrated VaR/ES. No trading execution. The full 24-hour real-model smoke test is pending. The existing public Streamlit demo uses recorded evidence and bounded scenarios, not a live prediction service.
+
+## Exit criteria
+
+1. Pass full real-model forecast-to-finance integration; verify public demo renders with updated evidence.
+2. Diagnose fixed P10/P50 vs adaptive policy on the already inspected Q1 period; retain original frozen results unchanged.
+3. Freeze scope: comparative risk analysis, not profit maximization. No claims of reliable downside improvement until replicated with asset data and verified forecast/price vintages.
+4. Verify commercial rights for weather, market data and derived models before offering production access; establish clear privacy, bounded usage and security controls.
+5. Obtain user feedback and prospective pilot evidence before investing in Enterprise, batteries, or curtailment. A technical preview with clear limitations can test demand; no claim of a commercial-grade system.
+
+No new ML model family is required for the current scope. If customers require economic outperformance, the present evidence does not support that claim.

@@ -1,0 +1,71 @@
+{
+  "status": "wind_only_retrospective",
+  "source": "https://zenodo.org/records/13950764",
+  "counts": {
+    "train": 3504,
+    "validation": 1008,
+    "test": 4224
+  },
+  "periods": {
+    "train": [
+      "2023-10-28 00:00:00+00:00",
+      "2024-01-08 23:30:00+00:00"
+    ],
+    "validation": [
+      "2024-01-30 00:00:00+00:00",
+      "2024-02-19 23:30:00+00:00"
+    ],
+    "test": [
+      "2024-02-20 00:00:00+00:00",
+      "2024-05-19 23:30:00+00:00"
+    ]
+  },
+  "weather_ml": {
+    "mae_mw": 248.30128194177826,
+    "pinball_mw": 91.63086371472069,
+    "coverage": 0.5674715909090909
+  },
+  "climatology": {
+    "mae_mw": 465.6315965909091,
+    "pinball_mw": 110.58914584517045,
+    "coverage": 0.8439867424242424
+  },
+  "strategy": {
+    "weather_quantile": 0.1,
+    "climatology_quantile": 0.2,
+    "weather_ml": {
+      "total_revenue_gbp": 47697341.07552247,
+      "period_revenue_p05_gbp": -265.1893722156648,
+      "lower_tail_mean_gbp": -5838.589783512933,
+      "mean_abs_imbalance_mwh": 94.11891248948282
+    },
+    "climatology": {
+      "total_revenue_gbp": 40883688.344246805,
+      "period_revenue_p05_gbp": -5413.051125237501,
+      "lower_tail_mean_gbp": -9282.252638981558,
+      "mean_abs_imbalance_mwh": 167.22535321969696
+    },
+    "weather_median": {
+      "total_revenue_gbp": 45280088.440986276,
+      "period_revenue_p05_gbp": -2578.8269791975717,
+      "lower_tail_mean_gbp": -10277.533807530046,
+      "mean_abs_imbalance_mwh": 124.15064097088913
+    },
+    "perfect_generation_reference": {
+      "total_revenue_gbp": 52658748.410960004,
+      "period_revenue_p05_gbp": 0,
+      "lower_tail_mean_gbp": -193.52735977941177,
+      "mean_abs_imbalance_mwh": 0
+    }
+  },
+  "limitations": [
+    "Wind-only Hornsea 1, not the hybrid competition portfolio or official leaderboard comparison.",
+    "Fixed previous-day 00 UTC reference and UTC calendar delivery days; actual archive delivery latency not independently recorded.",
+    "Integer valid_time interpreted as lead hours based on documented NWP horizon; same-run interpolation to half-hourly targets.",
+    "Actual historical GB prices, competition-inspired quadratic penalty (0.07); retrospective simulation, not realized revenue.",
+    "Climatology is a simple baseline, not an operational forecast. Limited training duration; no commercial validation."
+  ],
+  "input_sha256": "714c619c084b781c9a5814aa35f3ca274149823bb7dfa96cbe0f083f82831c68",
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49552249201",
+  "commit": "8de4d617040c22894652d0d2fb6f58fdeba5ef75"
+}

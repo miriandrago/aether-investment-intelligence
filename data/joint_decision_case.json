@@ -1,0 +1,94 @@
+{
+  "days": 90,
+  "first_day": "2026-04-01",
+  "last_day": "2026-06-29",
+  "strategies": {
+    "raw": {
+      "cash_flow_eur": 1709403.4748418,
+      "worst_decile_daily_cash_flow_eur": 4928.650333766667,
+      "incremental_cash_flow_eur": -4916.843274574993,
+      "worst_decile_daily_increment_eur": -2964.514793377775,
+      "fraction_days_below_reference": 0.5
+    },
+    "conventional_fixed_p10": {
+      "cash_flow_eur": 1714320.318116375,
+      "worst_decile_daily_cash_flow_eur": 5562.8803799666675,
+      "incremental_cash_flow_eur": 0,
+      "worst_decile_daily_increment_eur": 0,
+      "fraction_days_below_reference": 0
+    },
+    "hybrid_fixed_p10": {
+      "cash_flow_eur": 1700713.8745240043,
+      "worst_decile_daily_cash_flow_eur": 5316.1553582332745,
+      "incremental_cash_flow_eur": -13606.443592370873,
+      "worst_decile_daily_increment_eur": -1576.9067241199082,
+      "fraction_days_below_reference": 0.5222222222222223
+    },
+    "hybrid_optimized": {
+      "cash_flow_eur": 1714163.595918515,
+      "worst_decile_daily_cash_flow_eur": 5545.669067219746,
+      "incremental_cash_flow_eur": -156.7221978601051,
+      "worst_decile_daily_increment_eur": -17.413577540011676,
+      "fraction_days_below_reference": 0.022222222222222223
+    },
+    "hybrid_gated": {
+      "cash_flow_eur": 1714320.318116375,
+      "worst_decile_daily_cash_flow_eur": 5562.8803799666675,
+      "incremental_cash_flow_eur": 0,
+      "worst_decile_daily_increment_eur": 0,
+      "fraction_days_below_reference": 0
+    },
+    "conventional_optimized": {
+      "cash_flow_eur": 1714320.318116375,
+      "worst_decile_daily_cash_flow_eur": 5562.8803799666675,
+      "incremental_cash_flow_eur": 0,
+      "worst_decile_daily_increment_eur": 0,
+      "fraction_days_below_reference": 0
+    },
+    "conventional_gated": {
+      "cash_flow_eur": 1714320.318116375,
+      "worst_decile_daily_cash_flow_eur": 5562.8803799666675,
+      "incremental_cash_flow_eur": 0,
+      "worst_decile_daily_increment_eur": 0,
+      "fraction_days_below_reference": 0
+    }
+  },
+  "gate_pass_days": {
+    "hybrid": 88,
+    "conventional": 90
+  },
+  "changed_hours": {
+    "hybrid": 23,
+    "conventional": 0
+  },
+  "folds": [
+    {
+      "origin": "2026-04-01",
+      "train_quarters": 11040,
+      "test_quarters": 2880
+    },
+    {
+      "origin": "2026-05-01",
+      "train_quarters": 13728,
+      "test_quarters": 2976
+    },
+    {
+      "origin": "2026-06-01",
+      "train_quarters": 16704,
+      "test_quarters": 2872
+    }
+  ],
+  "status": "post_holdout_q2_joint_decision_development",
+  "period": "April–June 2026",
+  "wind_input_sha256": "b966a72be63ae96fdbae3949449ad8997bfaa46c4ee1433aa7c0adf68f467815",
+  "market_input_sha256": "486d0e2ad63ce25fe21bd8d1c814464f636704617e472722d31cf5a86e72e586",
+  "model_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "limitations": [
+    "Q2 already inspected; post-holdout development experiment, not independent confirmation.",
+    "Fixed 75/25 mean and worst-decile incremental cash-flow objective against conventional P10. Discrete hourly coordinate search, not global optimum.",
+    "Gate uses simulated downside, not a guarantee of realized gain; scenario tails heuristic. No calibrated forward VaR or ES.",
+    "Assumed final price availability and nominal D-1 cutoff; true vintage and auction gate unverified.",
+    "Hypothetical national share, no asset data, fees, PPA or trading execution."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49577023849"
+}

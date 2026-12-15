@@ -24,6 +24,13 @@ class GermanSettlementTests(unittest.TestCase):
         self.assertEqual(r[keys[0]],(-12.5,100.5))
     def test_spring_clock_change(self):
         self.assertEqual(len(parse_rebap(csv_month("202503"),"202503")),2972)
+    def test_source_spring_end_label(self):
+        data=csv_month("202603").replace(b"29.03.2026 03:00;",b"29.03.2026 02:00;",1)
+        r=parse_rebap(data,"202603")
+        self.assertEqual(len(r),2972)
+        self.assertTrue(all(b-a==900000 for a,b in zip(r,list(r)[1:])))
+        bad=data.replace(b"29.03.2026 03:15;",b"29.03.2026 02:15;",1)
+        with self.assertRaises(ValueError):parse_rebap(bad,"202603")
     def test_reject_broken_sequence(self):
         data=csv_month("202510").replace(b"01.10.2025 00:15",b"01.10.2025 00:30",1)
         with self.assertRaises(ValueError):parse_rebap(data,"202510")

@@ -92,3 +92,20 @@ def render():
              "Coverage":f"{m['coverage_p10_p90']:.1%}"} for label,m in [("Conventional residual calibration",base),("Conditional ML",model)]]),hide_index=True)
         st.caption("Point accuracy and recall deteriorated. Operator issue time is unverified; hypothetical asymmetric penalties are not observed cash savings.")
         st.markdown("[Experiment and reproducibility artifacts]("+h["workflow"]+")")
+
+    ukp=Path(__file__).resolve().parent/"data/heft_wind_case.json"
+    if ukp.exists():
+        uk=json.loads(ukp.read_text(encoding="utf-8"))
+        st.divider()
+        st.subheader("UK offshore wind · historical-price research")
+        st.caption("Hornsea 1 · 20 February–19 May 2024 · 4,224 half-hourly test observations.")
+        ml=uk["strategy"]["weather_ml"]; baseline=uk["strategy"]["climatology"]
+        a,b,c=st.columns(3)
+        a.metric("ML MAE",f"{uk['weather_ml']['mae_mw']:,.1f} MW")
+        b.metric("Simulated ML revenue",f"£{ml['total_revenue_gbp']/1e6:.2f}M")
+        c.metric("Relative to climatology",f"{(ml['total_revenue_gbp']/baseline['total_revenue_gbp']-1):+.1%}")
+        st.dataframe(pd.DataFrame([{"Strategy":label,"Simulated revenue (GBP)":round(m["total_revenue_gbp"],2),"Mean absolute imbalance (MWh)":round(m["mean_abs_imbalance_mwh"],2)} for label,m in [("Climatology",baseline),("Weather median",uk["strategy"]["weather_median"]),("Weather quantile",ml),("Perfect generation reference",uk["strategy"]["perfect_generation_reference"])] ]),hide_index=True,use_container_width=True)
+        st.warning(f"ML P10–P90 coverage: {uk['weather_ml']['coverage']:.1%}, below nominal 80%. Climatology is a simple baseline. This is a retrospective simulation, not earned revenue or an official competition result.")
+        with st.expander("UK method and provenance"):
+            for item in uk["limitations"]: st.write("• "+item)
+            st.markdown("[Public dataset]("+uk["source"]+") · [Verified experiment]("+uk["workflow"]+")")

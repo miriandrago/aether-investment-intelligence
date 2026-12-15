@@ -1,5 +1,6 @@
 """Local REST API. Start: uvicorn api:app --host 127.0.0.1 --port 8000"""
 import os
+from typing import Literal
 import secrets
 from fastapi import FastAPI, HTTPException, Header, Depends
 from pydantic import BaseModel, Field
@@ -20,6 +21,7 @@ class Request(BaseModel):
     question:str=Field(min_length=1,max_length=2000)
     live:bool=False
     full_text:bool=False
+    retrieval_mode:Literal['lexical','hybrid']='lexical'
     start:str="2024-12-09"
     end:str="2024-12-16"
     model:str|None=None

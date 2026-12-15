@@ -95,6 +95,10 @@ def evaluate(df):
     s=np.maximum.reduce([(mlcal[:,0]-cy)/cc,(cy-mlcal[:,2])/cc,np.zeros(len(cy))])
     rank=math.ceil(.8*(len(s)+1)); adj=float(np.sort(s)[min(rank,len(s))-1])
     calibrated=ml.copy();calibrated[:,0]-=adj*cap;calibrated[:,2]+=adj*cap
+    cv=cal.forecast.to_numpy()[:,None]+cc[:,None]*residual_q
+    cs=np.maximum.reduce([(cv[:,0]-cy)/cc,(cy-cv[:,2])/cc,np.zeros(len(cy))])
+    cadj=float(np.sort(cs)[min(rank,len(cs))-1])
+    convcal=conv.copy();convcal[:,0]-=cadj*cap;convcal[:,2]+=cadj*cap
     def metrics(x):
         lo,med,hi=x.T
         return {"mae_mw":float(np.mean(abs(med-y))),"capacity_normalized_mae":float(np.mean(abs(med-y)/cap)),
@@ -104,8 +108,8 @@ def evaluate(df):
         "train_days":train.date.nunique().item() if hasattr(train.date.nunique(),"item") else train.date.nunique(),
         "calibration_days":int(cal.date.nunique()),"test_days":int(test.date.nunique()),"test_units":int(test.unit.nunique()),
         "official_forecast":{"mae_mw":float(np.mean(abs(pred-y))),"capacity_normalized_mae":float(np.mean(abs(pred-y)/cap))},
-        "conventional_residual":metrics(conv),"ml_residual":metrics(ml),"ml_calibrated":metrics(calibrated),
-        "calibration_expansion_ratio":adj}
+        "conventional_residual":metrics(conv),"conventional_calibrated":metrics(convcal),"ml_residual":metrics(ml),"ml_calibrated":metrics(calibrated),
+        "calibration_expansion_ratio":adj,"conventional_calibration_expansion_ratio":cadj}
 
 def main():
     df,audit=acquire_pilot()

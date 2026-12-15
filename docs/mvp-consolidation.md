@@ -31,7 +31,7 @@ Stress paths are marginal quantiles applied simultaneously, not joint scenarios 
 ## Exit criteria
 
 1. Full real-model integration passed; verify public demo renders with updated evidence.
-2. Diagnose fixed P10/P50 vs adaptive policy on the already inspected Q1 period; retain original frozen results unchanged.
+2. Fixed-policy diagnostic completed: [results](../data/q1_policy_diagnostic.json). Hybrid adaptive is identical to fixed P10; conventional fixed P10 exceeds conventional adaptive by €117.85. Do not promote the adaptive selector as added value. Keep fixed policies as comparators and freeze adaptive research unless new customer requirements justify it.
 3. Freeze scope: comparative risk analysis, not profit maximization. No claims of reliable downside improvement until replicated with asset data and verified forecast/price vintages.
 4. Verify commercial rights for weather, market data and derived models before offering production access; establish clear privacy, bounded usage and security controls.
 5. Obtain user feedback and prospective pilot evidence before investing in Enterprise, batteries, or curtailment. A technical preview with clear limitations can test demand; no claim of a commercial-grade system.

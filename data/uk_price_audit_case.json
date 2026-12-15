@@ -1,0 +1,128 @@
+{
+  "status": "indicative_price_source_probe_only",
+  "samples": [
+    {
+      "date": "2025-08-06",
+      "period": 13,
+      "buy_gbp_mwh": 76,
+      "sell_gbp_mwh": 76,
+      "market_index_gbp_mwh": 49.74,
+      "price_calculation_created": "2025-08-07T05:44:48Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-08-06",
+      "period": 37,
+      "buy_gbp_mwh": 104,
+      "sell_gbp_mwh": 104,
+      "market_index_gbp_mwh": 93.52,
+      "price_calculation_created": "2025-08-07T17:44:23Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-08-20",
+      "period": 13,
+      "buy_gbp_mwh": 106.76,
+      "sell_gbp_mwh": 106.76,
+      "market_index_gbp_mwh": 86.27,
+      "price_calculation_created": "2025-12-12T13:33:10Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-08-20",
+      "period": 37,
+      "buy_gbp_mwh": 195,
+      "sell_gbp_mwh": 195,
+      "market_index_gbp_mwh": 115.33,
+      "price_calculation_created": "2025-12-12T13:58:15Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-09-03",
+      "period": 13,
+      "buy_gbp_mwh": 116,
+      "sell_gbp_mwh": 116,
+      "market_index_gbp_mwh": 93.27,
+      "price_calculation_created": "2025-09-04T05:44:41Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-09-03",
+      "period": 37,
+      "buy_gbp_mwh": 133,
+      "sell_gbp_mwh": 133,
+      "market_index_gbp_mwh": 98.08,
+      "price_calculation_created": "2025-09-04T17:44:38Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-09-17",
+      "period": 13,
+      "buy_gbp_mwh": 102.32000042401862,
+      "sell_gbp_mwh": 102.32000042401862,
+      "market_index_gbp_mwh": 79.34,
+      "price_calculation_created": "2025-09-18T05:44:34Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-09-17",
+      "period": 37,
+      "buy_gbp_mwh": 48.54,
+      "sell_gbp_mwh": 48.54,
+      "market_index_gbp_mwh": 88.34,
+      "price_calculation_created": "2025-09-18T17:44:29Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-10-01",
+      "period": 13,
+      "buy_gbp_mwh": 58.68361344566625,
+      "sell_gbp_mwh": 58.68361344566625,
+      "market_index_gbp_mwh": 70.61,
+      "price_calculation_created": "2025-10-02T05:44:41Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-10-01",
+      "period": 37,
+      "buy_gbp_mwh": 144,
+      "sell_gbp_mwh": 144,
+      "market_index_gbp_mwh": 115.22,
+      "price_calculation_created": "2025-10-02T17:44:45Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-10-15",
+      "period": 13,
+      "buy_gbp_mwh": 66.53,
+      "sell_gbp_mwh": 66.53,
+      "market_index_gbp_mwh": 72.93,
+      "price_calculation_created": "2025-10-16T05:44:33Z",
+      "single_price": true
+    },
+    {
+      "date": "2025-10-15",
+      "period": 37,
+      "buy_gbp_mwh": 157.07,
+      "sell_gbp_mwh": 157.07,
+      "market_index_gbp_mwh": 137.35,
+      "price_calculation_created": "2025-10-16T17:44:44Z",
+      "single_price": true
+    }
+  ],
+  "valid_slots": 12,
+  "scheduled_slots": 12,
+  "negative_price_slots": 0,
+  "single_price_slots": 12,
+  "limitations": [
+    "Indicative settlement summaries are not final invoiced cashflows. Market index is not a day-ahead auction price.",
+    "Prices acquired ex post; not allowed as decision inputs. No portfolio netting, participant contract or market impact assumptions.",
+    "Sample is the same six dates already inspected. No economic performance claim or commercial licensing clearance."
+  ],
+  "provenance": {
+    "run_id": 49612378434,
+    "job_id": 152784936990,
+    "commit": "9b5d66802f319dd277a7c0a8f20411ec3a55f43a",
+    "verified_on": "2026-12-15"
+  }
+}

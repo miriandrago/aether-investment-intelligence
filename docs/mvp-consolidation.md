@@ -26,14 +26,21 @@ Install requirements and optional scikit-learn/XGBoost. Run `python train_wind_m
 - POST /energy-risk/forecast-stress: up to 24 consecutive hours, caller-supplied price assumptions, merchant or baseload contract, deterministic P10/P50/P90 stress paths and operator/P20/P50 commitments.
 - POST /energy-risk/settlement: supplied quarter-hour observations and contract scenario.
 
-Stress paths are marginal quantiles applied simultaneously, not joint scenarios or calibrated VaR/ES. No trading execution. The full 24-hour real-model smoke test is pending. The existing public Streamlit demo uses recorded evidence and bounded scenarios, not a live prediction service.
+Stress paths are marginal quantiles applied simultaneously, not joint scenarios or calibrated VaR/ES. No trading execution. The full 24-hour real-model smoke test passed (HTTP 200; nine stress/commitment combinations) using synthetic inputs: [evidence](../data/integrated_stress_case.json). The public stress lab reprices recorded quantities offline and is not live inference. The existing public Streamlit demo uses recorded evidence and bounded scenarios, not a live prediction service.
 
 ## Exit criteria
 
-1. Pass full real-model forecast-to-finance integration; verify public demo renders with updated evidence.
+1. Full real-model integration passed; verify public demo renders with updated evidence.
 2. Diagnose fixed P10/P50 vs adaptive policy on the already inspected Q1 period; retain original frozen results unchanged.
 3. Freeze scope: comparative risk analysis, not profit maximization. No claims of reliable downside improvement until replicated with asset data and verified forecast/price vintages.
 4. Verify commercial rights for weather, market data and derived models before offering production access; establish clear privacy, bounded usage and security controls.
 5. Obtain user feedback and prospective pilot evidence before investing in Enterprise, batteries, or curtailment. A technical preview with clear limitations can test demand; no claim of a commercial-grade system.
 
 No new ML model family is required for the current scope. If customers require economic outperformance, the present evidence does not support that claim.
+
+## Data rights review (preliminary, 15 December 2026)
+
+- [SMARD data use](https://www.smard.de/en/datennutzung): market data under CC BY 4.0; credit Bundesnetzagentur | SMARD.de, identify modifications and retain license notice. Other site content may have separate terms.
+- [Open-Meteo pricing](https://open-meteo.com/en/pricing) and [terms](https://open-meteo.com/en/terms): free hosted API is for non-commercial use; data are CC BY 4.0, distinct from hosted API access rights. Confirm whether existing model training/derived artifacts are suitable for commercial deployment and choose licensed access or an appropriate alternative before any commercial data collection. Public stress lab makes no weather requests.
+- [50Hertz balancing group data](https://www.50hertz.com/Partners/Balancinggroupcustomers): commercial reuse and automated access permissions not established; obtain clarification or use a separately licensed source before production. No redistribution of raw reBAP files is included in the stress lab.
+- Review HEFT Zenodo record and third-party terms before commercial asset-specific deployment. No purchase or subscription is required for the current offline research demo. This is a preliminary engineering review, not legal clearance.

@@ -61,22 +61,30 @@ SMARD chart endpoints are unofficial and may change. Forecast vintage is not ver
 
 ## Optional full-text legal ingestion
 
-Run `python ingest.py` to download the original AI Act and DORA XHTML from the official Publications Office CELLAR content API, extract article-linked text passages and record source-document SHA-256 and retrieval time. Enable the local full-text index in the UI/API. The index is not bundled; live ingestion passed in run [49473691630](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49473691630), extracting 1,218 AI Act passages and 766 DORA passages from the original publications; an unexpected HTML format fails rather than silently substituting data. Review EU reuse terms and current consolidated legislation before institutional use. The ECB and BaFin entries remain curated short excerpts.
+Run `python ingest.py` to download the original AI Act and DORA XHTML from the official Publications Office CELLAR content API, extract article-linked text passages and record source-document SHA-256 and retrieval time. Enable the local full-text index in the UI/API. The index is not bundled; live ingestion passed in run [49473691630](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49473691630), extracting 1,218 AI Act passages and 766 DORA passages from the original publications; an unexpected HTML format fails rather than silently substituting data. Review EU reuse terms and current consolidated legislation before institutional use. The ECB and BaFin entries are curated short excerpts with dated locators, including ECB expectations 4, 7, 10 and 11 and BaFin's 2025 supervisory account. These are not a complete or current consolidated regulatory corpus.
 
 ## Hybrid retrieval and local generative AI
 
 ```bash
 pip install -r requirements-semantic.txt
-ollama pull qwen2.5:1.5b
+ollama pull qwen2.5:3b
 python evaluate_hybrid.py
 python advanced_smoke.py
 ```
 
 Enable hybrid retrieval and specify the Ollama model in the workspace. FastEmbed downloads model weights on first use, then embeds locally. The hybrid evaluation compares lexical and hybrid retrieval on twelve developer-authored paraphrase/out-of-domain questions; this is not an independent accuracy benchmark. The real-model smoke test requires an actual Ollama response, a valid tool order and a citation-linked generated draft; a failed or fallback response cannot pass the smoke test.
 
+## Browser demonstration
+
+Real Chromium screenshots are available as the `browser-screenshots` artifact in [successful Docker/browser job, run 49474502380](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49474502380#artifacts) (GitHub login may be required; artifacts expire). The screenshots are generated from the running container, not design mockups.
+
 ## Public demonstration (deployment ready, not hosted yet)
 
 `streamlit run demo.py` launches a restricted, stateless demo with predefined questions and editable synthetic scenarios, no live APIs or model calls, no database and no credentials. It can be deployed to Streamlit Community Cloud from this repository by selecting `demo.py`. The full workspace `app.py` is for local use only. The public demo deliberately does not accept private information or expose an unauthenticated research API.
+
+## Research export
+
+After a reviewer records an explicit approval, the local workspace offers both the machine-readable JSON audit report and a human-readable Markdown investment brief, including citations, portfolio scenario totals, investigation trace and limitations. The brief verifies the report fingerprint and approval record before rendering. Approval is for research export only, not a financial or legal decision.
 
 ## API
 
@@ -100,7 +108,7 @@ Docker's default command runs Streamlit; local Ollama needs a separate network c
 
 - [Run 49473691630](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49473691630): 19 tests, historical SMARD investigation and real CELLAR legal ingestion passed.
 - [Run 49474320058](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49474320058): 23 tests passed, including LangGraph routing, simulated embedding scores, REST integration and Streamlit AppTest.
-- The advanced workflow separately checks actual embedding inference, Ollama generation, Docker and Chromium screenshots. Check [GitHub Actions](https://github.com/miriandrago/aether-investment-intelligence/actions) for confirmed outcomes and downloadable artifacts; configuration alone is not evidence of success.
+- [Run 49474502380](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49474502380): all 23 tests, live market and legal ingestion, Docker build, running container and Chromium screenshot capture succeeded. Real BGE embedding retrieval and the Qwen 1.5B planner/evidence-selection calls ran, but cited synthesis failed the strict smoke check. The new JSON Schema-constrained Qwen 3B integration requires a fresh successful model smoke check. See [Actions](https://github.com/miriandrago/aether-investment-intelligence/actions) for exact outcomes and artifacts.
 - No hosted deployment or measured commercial performance is claimed.
 
 The default corpus is deliberately small; keyword matches can be irrelevant. Citation matching proves provenance, not semantic correctness. No PDF ingestion, external vector database, independent benchmark, calibrated asset forecasting, causal inference, individual investment recommendation or enterprise compliance. Gross spot revenue excludes hedges, costs, taxes, contracts and balancing. Human approval permits research export only.

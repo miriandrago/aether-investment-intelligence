@@ -171,3 +171,20 @@ jobs:
         with:
           name: hybrid-weather-report
           path: hybrid-weather-report.json
+  heft-wind-smoke:
+    if: contains(github.event.head_commit.message, '[heft-wind]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'pandas>=2.2,<3' 'numpy>=1.26,<3' xarray netCDF4 'scikit-learn>=1.5,<2'
+      - run: python heft_wind.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: heft-wind-report
+          path: heft-wind-report.json

@@ -6,7 +6,7 @@ Aether is a research prototype for combining regulatory evidence, historical ene
 
 ### Retrieval and GenAI
 
-The corpus contains curated passages and summaries with source URLs and article/section identifiers. The BM25 ranking uses term frequency, inverse document frequency and document-length normalization. It is lexical rather than embedding-based. The default path is extractive. A local Ollama model can select retrieved IDs and order permitted tools; the application checks IDs before exposing the corresponding curated statements. This design deliberately limits generation, but a valid citation does not by itself prove relevance or legal correctness.
+The corpus contains curated passages and summaries with source URLs and article/section identifiers. The BM25 ranking uses term frequency, inverse document frequency and document-length normalization. It is lexical rather than embedding-based. The default path is extractive. A local Ollama model can select retrieved IDs, order permitted tools and produce a short cited synthesis; the application verifies citation identifiers and requires human semantic review. Optional EUR-Lex HTML ingestion extracts article-linked paragraphs into a local BM25 index. This design deliberately limits generation, but a valid citation does not by itself prove relevance or legal correctness.
 
 ### Agent and tools
 

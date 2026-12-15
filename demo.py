@@ -1,6 +1,8 @@
 """Public-safe, stateless demonstration; no tokens, free text, live APIs or model calls."""
 import streamlit as st
 import pandas as pd
+import json
+from pathlib import Path
 from copilot import run
 
 st.set_page_config(page_title="Aether | Research demo",page_icon="◇",layout="wide")
@@ -36,5 +38,16 @@ if st.button("Run demonstration",type="primary"):
         st.caption(p["limitation"])
     st.dataframe(pd.DataFrame(report["trace"]),hide_index=True)
     st.caption("LangGraph execution; research export and approval are available in the local full workspace only.")
+st.divider()
+st.subheader("Verified generative AI example")
+case=json.loads((Path(__file__).resolve().parent/"data/verified_case.json").read_text(encoding="utf-8"))
+st.caption("Recorded output from the successful CI run; this is not live model inference.")
+st.write(case["question"])
+st.success(case["answer"])
+st.markdown("[AI-14 — official Article 14 source]("+case["source"]+")")
+st.write("Out-of-domain check:",case["out_of_domain"]["question"])
+st.write("Result: insufficient evidence; no generated draft.")
+st.markdown("[Inspect actual CI run and artifacts]("+case["workflow"]+")")
+st.caption(case["note"])
 st.divider()
 st.caption("Independent research prototype. No investment advice, legal advice, or claim of compliance.")

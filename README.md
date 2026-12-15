@@ -298,6 +298,12 @@ Docker's default command runs Streamlit; local Ollama needs a separate network c
 
 The default corpus is deliberately small; keyword matches can be irrelevant. Citation matching proves provenance, not semantic correctness. No PDF ingestion, external vector database, independent benchmark, calibrated asset forecasting, causal inference, individual investment recommendation or enterprise compliance. Gross spot revenue excludes hedges, costs, taxes, contracts and balancing. Human approval permits research export only.
 
+## Energy-risk research and MVP consolidation
+
+The current energy-risk extension includes native XGBoost inference, quarter-hour German settlement, temporal scenarios and an authenticated forecast-to-finance stress endpoint. See [MVP consolidation and evidence gates](docs/mvp-consolidation.md) for verified benchmarks, reproducible integration, limitations and outstanding release criteria.
+
+**Q1 2026 temporal evaluation:** [recorded results](data/q1_policy_case.json) · [successful run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49562268585). Hybrid adaptive cash flow was €2,893,039.44 versus €2,896,782.34 for conventional adaptive over 89 days. Worst-decile mean was higher for hybrid, but P10 was selected every day. No consistent economic advantage or adaptive benefit has been established. A post-holdout fixed-policy diagnostic and full real-model integrated API smoke have been triggered; results pending. 80 tests passed in the frozen Q1 run.
+
 ## Technical walkthrough
 
 See [interview and implementation notes](docs/technical-walkthrough.md).

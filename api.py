@@ -5,8 +5,9 @@ import secrets
 from fastapi import FastAPI, HTTPException, Header, Depends
 from pydantic import BaseModel, Field
 from copilot import run, Store
+from financial_risk import Interval, evaluate
 
-app=FastAPI(title="Aether Investment Intelligence",version="2.0.0",description="Local research prototype. No trading or investment advice.")
+app=FastAPI(title="Aether Investment Intelligence",version="3.0.0",description="Local research prototype. No trading or investment advice.")
 def auth(x_aether_token:str=Header(default="")):
     token=os.environ.get("AETHER_TOKEN")
     if not token or not secrets.compare_digest(token,x_aether_token):
@@ -31,7 +32,7 @@ class Review(BaseModel):
     reviewer:str=Field(min_length=1,max_length=120)
     note:str=Field(min_length=1,max_length=2000)
 @app.get("/health")
-def health(): return {"status":"ok","version":"2.0.0"}
+def health(): return {"status":"ok","version":"3.0.0"}
 @app.post("/reports",dependencies=[Depends(auth)])
 def create(req:Request):
     try:
@@ -52,3 +53,24 @@ def export(id:str):
     try: return Store().export(id)
     except KeyError: raise HTTPException(404,"Not found")
     except ValueError as exc: raise HTTPException(409,str(exc))
+
+class SettlementInterval(BaseModel):
+    timestamp:str
+    forecast_mwh:float=Field(ge=0,le=1000000)
+    updated_forecast_mwh:float=Field(ge=0,le=1000000)
+    actual_mwh:float=Field(ge=0,le=1000000)
+    contracted_mwh:float=Field(ge=0,le=1000000)
+    ppa_price:float
+    day_ahead_price:float
+    intraday_price:float
+    imbalance_price:float
+class SettlementRequest(BaseModel):
+    contract:Literal["baseload","pay_as_produced","merchant"]="baseload"
+    hedge_fraction:float=Field(default=1,ge=0,le=1)
+    intervals:list[SettlementInterval]=Field(min_length=1,max_length=2976)
+@app.post("/energy-risk/settlement",dependencies=[Depends(auth)])
+def energy_settlement(req:SettlementRequest):
+    try:
+        return evaluate([Interval(**i.model_dump()) for i in req.intervals],req.contract,req.hedge_fraction)
+    except ValueError as exc:
+        raise HTTPException(400,str(exc))

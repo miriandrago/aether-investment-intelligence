@@ -39,7 +39,12 @@ def parse_rebap(data,month):
         if expected.hour==0 and expected.minute==0:
             label=(expected.date()-timedelta(days=1)).strftime("%d.%m.%Y")+" 24:00"
         # Accept explicit midnight and source's 24:00 convention, but never guess DST.
-        if row[1] not in (label,expected.strftime("%d.%m.%Y %H:%M")):
+        accepted={label,expected.strftime("%d.%m.%Y %H:%M")}
+        # The official autumn CSV labels ambiguous wall times A (first)
+        # and B (second). Determine suffix from the UTC-derived fold.
+        if expected.replace(fold=0).utcoffset()!=expected.replace(fold=1).utcoffset():
+            accepted.add(label+("B" if expected.fold else "A"))
+        if row[1] not in accepted:
             raise ValueError(f"Nonsequential timestamp {row[1]} expected {label}")
         def price(s):
             v=float(s.replace(".","").replace(",","."))

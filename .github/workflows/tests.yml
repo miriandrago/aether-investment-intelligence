@@ -247,9 +247,26 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: pip install 'numpy>=1.26,<3' 'xgboost>=2.1,<4'
+      - run: pip install 'numpy>=1.26,<3' 'scikit-learn>=1.5,<2' 'xgboost>=2.1,<4' fastapi httpx
       - run: python train_wind_model.py
       - uses: actions/upload-artifact@v5
         with:
           name: experimental-wind-model
           path: wind-model/
+  german-settlement:
+    if: contains(github.event.head_commit.message, '[german-settlement]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scikit-learn>=1.5,<2' 'xgboost>=2.1,<4'
+      - run: python german_settlement.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: german-settlement-report
+          path: german-settlement-report.json

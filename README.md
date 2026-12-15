@@ -3,6 +3,10 @@
 
 [![Aether tests](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml)
 
+[![Open live demo](https://img.shields.io/badge/Streamlit-Live%20demo-FF4B4B?logo=streamlit&logoColor=white)](https://aether-investment-intelligence.streamlit.app/)
+
+**[Launch the interactive public demo](https://aether-investment-intelligence.streamlit.app/)** · No API key required.
+
 Evidence-first investment research: investigate historical energy-market events, retrieve traceable regulatory evidence, explore synthetic renewable-asset revenue scenarios, and record human review before research export.
 
 **Independent research prototype.** Not affiliated with Allianz or another financial institution. No trading, investment advice, legal advice, or compliance certification.
@@ -78,9 +82,9 @@ Enable hybrid retrieval and specify the Ollama model in the workspace. FastEmbed
 
 Real Chromium screenshots are available as the `browser-screenshots` artifact in [successful Docker/browser job, run 49474502380](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49474502380#artifacts) (GitHub login may be required; artifacts expire). The screenshots are generated from the running container, not design mockups.
 
-## Public demonstration (deployment ready, not hosted yet)
+## Public demonstration — hosted on Streamlit Community Cloud
 
-`streamlit run demo.py` launches a restricted, stateless demo with predefined questions and editable synthetic scenarios, no live APIs or model calls, no database and no credentials. It also displays an explicitly labeled model response recorded from successful CI. It can be deployed to Streamlit Community Cloud from this repository by selecting `demo.py`. The full workspace `app.py` is for local use only. The public demo deliberately does not accept private information or expose an unauthenticated research API.
+`streamlit run demo.py` launches a restricted, stateless demo with predefined questions and editable synthetic scenarios, no live APIs or model calls, no database and no credentials. It also displays an explicitly labeled model response recorded from successful CI. [Open the hosted demonstration](https://aether-investment-intelligence.streamlit.app/). To reproduce locally, use `demo.py`. The full workspace `app.py` is for local use only. The public demo deliberately does not accept private information or expose an unauthenticated research API.
 
 ## Research export
 
@@ -111,7 +115,8 @@ Docker's default command runs Streamlit; local Ollama needs a separate network c
 - [Run 49474502380](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49474502380): all 23 tests, live market and legal ingestion, Docker build, running container and Chromium screenshot capture succeeded. Real BGE embedding retrieval and the Qwen 1.5B planner/evidence-selection calls ran, but cited synthesis failed the strict smoke check. The JSON Schema-constrained Qwen 3B integration was subsequently validated in run 49526360496. See [Actions](https://github.com/miriandrago/aether-investment-intelligence/actions) for exact outcomes and artifacts.
 - [Run 49526360496](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49526360496): **all five jobs passed**, including real-model synthesis and out-of-domain abstention, real embeddings, live sources, Docker and screenshots. Both lexical and hybrid retrieval hit all eight targets and abstained on all four unrelated prompts in the small developer-authored challenge set. These results do not establish an improvement over BM25 or generalizable accuracy. See [recorded model example](data/verified_case.json).
 - [Run 49526585527](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49526585527): 25 offline/integration tests passed after the curated corpus and approved Markdown brief were added.
-- No hosted deployment or measured commercial performance is claimed.
+- [Run 49526810453](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49526810453): all five jobs passed, including 25 automated tests, real-model synthesis, live sources and browser/container validation.
+- The restricted public demo is hosted on Streamlit Community Cloud. No measured commercial performance is claimed.
 
 The default corpus is deliberately small; keyword matches can be irrelevant. Citation matching proves provenance, not semantic correctness. No PDF ingestion, external vector database, independent benchmark, calibrated asset forecasting, causal inference, individual investment recommendation or enterprise compliance. Gross spot revenue excludes hedges, costs, taxes, contracts and balancing. Human approval permits research export only.
 

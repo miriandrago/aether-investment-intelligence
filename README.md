@@ -25,6 +25,22 @@ Local API: authenticated `POST /energy-risk/settlement` accepts 1–2,976 consec
 
 The public Energy Risk Lab is separate from the original research report and approval flow. Forecast models, historical reBAP data integration, PPA valuation, curtailment, battery dispatch, commercial validation and private-cloud deployment are future work.
 
+## Aether 3.1 — Predictive intelligence experiment
+
+A lightweight ridge regression calibrates published German national onshore wind forecasts, with empirical residual quantiles and complete historical residual-day blocks. Training uses October 2024, calibration November 2024, and the held-out assessment 1–15 December 2024. Reproduce with `python evaluate_wind.py`; missing data fail rather than silently falling back to synthetic values.
+
+[Actual CI experiment and downloadable report](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49545585192) · [Recorded public case](data/wind_calibration_case.json)
+
+| Held-out metric (360 hours) | Published forecast + residual calibration | Experimental ridge |
+|---|---:|---:|
+| Median MAE (MWh/hour) | 1,016.85 | 1,095.49 |
+| P10–P90 coverage (nominal 80%) | 84.44% | 82.50% |
+| Mean pinball loss | 319.28 | 343.38 |
+
+The unadjusted published forecast has MAE 1,015.23 MWh/hour. The ridge model **did not outperform** the baseline; do not deploy it as a more accurate forecaster. The public predictive intelligence tab shows the recorded experiment, not a live prediction. Thirty historical residual-day scenarios propagate experimental forecast errors through the 3.0 financial engine using fixed assumed prices and hypothetical exposure to 0.1% of national generation. These scenario quantiles are not calibrated financial risk probabilities.
+
+The forecast archive's issue vintage is not independently verified, so this is not a trading backtest. Asset-level production, actual settlement prices, weather model inputs with verifiable issuance times, additional seasons and independent model selection remain future work. [Open-Meteo Previous Runs](https://open-meteo.com/en/docs/previous-runs-api) is a candidate for the next weather-input experiment; it is not integrated here.
+
 ## Explore the workspace
 
 ```bash

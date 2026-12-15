@@ -59,7 +59,7 @@ SMARD chart endpoints are unofficial and may change. Forecast vintage is not ver
 
 ## Optional full-text legal ingestion
 
-Run `python ingest.py` to download the original official EUR-Lex HTML for the AI Act and DORA, extract article-linked text passages and record source-document SHA-256 and retrieval time. Enable the local full-text index in the UI/API. The index is not bundled and ingestion is not validated against live endpoints yet; an unexpected HTML format fails rather than silently substituting data. Review EU reuse terms and current consolidated legislation before institutional use. The ECB and BaFin entries remain curated short excerpts.
+Run `python ingest.py` to download the original AI Act and DORA XHTML from the official Publications Office CELLAR content API, extract article-linked text passages and record source-document SHA-256 and retrieval time. Enable the local full-text index in the UI/API. The index is not bundled and ingestion is not validated against live endpoints yet; an unexpected HTML format fails rather than silently substituting data. Review EU reuse terms and current consolidated legislation before institutional use. The ECB and BaFin entries remain curated short excerpts.
 
 ## API
 
@@ -81,7 +81,7 @@ Docker's default command runs Streamlit; local Ollama needs a separate network c
 
 ## Verification status & limitations
 
-Check [GitHub Actions](https://github.com/miriandrago/aether-investment-intelligence/actions) for actual CI outcomes. The previous core passed five local tests on synthetic fixtures. Version 2 adds unit tests and a development evaluation; do not treat the workflow configuration as proof of a passing run. Live API integration, actual local LLM operation, full browser execution and Docker execution require separate validation. No hosted demo or measured commercial performance is claimed.
+Check [GitHub Actions](https://github.com/miriandrago/aether-investment-intelligence/actions) for actual CI outcomes. The previous core passed five local tests on synthetic fixtures. Version 2 adds unit tests and a development evaluation; do not treat the workflow configuration as proof of a passing run. The 19-test suite passed in run 49473151564, including Streamlit AppTest and REST integration; the historical SMARD investigation smoke job also passed. The legal ingestion job failed on the EUR-Lex HTML endpoint; the CELLAR replacement must pass a fresh live test. A real local LLM, Docker execution and visual browser screenshots require separate validation. No hosted demo or measured commercial performance is claimed.
 
 The default corpus is deliberately small; keyword matches can be irrelevant. Citation matching proves provenance, not semantic correctness. No PDF ingestion, vector database, LangGraph integration, independent benchmark, calibrated asset forecasting, causal inference, individual investment recommendation or enterprise compliance. Gross spot revenue excludes hedges, costs, taxes, contracts and balancing. Human approval permits research export only.
 

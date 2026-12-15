@@ -19,6 +19,7 @@ class Scenario(BaseModel):
 class Request(BaseModel):
     question:str=Field(min_length=1,max_length=2000)
     live:bool=False
+    full_text:bool=False
     start:str="2024-12-09"
     end:str="2024-12-16"
     model:str|None=None

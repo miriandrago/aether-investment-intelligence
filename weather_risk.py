@@ -4,7 +4,7 @@ The weather-only model uses no observed weather, actual generation lags, or
 published generation forecast as input. The latter is a retrospective comparator
 whose issuance vintage is not independently verified.
 """
-import argparse, hashlib, json, math
+import argparse, hashlib, json, math, time, urllib.request, urllib.error
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urlencode
@@ -22,13 +22,29 @@ MODEL="icon_eu"
 VARIABLES=("wind_speed_100m_previous_day1","wind_speed_10m_previous_day1")
 WINDOWS=[("2024-10-01","2024-11-30"),("2024-12-01","2025-01-31"),("2025-02-01","2025-03-31"),("2025-04-01","2025-05-31"),("2025-06-01","2025-07-31"),("2025-08-01","2025-09-30")]
 
-def weather_archive(fetch=get_json,windows=WINDOWS):
+def fetch_archive(url):
+    # Slow archive queries can exceed the original 25-second connection timeout.
+    for attempt in range(3):
+        try:
+            request=urllib.request.Request(url,headers={"User-Agent":"Aether-research/0.2","Accept":"application/json"})
+            with urllib.request.urlopen(request,timeout=60) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429,500,502,503,504) or attempt==2:
+                raise ValueError(f"Archive HTTP {exc.code}: {exc.read(500).decode(errors='replace')}") from exc
+        except (urllib.error.URLError,TimeoutError,ConnectionError):
+            if attempt==2: raise
+        print(f"Weather archive retry {attempt+1}/2",flush=True)
+        time.sleep(3*(attempt+1))
+
+def weather_archive(fetch=fetch_archive,windows=WINDOWS):
     out={name:{} for name in SITES}; urls=[]
     for name,(lat,lon) in SITES.items():
         for start,end in windows:
             url="https://previous-runs-api.open-meteo.com/v1/forecast?"+urlencode({
                 "latitude":lat,"longitude":lon,"start_date":start,"end_date":end,
                 "hourly":",".join(VARIABLES),"models":MODEL,"timezone":"GMT","wind_speed_unit":"ms"})
+            print(f"Weather archive: {name} {start} to {end}",flush=True)
             raw=fetch(url)
             if raw.get("utc_offset_seconds")!=0: raise ValueError("Unexpected weather timezone")
             h=raw["hourly"]; units=raw["hourly_units"]

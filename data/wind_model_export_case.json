@@ -1,0 +1,45 @@
+{
+  "manifest": {
+    "schema": "aether-conditional-wind-v1",
+    "features": [
+      "north_100m",
+      "north_10m",
+      "east_100m",
+      "east_10m",
+      "central_100m",
+      "central_10m",
+      "hour_sin",
+      "hour_cos",
+      "operator_mwh"
+    ],
+    "files": {
+      "q10.json": "abe82882d3762e09d09b4b97a5129d2725c8d8953edd2c4aac1db95ae272f051",
+      "q20.json": "de374edb38bf368ff4380db740f6869d85942725e43665a710d3bbd43a4fd92f",
+      "q50.json": "b244f3ab66eb9b4465d94dfdd4ef7c8656dc2152e9bf4a34d02d1b52db751bad",
+      "q90.json": "c6452db6f49565c5108645d9af2d8c81161e7f3eaf2541c121f4549f7ca43c07"
+    },
+    "input_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+    "training_period": "October 2024–April 2025 with 48-hour embargo",
+    "training_n": 5040
+  },
+  "synthetic_input_smoke": {
+    "status": "experimental_inference",
+    "target_utc": "2025-05-01T12:00:00Z",
+    "reference_utc": "2025-04-30T12:00:00Z",
+    "quantiles_mwh": {
+      "p10": 9430.5908203125,
+      "p20": 9949.9921875,
+      "p50": 11033.316223144531,
+      "p90": 14358.240478515625
+    },
+    "model_input_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+    "scope": "German national onshore hourly generation only",
+    "limitations": [
+      "Client-supplied archived forecast inputs; issue times are not independently verified.",
+      "Experimental conditional model, not an approved operational forecast or trading instruction.",
+      "No asset-level prediction; no guarantee of calibration or economic benefit."
+    ]
+  },
+  "authenticated_api_http_status": 200,
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49557092647"
+}

@@ -1,0 +1,291 @@
+{
+  "http_status": 200,
+  "unauthorized_status": 401,
+  "tamper_rejection_status": 422,
+  "market_training_quarters": 25440,
+  "wind_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "template_count": 60,
+  "origin_utc": "2026-09-01T00:00:00+00:00",
+  "result": {
+    "status": "experimental_joint_model_inference",
+    "alternatives": [
+      {
+        "contract_mw": 0,
+        "ppa_price": 80,
+        "scenario_count": 60,
+        "distributions": {
+          "cash_flow_eur": {
+            "mean": 35153.63640895878,
+            "p10": 18321.654900800288,
+            "p50": 36696.564816114405,
+            "p90": 51594.69427009637,
+            "lower_decile_mean": 1208.1003393100011
+          },
+          "merchant_cash_flow_eur": {
+            "mean": 35153.63640895878,
+            "p10": 18321.654900800288,
+            "p50": 36696.564816114405,
+            "p90": 51594.69427009637,
+            "lower_decile_mean": 1208.1003393100011
+          },
+          "contract_effect_eur": {
+            "mean": 0,
+            "p10": 0,
+            "p50": 0,
+            "p90": 0,
+            "lower_decile_mean": 0
+          },
+          "contract_revenue_eur": {
+            "mean": 0,
+            "p10": 0,
+            "p50": 0,
+            "p90": 0,
+            "lower_decile_mean": 0
+          },
+          "day_ahead_eur": {
+            "mean": 34090.60546675454,
+            "p10": 16532.21889251737,
+            "p50": 35420.46242924352,
+            "p90": 51883.645829333225,
+            "lower_decile_mean": 1404.9919492435363
+          },
+          "imbalance_eur": {
+            "mean": 1063.0309422042274,
+            "p10": -1711.6087798680442,
+            "p50": 951.5186404244396,
+            "p90": 4065.953787299275,
+            "lower_decile_mean": -2302.615991691946
+          },
+          "physical_contract_shortfall_mwh": {
+            "mean": 0,
+            "p10": 0,
+            "p50": 0,
+            "p90": 0,
+            "lower_decile_mean": 0
+          },
+          "physical_contract_surplus_mwh": {
+            "mean": 368.18917356500094,
+            "p10": 342.8517362459858,
+            "p50": 369.4327792594147,
+            "p90": 393.8845241612649,
+            "lower_decile_mean": 325.99445471591804
+          },
+          "imbalance_shortfall_mwh": {
+            "mean": 14.71639034488922,
+            "p10": 3.7693556321809445,
+            "p50": 11.310964563313549,
+            "p90": 28.67148783677405,
+            "lower_decile_mean": 1.9490811777593375
+          },
+          "scheduled_day_ahead_buy_cash_eur": {
+            "mean": 0,
+            "p10": 0,
+            "p50": 0,
+            "p90": 0,
+            "lower_decile_mean": 0
+          }
+        },
+        "scheduled_day_ahead_buy_mwh": 0,
+        "cash_floor_eur": 10000,
+        "scenario_fraction_below_cash_floor": 0.06666666666666667,
+        "scenario_fraction_with_physical_contract_shortfall": 0,
+        "limitations": [
+          "Equal-weight supplied scenarios; frequencies are not calibrated probabilities.",
+          "Illustrative gross physical baseload PPA settlement, not exchange billing or net profit. No intraday trades, fees, collateral, taxes, operational costs or contractual penalties.",
+          "Physical shortfall relative to contract is not imbalance; scheduled spot purchases and residual imbalance are reported separately.",
+          "No recommendation to buy, sell or sign any contract."
+        ]
+      },
+      {
+        "contract_mw": 10,
+        "ppa_price": 80,
+        "scenario_count": 60,
+        "distributions": {
+          "cash_flow_eur": {
+            "mean": 30223.89663059996,
+            "p10": 22922.612970082784,
+            "p50": 30014.90907108473,
+            "p90": 36888.49487234222,
+            "lower_decile_mean": 17412.41318443247
+          },
+          "merchant_cash_flow_eur": {
+            "mean": 35153.63640895878,
+            "p10": 18321.654900800288,
+            "p50": 36696.564816114405,
+            "p90": 51594.69427009637,
+            "lower_decile_mean": 1208.1003393100011
+          },
+          "contract_effect_eur": {
+            "mean": -4929.73977835881,
+            "p10": -15139.25643206319,
+            "p50": -6550.638065034924,
+            "p90": 6596.783025499666,
+            "lower_decile_mean": -20491.700563469636
+          },
+          "contract_revenue_eur": {
+            "mean": 19200,
+            "p10": 19200,
+            "p50": 19200,
+            "p90": 19200,
+            "lower_decile_mean": 19200
+          },
+          "day_ahead_eur": {
+            "mean": 9960.865688395732,
+            "p10": 3743.0249592336354,
+            "p50": 10458.350203177619,
+            "p90": 16675.190402856722,
+            "lower_decile_mean": -1590.6952056339978
+          },
+          "imbalance_eur": {
+            "mean": 1063.0309422042274,
+            "p10": -1711.6087798680442,
+            "p50": 951.5186404244396,
+            "p90": 4065.953787299275,
+            "lower_decile_mean": -2302.615991691946
+          },
+          "physical_contract_shortfall_mwh": {
+            "mean": 11.940477336012115,
+            "p10": 5.534414814640213,
+            "p50": 11.459092741038004,
+            "p90": 19.89604357397056,
+            "lower_decile_mean": 4.358369683024798
+          },
+          "physical_contract_surplus_mwh": {
+            "mean": 140.12965090101312,
+            "p10": 118.24697429595625,
+            "p50": 140.27971591084906,
+            "p90": 166.8325073958861,
+            "lower_decile_mean": 98.82138352795322
+          },
+          "imbalance_shortfall_mwh": {
+            "mean": 14.71639034488922,
+            "p10": 3.7693556321809445,
+            "p50": 11.310964563313549,
+            "p90": 28.67148783677405,
+            "lower_decile_mean": 1.9490811777593375
+          },
+          "scheduled_day_ahead_buy_cash_eur": {
+            "mean": 1618.0535334873543,
+            "p10": 873.0470362639456,
+            "p50": 1717.1356056673087,
+            "p90": 2187.606682418909,
+            "lower_decile_mean": 490.7003342779901
+          }
+        },
+        "scheduled_day_ahead_buy_mwh": 12.84799,
+        "cash_floor_eur": 10000,
+        "scenario_fraction_below_cash_floor": 0,
+        "scenario_fraction_with_physical_contract_shortfall": 1,
+        "limitations": [
+          "Equal-weight supplied scenarios; frequencies are not calibrated probabilities.",
+          "Illustrative gross physical baseload PPA settlement, not exchange billing or net profit. No intraday trades, fees, collateral, taxes, operational costs or contractual penalties.",
+          "Physical shortfall relative to contract is not imbalance; scheduled spot purchases and residual imbalance are reported separately.",
+          "No recommendation to buy, sell or sign any contract."
+        ]
+      },
+      {
+        "contract_mw": 20,
+        "ppa_price": 80,
+        "scenario_count": 60,
+        "distributions": {
+          "cash_flow_eur": {
+            "mean": 25294.15685224115,
+            "p10": 19788.732460126343,
+            "p50": 25442.455239120194,
+            "p90": 30950.753241626055,
+            "lower_decile_mean": 17285.867587310735
+          },
+          "merchant_cash_flow_eur": {
+            "mean": 35153.63640895878,
+            "p10": 18321.654900800288,
+            "p50": 36696.564816114405,
+            "p90": 51594.69427009637,
+            "lower_decile_mean": 1208.1003393100011
+          },
+          "contract_effect_eur": {
+            "mean": -9859.47955671762,
+            "p10": -30278.512864126384,
+            "p50": -13101.276130069848,
+            "p90": 13193.566050999327,
+            "lower_decile_mean": -40983.40112693927
+          },
+          "contract_revenue_eur": {
+            "mean": 38400,
+            "p10": 38400,
+            "p50": 38400,
+            "p90": 38400,
+            "lower_decile_mean": 38400
+          },
+          "day_ahead_eur": {
+            "mean": -14168.874089963081,
+            "p10": -19751.48960840069,
+            "p50": -14585.125299899575,
+            "p90": -8058.151584383247,
+            "lower_decile_mean": -22323.483800949707
+          },
+          "imbalance_eur": {
+            "mean": 1063.0309422042274,
+            "p10": -1711.6087798680442,
+            "p50": 951.5186404244396,
+            "p90": 4065.953787299275,
+            "lower_decile_mean": -2302.615991691946
+          },
+          "physical_contract_shortfall_mwh": {
+            "mean": 118.81272592594824,
+            "p10": 98.65934623860592,
+            "p50": 118.23656494417483,
+            "p90": 140.4142824591054,
+            "lower_decile_mean": 87.89763459965747
+          },
+          "physical_contract_surplus_mwh": {
+            "mean": 7.001899490949255,
+            "p10": 0.2684435096107618,
+            "p50": 6.254257011846795,
+            "p90": 13.08680812620984,
+            "lower_decile_mean": 0.07345624166348896
+          },
+          "imbalance_shortfall_mwh": {
+            "mean": 14.71639034488922,
+            "p10": 3.7693556321809445,
+            "p50": 11.310964563313549,
+            "p90": 28.67148783677405,
+            "lower_decile_mean": 1.9490811777593375
+          },
+          "scheduled_day_ahead_buy_cash_eur": {
+            "mean": 14366.991253611963,
+            "p10": 8276.088663807113,
+            "p50": 14816.482007827726,
+            "p90": 19974.326623297384,
+            "lower_decile_mean": 4365.7383658938115
+          }
+        },
+        "scheduled_day_ahead_buy_mwh": 125.81655999999998,
+        "cash_floor_eur": 10000,
+        "scenario_fraction_below_cash_floor": 0,
+        "scenario_fraction_with_physical_contract_shortfall": 1,
+        "limitations": [
+          "Equal-weight supplied scenarios; frequencies are not calibrated probabilities.",
+          "Illustrative gross physical baseload PPA settlement, not exchange billing or net profit. No intraday trades, fees, collateral, taxes, operational costs or contractual penalties.",
+          "Physical shortfall relative to contract is not imbalance; scheduled spot purchases and residual imbalance are reported separately.",
+          "No recommendation to buy, sell or sign any contract."
+        ]
+      }
+    ],
+    "day_start_utc": "2026-09-01T00:00:00+00:00",
+    "model_origin_utc": "2026-09-01T00:00:00+00:00",
+    "market_training_sha256": "fb919f3ba8cdff4bdf66483e7301b5321a5482a0e3cc5c8455a7d614ae1e4c00",
+    "wind_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+    "template_count": 60,
+    "limitations": [
+      "Offline owner-provisioned historical model bundle, not live market data or asset forecast.",
+      "Nominal 24-hour wind leads vary by delivery hour; common day-ahead auction issue vintage is not verified.",
+      "Caller-supplied lagged observations and nominations. Templates fixed at package origin; not identical to daily rolling benchmark after origin.",
+      "Scenario frequencies are not calibrated forward probabilities. No contract or trading recommendation."
+    ]
+  },
+  "limitations": [
+    "Historical research replay with hypothetical contract prices and national share. No realized target-day outcomes used for inference.",
+    "Package generated locally in CI; not uploaded for commercial distribution."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49585804825"
+}

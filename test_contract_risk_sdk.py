@@ -1,0 +1,34 @@
+import unittest
+import numpy as np
+import pandas as pd
+from contract_risk_sdk import ContractRiskModel,features
+try:
+    import sklearn
+except ImportError:
+    sklearn=None
+
+def frame(day,n=240):
+    a=np.linspace(0,100,n)
+    return pd.DataFrame({"date":[day]*n,"actual":a,"forecast":a*.8+10,"capacity":100.,"period":13,"issue_lead_h":20.})
+
+class RiskSDKTests(unittest.TestCase):
+    def test_features_and_unfit(self):
+        f=frame("2025-01-01",10)
+        self.assertEqual(features(f).shape,(10,4))
+        with self.assertRaises(ValueError):features(f.assign(period=14))
+        with self.assertRaises(ValueError):ContractRiskModel().predict(f,50.)
+    @unittest.skipUnless(sklearn is not None,"optional research dependency")
+    def test_chronology_and_inference(self):
+        a,b=frame("2025-01-01"),frame("2025-02-01")
+        with self.assertRaises(ValueError):ContractRiskModel().fit(b,a)
+        m=ContractRiskModel().fit(a,b)
+        x=frame("2025-03-01",3).iloc[[1]].loc[:,["forecast","capacity","period","issue_lead_h"]]
+        low=m.predict(x,25.);high=m.predict(x,75.)
+        self.assertLessEqual(low["probability_shortfall"][0],high["probability_shortfall"][0])
+        self.assertLessEqual(low["expected_shortfall_mwh"][0],high["expected_shortfall_mwh"][0])
+        self.assertTrue(m.predict(x.assign(issue_lead_h=40),50.)["outside_training_feature_range"][0])
+        with self.assertRaises(ValueError):m.predict(x,80.)
+    def test_invalid_numeric(self):
+        with self.assertRaises(ValueError):features(frame("2025-01-01",1).assign(capacity=0))
+        with self.assertRaises(ValueError):features(frame("2025-01-01",1).assign(forecast=np.nan))
+if __name__=="__main__":unittest.main()

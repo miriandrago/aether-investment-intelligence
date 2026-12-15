@@ -1,0 +1,143 @@
+{
+  "days": 91,
+  "first_day": "2026-07-01",
+  "last_day": "2026-09-29",
+  "strategies": {
+    "raw": {
+      "cash_flow_eur": 2671826.8472585,
+      "worst_decile_daily_cash_flow_eur": 12482.91154503077,
+      "incremental_cash_flow_eur": -29888.989265549993,
+      "worst_decile_daily_increment_eur": -4335.192935953294,
+      "fraction_days_below_reference": 0.5164835164835165
+    },
+    "conventional_fixed_p10": {
+      "cash_flow_eur": 2701715.8365240498,
+      "worst_decile_daily_cash_flow_eur": 12413.395680710988,
+      "incremental_cash_flow_eur": 0,
+      "worst_decile_daily_increment_eur": 0,
+      "fraction_days_below_reference": 0
+    },
+    "hybrid_fixed_p10": {
+      "cash_flow_eur": 2690694.417977157,
+      "worst_decile_daily_cash_flow_eur": 12545.172440467759,
+      "incremental_cash_flow_eur": -11021.418546893781,
+      "worst_decile_daily_increment_eur": -1665.8371249046515,
+      "fraction_days_below_reference": 0.5494505494505495
+    },
+    "hybrid_optimized": {
+      "cash_flow_eur": 2701715.8365240498,
+      "worst_decile_daily_cash_flow_eur": 12413.395680710988,
+      "incremental_cash_flow_eur": 0,
+      "worst_decile_daily_increment_eur": 0,
+      "fraction_days_below_reference": 0
+    },
+    "hybrid_gated": {
+      "cash_flow_eur": 2701715.8365240498,
+      "worst_decile_daily_cash_flow_eur": 12413.395680710988,
+      "incremental_cash_flow_eur": 0,
+      "worst_decile_daily_increment_eur": 0,
+      "fraction_days_below_reference": 0
+    },
+    "conventional_optimized": {
+      "cash_flow_eur": 2701715.8365240498,
+      "worst_decile_daily_cash_flow_eur": 12413.395680710988,
+      "incremental_cash_flow_eur": 0,
+      "worst_decile_daily_increment_eur": 0,
+      "fraction_days_below_reference": 0
+    },
+    "conventional_gated": {
+      "cash_flow_eur": 2701715.8365240498,
+      "worst_decile_daily_cash_flow_eur": 12413.395680710988,
+      "incremental_cash_flow_eur": 0,
+      "worst_decile_daily_increment_eur": 0,
+      "fraction_days_below_reference": 0
+    }
+  },
+  "gate_pass_days": {
+    "hybrid": 91,
+    "conventional": 91
+  },
+  "changed_hours": {
+    "hybrid": 0,
+    "conventional": 0
+  },
+  "folds": [
+    {
+      "origin": "2026-07-01",
+      "train_quarters": 19584,
+      "test_quarters": 2976
+    },
+    {
+      "origin": "2026-08-01",
+      "train_quarters": 22560,
+      "test_quarters": 2976
+    },
+    {
+      "origin": "2026-09-01",
+      "train_quarters": 25440,
+      "test_quarters": 2872
+    }
+  ],
+  "forecast_scores": {
+    "hybrid": {
+      "crps_eur": 5949.516308522558,
+      "coverage": 0.7142857142857143,
+      "below_p10": 0.06593406593406594,
+      "above_p90": 0.21978021978021978,
+      "width_eur": 24178.78152711181,
+      "interval_score_eur": 35891.254087233974
+    },
+    "conventional": {
+      "crps_eur": 8986.05702857916,
+      "coverage": 0.6813186813186813,
+      "below_p10": 0.17582417582417584,
+      "above_p90": 0.14285714285714285,
+      "width_eur": 24794.06029527481,
+      "interval_score_eur": 63888.282067961634
+    }
+  },
+  "primary_crps_improvement_conventional_minus_hybrid": {
+    "mean_daily_difference": 3036.5407200565987,
+    "mean_daily_ci95": [
+      1146.8712779662749,
+      4934.776503786721
+    ],
+    "total_difference": 276325.20552515046,
+    "block_days": 7,
+    "bootstrap_repetitions": 2000
+  },
+  "primary_gated_cash_flow_gain_vs_reference": {
+    "mean_daily_difference": 0,
+    "mean_daily_ci95": [
+      0,
+      0
+    ],
+    "total_difference": 0,
+    "block_days": 7,
+    "bootstrap_repetitions": 2000
+  },
+  "gated_cash_flow_gain_vs_conventional_gate": {
+    "mean_daily_difference": 0,
+    "mean_daily_ci95": [
+      0,
+      0
+    ],
+    "total_difference": 0,
+    "block_days": 7,
+    "bootstrap_repetitions": 2000
+  },
+  "status": "prespecified_q3_joint_forecast_and_decision_evaluation",
+  "period": "July–September 2026",
+  "wind_input_sha256": "207218b9051c0ee3fae6c965d477b2007b4eebb4004dcdce27d2acad34f00b17",
+  "market_input_sha256": "91269792a38315dda38c1ef4458390b2b0d5873f9b4f938ade914c92cd1e3c6d",
+  "model_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "index_sha256": "4232835a51bcf2a12e6c554bcc23b2ab8a8876e2b963cb941dff3bf4840445a9",
+  "limitations": [
+    "Pre-specified Q3 comparison; previous periods used for development. No Q3 outcome used in model or gate selection.",
+    "Primary comparisons: CRPS conventional minus hybrid extended tails on common fixed operator nomination; gated hybrid incremental cash flow versus conventional fixed P10. Positive favors hybrid.",
+    "Paired circular 7-day block bootstrap, descriptive intervals; no guaranteed coverage under regime shifts.",
+    "Final-label publication lag assumed 45 days after local month end. Forecast and data vintages unverified.",
+    "Hypothetical national share, heuristic scenarios, no asset, fees, PPA, intraday, market impact or operational trading claim."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49578128600"
+}

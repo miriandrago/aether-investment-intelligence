@@ -93,6 +93,23 @@ def render():
         st.caption("Point accuracy and recall deteriorated. Operator issue time is unverified; hypothetical asymmetric penalties are not observed cash savings.")
         st.markdown("[Experiment and reproducibility artifacts]("+h["workflow"]+")")
 
+
+    cp=Path(__file__).resolve().parent/"data/confirmatory_weather_case.json"
+    if cp.exists():
+        c=json.loads(cp.read_text(encoding="utf-8"))
+        model=c["hybrid_experimental"]; base=c["operator_calibrated"]
+        st.markdown("#### New temporal holdout · October–December 2025")
+        a,b,d=st.columns(3)
+        a.metric("Pinball loss reduction",f"{1-model['mean_pinball_loss_mwh']/base['mean_pinball_loss_mwh']:.2%}")
+        b.metric("Illustrative penalty reduction",f"{1-model['p20_cost_eur']/c['economic_scenario']['operator_p20_cost_eur']:.2%}")
+        d.metric("Held-out coverage",f"{model['coverage_p10_p90']:.1%}")
+        st.dataframe(pd.DataFrame([{"Model":label,"MAE (MWh)":round(m["mae_mwh"],2),"Pinball loss":round(m["mean_pinball_loss_mwh"],2),"Recall":f"{m['low_generation_recall']:.1%}","Coverage":f"{m['coverage_p10_p90']:.1%}"} for label,m in [("Conventional residual calibration",base),("Conditional XGBoost",model)]]),hide_index=True)
+        uncertainty=c["paired_cost_uncertainty"]
+        lo,hi=uncertainty["bootstrap_95pct_eur"]
+        st.write(f"Paired simulated penalty difference: €{uncertainty['total_difference_eur']:,.0f}; 95% block-bootstrap interval €{lo:,.0f} to €{hi:,.0f}.")
+        st.warning("The interval includes zero. Economic advantage is not statistically conclusive; forecast issuance vintage is unverified and penalties are hypothetical.")
+        st.markdown("[New temporal holdout and evidence]("+c["workflow"]+")")
+
     ukp=Path(__file__).resolve().parent/"data/heft_wind_case.json"
     if ukp.exists():
         uk=json.loads(ukp.read_text(encoding="utf-8"))

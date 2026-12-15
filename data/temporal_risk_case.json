@@ -1,0 +1,41 @@
+{
+  "status": "development_temporal_scenarios",
+  "calibration_days": 59,
+  "period": "October–December 2025",
+  "conditional_scaled_blocks": {
+    "days": 92,
+    "daily_energy_crps_mwh": 15522.715964015388,
+    "daily_energy_coverage": 0.717391304347826,
+    "daily_energy_interval_width_mwh": 51910.307849394136,
+    "hourly_crps_mwh": 910.3866162222649,
+    "trajectory_energy_score": 5255.266152517893,
+    "ramp_crps_mwh": 370.31940455414735
+  },
+  "conditional_unscaled_blocks": {
+    "days": 92,
+    "daily_energy_crps_mwh": 15915.648605837427,
+    "daily_energy_coverage": 0.6521739130434783,
+    "daily_energy_interval_width_mwh": 52539.440494406444,
+    "hourly_crps_mwh": 936.0416303397512,
+    "trajectory_energy_score": 5382.386044447029,
+    "ramp_crps_mwh": 374.43445500304324
+  },
+  "conventional_unscaled_blocks": {
+    "days": 92,
+    "daily_energy_crps_mwh": 17200.959827604507,
+    "daily_energy_coverage": 0.6413043478260869,
+    "daily_energy_interval_width_mwh": 49765.457652173915,
+    "hourly_crps_mwh": 975.9418919306773,
+    "trajectory_energy_score": 5607.096299907464,
+    "ramp_crps_mwh": 363.0879125840575
+  },
+  "input_sha256": "66899caacd7f6fb1f58274fbb12e3a34c6f690e742880c564c5d6743a80aa2a4",
+  "model_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "limitations": [
+    "Previously inspected test quarter; development comparison only.",
+    "Empirical whole-day residual blocks from May–June 2025 preserve within-day rank/dependence patterns, not cross-day dependence.",
+    "Conditional scaling is heuristic; no calibrated joint probability or financial VaR claim.",
+    "No asset-level validation; national forecast vintage unverified."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49558710792"
+}

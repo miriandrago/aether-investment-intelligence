@@ -1,0 +1,79 @@
+{
+  "days": 61,
+  "first_day": "2025-10-31",
+  "last_day": "2025-12-30",
+  "strategies": {
+    "raw": {
+      "total_cash_flow_eur": 1897041.30072885,
+      "daily_lower_tail_mean_10pct_eur": 9087.470845132786,
+      "daily_cash_flow_p10_eur": 13099.297172350001
+    },
+    "conventional_adaptive": {
+      "total_cash_flow_eur": 1910194.9349726501,
+      "daily_lower_tail_mean_10pct_eur": 8827.152683083197,
+      "daily_cash_flow_p10_eur": 14161.621014575001
+    },
+    "conventional_fixed_p20": {
+      "total_cash_flow_eur": 1907307.7736929245,
+      "daily_lower_tail_mean_10pct_eur": 8873.871917972541,
+      "daily_cash_flow_p10_eur": 14182.434802075
+    },
+    "hybrid_adaptive": {
+      "total_cash_flow_eur": 1907056.3619798736,
+      "daily_lower_tail_mean_10pct_eur": 8990.727125701957,
+      "daily_cash_flow_p10_eur": 14164.117883314015
+    },
+    "hybrid_fixed_p20": {
+      "total_cash_flow_eur": 1902357.977015749,
+      "daily_lower_tail_mean_10pct_eur": 9036.00380978132,
+      "daily_cash_flow_p10_eur": 14197.619677189366
+    }
+  },
+  "policy_counts": {
+    "conventional": {
+      "p10": 57,
+      "operator": 1,
+      "p20": 1,
+      "p90": 2
+    },
+    "hybrid": {
+      "p10": 58,
+      "p20": 1,
+      "p90": 1,
+      "p50": 1
+    }
+  },
+  "status": "development_walk_forward_policy",
+  "lookback_days": 28,
+  "embargo_hours": 48,
+  "tail_probability": 0.1,
+  "tail_weight": 0.25,
+  "national_share": 0.001,
+  "input_sha256": "66899caacd7f6fb1f58274fbb12e3a34c6f690e742880c564c5d6743a80aa2a4",
+  "model_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "rebap_sources": {
+    "202510": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202510_reBAP.CSV?ver=ifdTguWKcMm_LZAIWByVNg%3D%3D",
+      "sha256": "7cf452123f43c05d586b45078482087732428187af81d010e188899c98182ccd",
+      "quarters": 2980
+    },
+    "202511": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202511_reBAP.CSV?ver=QSdmj7Vxbn1UDReThX_xag%3D%3D",
+      "sha256": "6829ea9d1a7889f039d9bd49bbbd54e2945b3cb37fda9e3de6b91b611cd8a1b9",
+      "quarters": 2880
+    },
+    "202512": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202512_reBAP.CSV?ver=GvCgvbf3mTbCE3aA6WHA1Q%3D%3D",
+      "sha256": "cd30d86a76413ec81d587a69e9fa0c587903af20c96a70d2afaa7cae29501913",
+      "quarters": 2976
+    }
+  },
+  "limitations": [
+    "Previously inspected quarter; policy is developmental and requires untouched holdout.",
+    "Past paired historical prices and generation errors are scenario assumptions, not price forecasts or guaranteed joint distribution.",
+    "48-hour embargo is a proxy for publication latency; true forecast vintage and price revision times remain unverified.",
+    "Hourly forecasts allocated evenly to quarter hours; hypothetical national share, no PPA, intraday, fees or market impact.",
+    "Tail mean is empirical cash-flow downside, not validated prospective Expected Shortfall. Policy choices restricted to five candidates."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49559534022"
+}

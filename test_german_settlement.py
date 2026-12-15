@@ -13,6 +13,7 @@ def csv_month(month):
         t+=timedelta(minutes=15); local=t.astimezone(TZ)
         label=local.strftime("%d.%m.%Y %H:%M")
         if local.hour==0 and local.minute==0: label=(local.date()-timedelta(days=1)).strftime("%d.%m.%Y")+" 24:00"
+        if local.replace(fold=0).utcoffset()!=local.replace(fold=1).utcoffset(): label+=("B" if local.fold else "A")
         rows.append("reBAP;"+label+";0;-12,5;100,5")
     return "\n".join(rows).encode()
 class GermanSettlementTests(unittest.TestCase):
@@ -26,6 +27,9 @@ class GermanSettlementTests(unittest.TestCase):
     def test_reject_broken_sequence(self):
         data=csv_month("202510").replace(b"01.10.2025 00:15",b"01.10.2025 00:30",1)
         with self.assertRaises(ValueError):parse_rebap(data,"202510")
+    def test_reject_wrong_dst_suffix(self):
+        data=csv_month('202510').replace(b'26.10.2025 02:00A',b'26.10.2025 02:00B',1)
+        with self.assertRaises(ValueError):parse_rebap(data,'202510')
     def test_signed_cash_flow(self):
         self.assertEqual(settle(12,10,80,100,200),1000)
         self.assertEqual(settle(8,10,80,100,200),400)

@@ -1,0 +1,1368 @@
+{
+  "status": "retrospective_development_only",
+  "nominal_coverage": 0.8,
+  "training_days": 273,
+  "warmup_days": 60,
+  "calibration_days": 60,
+  "development_days": 120,
+  "excluded_final_days": 150,
+  "development_start": "2013-01-29 00:00:00",
+  "development_end": "2013-06-02 00:00:00",
+  "zones": 10,
+  "aggregate": {
+    "conventional_regime.daily_energy": {
+      "raw_coverage": 0.6641666666666668,
+      "raw_width": 4.687815124279743,
+      "raw_interval_score": 8.646943766770239,
+      "calibrated_coverage": 0.7941666666666668,
+      "calibrated_width": 5.823547458075627,
+      "calibrated_interval_score": 8.382844980313646,
+      "raw_crps": 1.3203381742296187,
+      "correction": 0.5729293812082683
+    },
+    "conventional_regime.shortfall_0.25": {
+      "raw_coverage": 0.7366666666666666,
+      "raw_width": 1.7610310379861012,
+      "raw_interval_score": 2.9651515652690987,
+      "calibrated_coverage": 0.7991666666666667,
+      "calibrated_width": 1.9660888051234764,
+      "calibrated_interval_score": 2.9069363342097803,
+      "raw_crps": 0.45585704605992056,
+      "correction": 0.12161623089398374
+    },
+    "conventional_regime.shortfall_0.5": {
+      "raw_coverage": 0.6583333333333333,
+      "raw_width": 3.3022056185293964,
+      "raw_interval_score": 5.886039247906718,
+      "calibrated_coverage": 0.775,
+      "calibrated_width": 3.9882756009863933,
+      "calibrated_interval_score": 5.679721196806822,
+      "raw_crps": 0.9001124795561226,
+      "correction": 0.36183803330221354
+    },
+    "conventional_regime.shortfall_0.75": {
+      "raw_coverage": 0.6641666666666667,
+      "raw_width": 4.2601134897347634,
+      "raw_interval_score": 7.830275188281243,
+      "calibrated_coverage": 0.7833333333333333,
+      "calibrated_width": 5.292813799043216,
+      "calibrated_interval_score": 7.612394811716503,
+      "raw_crps": 1.1917203669535403,
+      "correction": 0.522821973662152
+    },
+    "hybrid_regime.daily_energy": {
+      "raw_coverage": 0.6566666666666667,
+      "raw_width": 3.679935300422121,
+      "raw_interval_score": 7.234025680266393,
+      "calibrated_coverage": 0.7908333333333333,
+      "calibrated_width": 4.6602991262688755,
+      "calibrated_interval_score": 6.987235113353814,
+      "raw_crps": 1.0794797559160698,
+      "correction": 0.49358665500645793
+    },
+    "hybrid_regime.shortfall_0.25": {
+      "raw_coverage": 0.7366666666666666,
+      "raw_width": 1.5195161712189453,
+      "raw_interval_score": 2.618228869261616,
+      "calibrated_coverage": 0.8,
+      "calibrated_width": 1.6805316574162243,
+      "calibrated_interval_score": 2.5765626150276475,
+      "raw_crps": 0.3981325636497578,
+      "correction": 0.09299142978745487
+    },
+    "hybrid_regime.shortfall_0.5": {
+      "raw_coverage": 0.6666666666666667,
+      "raw_width": 2.6456426829099495,
+      "raw_interval_score": 5.035932713229924,
+      "calibrated_coverage": 0.7841666666666667,
+      "calibrated_width": 3.2473032215125044,
+      "calibrated_interval_score": 4.850950484951673,
+      "raw_crps": 0.751662956663614,
+      "correction": 0.31633357385905053
+    },
+    "hybrid_regime.shortfall_0.75": {
+      "raw_coverage": 0.6491666666666667,
+      "raw_width": 3.3322510463363613,
+      "raw_interval_score": 6.659881890191987,
+      "calibrated_coverage": 0.7883333333333333,
+      "calibrated_width": 4.244901499234809,
+      "calibrated_interval_score": 6.422706517980984,
+      "raw_crps": 0.9882564903150065,
+      "correction": 0.46210976447076424
+    },
+    "pool_regime.daily_energy": {
+      "raw_coverage": 0.7024999999999999,
+      "raw_width": 4.425374038151415,
+      "raw_interval_score": 7.355212768914638,
+      "calibrated_coverage": 0.7941666666666667,
+      "calibrated_width": 5.136263974497795,
+      "calibrated_interval_score": 7.289563164877146,
+      "raw_crps": 1.127482162973132,
+      "correction": 0.3577230129292345
+    },
+    "pool_regime.shortfall_0.25": {
+      "raw_coverage": 0.76,
+      "raw_width": 1.675615315313605,
+      "raw_interval_score": 2.712861326645302,
+      "calibrated_coverage": 0.8083333333333333,
+      "calibrated_width": 1.821164953597386,
+      "calibrated_interval_score": 2.675320956982671,
+      "raw_crps": 0.4141029641180437,
+      "correction": 0.08493792551721227
+    },
+    "pool_regime.shortfall_0.5": {
+      "raw_coverage": 0.705,
+      "raw_width": 3.082537711883881,
+      "raw_interval_score": 5.171695858386514,
+      "calibrated_coverage": 0.7875,
+      "calibrated_width": 3.567844999174782,
+      "calibrated_interval_score": 5.078245774076968,
+      "raw_crps": 0.7873905517238634,
+      "correction": 0.2558968203840345
+    },
+    "pool_regime.shortfall_0.75": {
+      "raw_coverage": 0.7008333333333333,
+      "raw_width": 3.9993768129856475,
+      "raw_interval_score": 6.720593193405065,
+      "calibrated_coverage": 0.7941666666666667,
+      "calibrated_width": 4.681212699569835,
+      "calibrated_interval_score": 6.634366621661265,
+      "raw_crps": 1.0273727680679035,
+      "correction": 0.3445539743414478
+    }
+  },
+  "zone_scores": {
+    "1": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.6333333333333333,
+        "raw_width": 5.021955941427013,
+        "raw_interval_score": 9.949181730815978,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 6.807423533939226,
+        "calibrated_interval_score": 9.368599600223172,
+        "raw_crps": 1.52015032495525,
+        "correction": 0.9109700157637587
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 2.337208813298875,
+        "raw_interval_score": 3.971148074493693,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 2.911369072729106,
+        "calibrated_interval_score": 3.766889861234164,
+        "raw_crps": 0.6380923893313013,
+        "correction": 0.33646788271546024
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.6583333333333333,
+        "raw_width": 4.00483222200649,
+        "raw_interval_score": 7.64212121452483,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 5.400341095148576,
+        "calibrated_interval_score": 7.238819946248191,
+        "raw_crps": 1.1635288003222581,
+        "correction": 0.7263248736733658
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.6416666666666667,
+        "raw_width": 4.7706047728944005,
+        "raw_interval_score": 9.561868440775754,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 6.303086620107366,
+        "calibrated_interval_score": 9.089473754406667,
+        "raw_crps": 1.4397863601243155,
+        "correction": 0.7821240264222518
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.6416666666666667,
+        "raw_width": 4.568041472152483,
+        "raw_interval_score": 9.383015165861286,
+        "calibrated_coverage": 0.8333333333333334,
+        "calibrated_width": 6.192769483829,
+        "calibrated_interval_score": 8.967079762478045,
+        "raw_crps": 1.3619178350306944,
+        "correction": 0.8199412196261787
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.675,
+        "raw_width": 2.0738998967488973,
+        "raw_interval_score": 3.634094701009706,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 2.535680721549019,
+        "calibrated_interval_score": 3.461704694574408,
+        "raw_crps": 0.5704160435032812,
+        "correction": 0.265377523102255
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.6583333333333333,
+        "raw_width": 3.5475845276239446,
+        "raw_interval_score": 7.0836715155716075,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 4.895656662412155,
+        "calibrated_interval_score": 6.789153835666521,
+        "raw_crps": 1.0345499713033721,
+        "correction": 0.7044131567242535
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.65,
+        "raw_width": 4.258506654873951,
+        "raw_interval_score": 8.859786791370386,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 5.743062175166306,
+        "calibrated_interval_score": 8.555036956904324,
+        "raw_crps": 1.2854513869473465,
+        "correction": 0.7455067427158255
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 4.965202419949024,
+        "raw_interval_score": 9.54256593689515,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 6.543993599271399,
+        "calibrated_interval_score": 9.23516389282768,
+        "raw_crps": 1.4028617770629306,
+        "correction": 0.7990558076607328
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.675,
+        "raw_width": 2.2345563299389295,
+        "raw_interval_score": 3.7813074841019687,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 2.6901848271598037,
+        "calibrated_interval_score": 3.5886244137633367,
+        "raw_crps": 0.5952983343406806,
+        "correction": 0.2626330373501682
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.6916666666666667,
+        "raw_width": 3.88455327590755,
+        "raw_interval_score": 7.293923332717094,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 5.209364396569737,
+        "calibrated_interval_score": 7.024621687862174,
+        "raw_crps": 1.0772816320828942,
+        "correction": 0.6925550123607026
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.675,
+        "raw_width": 4.683630868305896,
+        "raw_interval_score": 9.071885787720744,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 6.0991927002874275,
+        "calibrated_interval_score": 8.820117058921918,
+        "raw_crps": 1.3299076754682655,
+        "correction": 0.7156341833091014
+      }
+    },
+    "2": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.7083333333333334,
+        "raw_width": 4.468135614516096,
+        "raw_interval_score": 8.00548513579593,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 5.363209427586313,
+        "calibrated_interval_score": 8.181405389185093,
+        "raw_crps": 1.1886011998546935,
+        "correction": 0.45126787564691667
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.75,
+        "raw_width": 1.8313299736417092,
+        "raw_interval_score": 3.138707163754893,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 1.9195849349535123,
+        "calibrated_interval_score": 3.1176011479840935,
+        "raw_crps": 0.48623071495557196,
+        "correction": 0.05127705364206779
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.6916666666666667,
+        "raw_width": 3.4117911103012166,
+        "raw_interval_score": 6.11710587708907,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 4.020939384234355,
+        "calibrated_interval_score": 6.073652187193863,
+        "raw_crps": 0.9191665880061332,
+        "correction": 0.3174374734567004
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.7166666666666667,
+        "raw_width": 4.232134161399554,
+        "raw_interval_score": 7.525289110519652,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 5.041762216763454,
+        "calibrated_interval_score": 7.621363832913167,
+        "raw_crps": 1.1202793089954126,
+        "correction": 0.40818913033373033
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.7,
+        "raw_width": 3.415634185467162,
+        "raw_interval_score": 6.096086044237732,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 3.9659551875620034,
+        "calibrated_interval_score": 6.050680395114662,
+        "raw_crps": 0.8780008530931293,
+        "correction": 0.2756895736016081
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.7333333333333333,
+        "raw_width": 1.4854286795822447,
+        "raw_interval_score": 2.826907025425372,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 1.6232448908334447,
+        "calibrated_interval_score": 2.7838529548796758,
+        "raw_crps": 0.39852487448467205,
+        "correction": 0.07678715676797561
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.6833333333333333,
+        "raw_width": 2.600338686774094,
+        "raw_interval_score": 5.021601107245884,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 3.108505024235121,
+        "calibrated_interval_score": 4.930580398057956,
+        "raw_crps": 0.7130063717174112,
+        "correction": 0.2616916250579015
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.7083333333333334,
+        "raw_width": 3.1776338169792013,
+        "raw_interval_score": 5.834326594385135,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 3.691011437476136,
+        "calibrated_interval_score": 5.823034855424226,
+        "raw_crps": 0.8347062825679614,
+        "correction": 0.2568318498629266
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.7416666666666667,
+        "raw_width": 4.146148445208796,
+        "raw_interval_score": 6.460225918501201,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 4.425437427103115,
+        "calibrated_interval_score": 6.545172168741791,
+        "raw_crps": 0.9580549495391445,
+        "correction": 0.14072013318071677
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.7666666666666667,
+        "raw_width": 1.7188812161589953,
+        "raw_interval_score": 2.90283606415708,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 1.7899156748476082,
+        "calibrated_interval_score": 2.8968407728513275,
+        "raw_crps": 0.4280263698352718,
+        "correction": 0.03911139770852391
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.75,
+        "raw_width": 3.12486086279593,
+        "raw_interval_score": 5.100904773474085,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 3.4419635472850607,
+        "calibrated_interval_score": 5.118929727613602,
+        "raw_crps": 0.7712554211180553,
+        "correction": 0.16187887383179048
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.75,
+        "raw_width": 3.938355617096204,
+        "raw_interval_score": 6.033359823222546,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 4.165300435776231,
+        "calibrated_interval_score": 6.063332721413553,
+        "raw_crps": 0.9065123246645856,
+        "correction": 0.11347240934001386
+      }
+    },
+    "3": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.7166666666666667,
+        "raw_width": 5.7147177399572575,
+        "raw_interval_score": 8.513740360588935,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 6.551902695853533,
+        "calibrated_interval_score": 8.468941978342233,
+        "raw_crps": 1.4254888161655486,
+        "correction": 0.41922374084645236
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.7916666666666666,
+        "raw_width": 1.8943188806286921,
+        "raw_interval_score": 2.843226927350035,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 2.0074854529974866,
+        "calibrated_interval_score": 2.8442733531692252,
+        "raw_crps": 0.4629484492441032,
+        "correction": 0.0761816774692523
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.6916666666666667,
+        "raw_width": 4.001077867787924,
+        "raw_interval_score": 6.052980701879551,
+        "calibrated_coverage": 0.7583333333333333,
+        "calibrated_width": 4.444440098417785,
+        "calibrated_interval_score": 5.916406760061007,
+        "raw_crps": 0.9954629802939574,
+        "correction": 0.23902046249855952
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.7,
+        "raw_width": 5.2731299123308855,
+        "raw_interval_score": 7.792769327932622,
+        "calibrated_coverage": 0.75,
+        "calibrated_width": 5.930830049239797,
+        "calibrated_interval_score": 7.766462408153583,
+        "raw_crps": 1.317549695225513,
+        "correction": 0.32962186500929713
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 3.3252782449334064,
+        "raw_interval_score": 5.852473642759082,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 3.9475441123669563,
+        "calibrated_interval_score": 5.5900115013191884,
+        "raw_crps": 0.9005188852459032,
+        "correction": 0.3111329337167749
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.775,
+        "raw_width": 1.3243219423124477,
+        "raw_interval_score": 1.9690281474478577,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 1.3807985583937006,
+        "calibrated_interval_score": 1.9744074703104009,
+        "raw_crps": 0.30483218924878275,
+        "correction": 0.0362391815799772
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.7166666666666667,
+        "raw_width": 2.4728588944241108,
+        "raw_interval_score": 4.010871265358191,
+        "calibrated_coverage": 0.825,
+        "calibrated_width": 2.840713716366627,
+        "calibrated_interval_score": 3.9179851681738476,
+        "raw_crps": 0.617310740476617,
+        "correction": 0.1934128978504131
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.65,
+        "raw_width": 3.0580666833408543,
+        "raw_interval_score": 5.486022219315154,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 3.7184503070396455,
+        "calibrated_interval_score": 5.2234337058534175,
+        "raw_crps": 0.8349608846010458,
+        "correction": 0.3340739334775107
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.7666666666666667,
+        "raw_width": 5.0865881675422,
+        "raw_interval_score": 6.610542492909366,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 5.3309975233862925,
+        "calibrated_interval_score": 6.6680430590574815,
+        "raw_crps": 1.0297673501068447,
+        "correction": 0.12220467792204663
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.8,
+        "raw_width": 1.7276767753268036,
+        "raw_interval_score": 2.2778068064847568,
+        "calibrated_coverage": 0.8333333333333334,
+        "calibrated_width": 1.789526596754938,
+        "calibrated_interval_score": 2.302409679906721,
+        "raw_crps": 0.35645578087661994,
+        "correction": 0.04054609937207687
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.7666666666666667,
+        "raw_width": 3.5983212090285983,
+        "raw_interval_score": 4.748095453889031,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 3.780693503892463,
+        "calibrated_interval_score": 4.76267906257846,
+        "raw_crps": 0.7246560718001279,
+        "correction": 0.09715753952188098
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.7416666666666667,
+        "raw_width": 4.673818914270053,
+        "raw_interval_score": 6.080657885497895,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 4.875143931232882,
+        "calibrated_interval_score": 6.107534005823159,
+        "raw_crps": 0.9568314068382364,
+        "correction": 0.10153757317514704
+      }
+    },
+    "4": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.6166666666666667,
+        "raw_width": 4.1799358049118345,
+        "raw_interval_score": 8.304480158825907,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 5.5855085096108175,
+        "calibrated_interval_score": 7.580284240661151,
+        "raw_crps": 1.2545388219614046,
+        "correction": 0.7068900462063055
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.675,
+        "raw_width": 1.620649451913938,
+        "raw_interval_score": 2.922273729571633,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 1.9830115114804494,
+        "calibrated_interval_score": 2.7931688482114168,
+        "raw_crps": 0.43012542799153924,
+        "correction": 0.21841897254387474
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.6166666666666667,
+        "raw_width": 2.915722919340601,
+        "raw_interval_score": 5.642768690823512,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 3.6662731080743214,
+        "calibrated_interval_score": 5.233028179959264,
+        "raw_crps": 0.8133005168498771,
+        "correction": 0.3980992835673118
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.6333333333333333,
+        "raw_width": 3.716211568746569,
+        "raw_interval_score": 7.374501048480374,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 4.872757107705464,
+        "calibrated_interval_score": 6.802985224747249,
+        "raw_crps": 1.0901242377577176,
+        "correction": 0.5853446737860828
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.5583333333333333,
+        "raw_width": 3.3188070231054327,
+        "raw_interval_score": 7.836371717979367,
+        "calibrated_coverage": 0.7166666666666667,
+        "calibrated_width": 4.552444769118241,
+        "calibrated_interval_score": 6.738164913337673,
+        "raw_crps": 1.1298574995475066,
+        "correction": 0.6219463219320857
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.6333333333333333,
+        "raw_width": 1.3674223829420538,
+        "raw_interval_score": 2.654564940542324,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 1.7604002914499577,
+        "calibrated_interval_score": 2.5075704500926794,
+        "raw_crps": 0.4016362398837547,
+        "correction": 0.22609556145658616
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.5666666666666667,
+        "raw_width": 2.268719630203065,
+        "raw_interval_score": 5.397764575290675,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 3.238566957571705,
+        "calibrated_interval_score": 4.645873513080953,
+        "raw_crps": 0.7703442945712277,
+        "correction": 0.5212321231353896
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.5416666666666666,
+        "raw_width": 2.930036860767073,
+        "raw_interval_score": 7.094365585962306,
+        "calibrated_coverage": 0.7333333333333333,
+        "calibrated_width": 3.9515798652247778,
+        "calibrated_interval_score": 6.311069233624877,
+        "raw_crps": 1.015610749493529,
+        "correction": 0.5257286192183496
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.6166666666666667,
+        "raw_width": 4.116476576694948,
+        "raw_interval_score": 7.383344851768786,
+        "calibrated_coverage": 0.7583333333333333,
+        "calibrated_width": 5.1454171403549855,
+        "calibrated_interval_score": 6.8977484902957995,
+        "raw_crps": 1.1199844488862685,
+        "correction": 0.5173845707264582
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.7083333333333334,
+        "raw_width": 1.5306789182553577,
+        "raw_interval_score": 2.6600769330924416,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 1.875571672583217,
+        "calibrated_interval_score": 2.5478959968878194,
+        "raw_crps": 0.4021700609767334,
+        "correction": 0.19827312144979584
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.65,
+        "raw_width": 2.726621683564959,
+        "raw_interval_score": 5.180292032096248,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 3.41631473869397,
+        "calibrated_interval_score": 4.87546695834395,
+        "raw_crps": 0.7556159264044242,
+        "correction": 0.37182575836153464
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.6333333333333333,
+        "raw_width": 3.609584029675808,
+        "raw_interval_score": 6.658312301201507,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 4.54540916115335,
+        "calibrated_interval_score": 6.326924011151598,
+        "raw_crps": 0.9940607979137909,
+        "correction": 0.4769961638447926
+      }
+    },
+    "5": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.5833333333333334,
+        "raw_width": 4.176693550308773,
+        "raw_interval_score": 7.949413789991257,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 5.298578165197182,
+        "calibrated_interval_score": 7.385551837810155,
+        "raw_crps": 1.2627328574162973,
+        "correction": 0.561165100685299
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.725,
+        "raw_width": 1.3987093221957345,
+        "raw_interval_score": 2.313587252800149,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 1.6427645559079431,
+        "calibrated_interval_score": 2.2524404207013835,
+        "raw_crps": 0.36303363964171464,
+        "correction": 0.14568346310034516
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.65,
+        "raw_width": 2.6214031837385794,
+        "raw_interval_score": 4.727217779174949,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 3.2598293619569176,
+        "calibrated_interval_score": 4.437523828719177,
+        "raw_crps": 0.7624541218978483,
+        "correction": 0.35105786878573014
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.6,
+        "raw_width": 3.6038446730976306,
+        "raw_interval_score": 6.667962712986034,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 4.650824338938096,
+        "calibrated_interval_score": 6.364444579155053,
+        "raw_crps": 1.0707682772829992,
+        "correction": 0.5325860561122322
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.6416666666666667,
+        "raw_width": 3.966357642533194,
+        "raw_interval_score": 7.2236142400787156,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 5.07023181863745,
+        "calibrated_interval_score": 6.9367348471685455,
+        "raw_crps": 1.1559939789105933,
+        "correction": 0.5528941757087618
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.7666666666666667,
+        "raw_width": 1.4276964342082508,
+        "raw_interval_score": 2.196539043579104,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 1.5621740278059006,
+        "calibrated_interval_score": 2.203901751132457,
+        "raw_crps": 0.34336611687865465,
+        "correction": 0.07971713608050586
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.65,
+        "raw_width": 2.595228367135137,
+        "raw_interval_score": 4.58997739069251,
+        "calibrated_coverage": 0.7583333333333333,
+        "calibrated_width": 3.06149367864339,
+        "calibrated_interval_score": 4.409002266843694,
+        "raw_crps": 0.7389454947783084,
+        "correction": 0.25390940516492133
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.6083333333333333,
+        "raw_width": 3.460980516659761,
+        "raw_interval_score": 6.472297104533122,
+        "calibrated_coverage": 0.7583333333333333,
+        "calibrated_width": 4.452762523209475,
+        "calibrated_interval_score": 6.219726017795159,
+        "raw_crps": 1.042291817568902,
+        "correction": 0.5030309219874541
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 4.243186222433953,
+        "raw_interval_score": 7.281619103538164,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 5.234840296063593,
+        "calibrated_interval_score": 7.057179700859268,
+        "raw_crps": 1.1649738369390858,
+        "correction": 0.49664397869554416
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.75,
+        "raw_width": 1.437884819225592,
+        "raw_interval_score": 2.261991741132225,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 1.577803336747202,
+        "calibrated_interval_score": 2.2611839732605232,
+        "raw_crps": 0.3465191379393617,
+        "correction": 0.08404027068273882
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.65,
+        "raw_width": 2.6650383365302606,
+        "raw_interval_score": 4.63045542427426,
+        "calibrated_coverage": 0.7416666666666667,
+        "calibrated_width": 3.1338044853657236,
+        "calibrated_interval_score": 4.450729144982472,
+        "raw_crps": 0.7344099484299157,
+        "correction": 0.25860650782541456
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.65,
+        "raw_width": 3.6388956821076532,
+        "raw_interval_score": 6.347806270657466,
+        "calibrated_coverage": 0.7583333333333333,
+        "calibrated_width": 4.502447942750506,
+        "calibrated_interval_score": 6.114364441917057,
+        "raw_crps": 1.0250585946058515,
+        "correction": 0.4406899468470794
+      }
+    },
+    "6": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.6833333333333333,
+        "raw_width": 4.894657172748424,
+        "raw_interval_score": 9.04367291191134,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 6.096412586533024,
+        "calibrated_interval_score": 8.77213326409325,
+        "raw_crps": 1.3942194997318977,
+        "correction": 0.6019873918563512
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.825,
+        "raw_width": 1.4798676102957622,
+        "raw_interval_score": 2.308710133860474,
+        "calibrated_coverage": 0.825,
+        "calibrated_width": 1.5118929260998322,
+        "calibrated_interval_score": 2.3242452571621572,
+        "raw_crps": 0.34870060631393274,
+        "correction": 0.01876516201049033
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.6833333333333333,
+        "raw_width": 3.0523711173040744,
+        "raw_interval_score": 5.044565984492065,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 3.5476727476059153,
+        "calibrated_interval_score": 5.049497537396166,
+        "raw_crps": 0.7933618589877862,
+        "correction": 0.2634618577246509
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 4.242061385231419,
+        "raw_interval_score": 7.5051590004451,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 5.317004044988418,
+        "calibrated_interval_score": 7.487123211810073,
+        "raw_crps": 1.1638095673171043,
+        "correction": 0.5397963396440036
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.65,
+        "raw_width": 3.7517910406167423,
+        "raw_interval_score": 7.004092863127099,
+        "calibrated_coverage": 0.7583333333333333,
+        "calibrated_width": 4.5873357232956,
+        "calibrated_interval_score": 6.820593022623068,
+        "raw_crps": 1.0912440381056976,
+        "correction": 0.4195380284162559
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.7916666666666666,
+        "raw_width": 1.3118205295222587,
+        "raw_interval_score": 2.123889407498785,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 1.3512746907968647,
+        "calibrated_interval_score": 2.1311578354444096,
+        "raw_crps": 0.32757647430396125,
+        "correction": 0.023155094780161364
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.6833333333333333,
+        "raw_width": 2.3968343205336313,
+        "raw_interval_score": 4.307857806958382,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 2.7904746714501423,
+        "calibrated_interval_score": 4.1988912923878825,
+        "raw_crps": 0.6789268668722628,
+        "correction": 0.20993155874761502
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 3.275039465514785,
+        "raw_interval_score": 6.053663079903858,
+        "calibrated_coverage": 0.7416666666666667,
+        "calibrated_width": 3.9610085626939755,
+        "calibrated_interval_score": 5.905780826127322,
+        "raw_crps": 0.9543528337060393,
+        "correction": 0.34727223778349253
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.725,
+        "raw_width": 4.690000343216107,
+        "raw_interval_score": 7.056000366845265,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 5.026646111795359,
+        "calibrated_interval_score": 7.129005997235917,
+        "raw_crps": 1.1421389081036863,
+        "correction": 0.16832288428962658
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.8166666666666667,
+        "raw_width": 1.4262848052150416,
+        "raw_interval_score": 2.1475764001811353,
+        "calibrated_coverage": 0.825,
+        "calibrated_width": 1.4380644627237478,
+        "calibrated_interval_score": 2.151023697907292,
+        "raw_crps": 0.3263891139843961,
+        "correction": 0.006624998837931084
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.75,
+        "raw_width": 2.885601536696235,
+        "raw_interval_score": 4.33499522343067,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 3.0975963329305887,
+        "calibrated_interval_score": 4.359266835815684,
+        "raw_crps": 0.6943641716863237,
+        "correction": 0.1105433410880479
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.7416666666666667,
+        "raw_width": 4.020555663980398,
+        "raw_interval_score": 6.1208846177445615,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 4.346082175290718,
+        "calibrated_interval_score": 6.169573821305761,
+        "raw_crps": 0.9792685794182795,
+        "correction": 0.1627632556551602
+      }
+    },
+    "7": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.65,
+        "raw_width": 4.457944543293982,
+        "raw_interval_score": 8.220177488520964,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 5.299581278983898,
+        "calibrated_interval_score": 8.015727634897948,
+        "raw_crps": 1.2391722860977958,
+        "correction": 0.4293117851693097
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.7166666666666667,
+        "raw_width": 1.847040497912622,
+        "raw_interval_score": 2.6264684055784024,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 2.0023146460801793,
+        "calibrated_interval_score": 2.5647545113003645,
+        "raw_crps": 0.42746352085286193,
+        "correction": 0.08980163274659723
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.625,
+        "raw_width": 3.4005468246594104,
+        "raw_interval_score": 5.687078896252493,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 4.043121579409456,
+        "calibrated_interval_score": 5.42977607246317,
+        "raw_crps": 0.8655252650256514,
+        "correction": 0.3374079205068898
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.6416666666666667,
+        "raw_width": 4.188421992334118,
+        "raw_interval_score": 7.776436063087614,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 5.155714081682479,
+        "calibrated_interval_score": 7.5030357364819436,
+        "raw_crps": 1.1550416001243093,
+        "correction": 0.493916567299684
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.6333333333333333,
+        "raw_width": 3.2953860986870214,
+        "raw_interval_score": 5.8096102085816845,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 4.262072605062339,
+        "calibrated_interval_score": 5.684461992137648,
+        "raw_crps": 0.9261945460873914,
+        "correction": 0.49114876951717196
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.725,
+        "raw_width": 1.573454076109658,
+        "raw_interval_score": 2.30474704080141,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 1.7108602536505386,
+        "calibrated_interval_score": 2.268911673629954,
+        "raw_crps": 0.3963265420792209,
+        "correction": 0.07772062381698247
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.625,
+        "raw_width": 2.5781436380396836,
+        "raw_interval_score": 4.3782650193367525,
+        "calibrated_coverage": 0.7583333333333333,
+        "calibrated_width": 3.2094648848530083,
+        "calibrated_interval_score": 4.190405004357207,
+        "raw_crps": 0.6981798390628605,
+        "correction": 0.3259557900424261
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.625,
+        "raw_width": 3.1259083819826854,
+        "raw_interval_score": 5.5690730929438645,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 4.076975504854524,
+        "calibrated_interval_score": 5.396089090005549,
+        "raw_crps": 0.8740787551367909,
+        "correction": 0.4833486046132637
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.675,
+        "raw_width": 3.8941477596444494,
+        "raw_interval_score": 6.1617823649318435,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 4.586697783323941,
+        "calibrated_interval_score": 6.074492498448893,
+        "raw_crps": 1.018068935003617,
+        "correction": 0.3496636871531081
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.7416666666666667,
+        "raw_width": 1.6804070992961835,
+        "raw_interval_score": 2.3676636873897703,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 1.8010152134134663,
+        "calibrated_interval_score": 2.340048543428661,
+        "raw_crps": 0.4052731099541668,
+        "correction": 0.06939630824580614
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 2.9523765498411434,
+        "raw_interval_score": 4.601236080196588,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 3.5275037221861045,
+        "calibrated_interval_score": 4.4266777184876815,
+        "raw_crps": 0.7509712183574566,
+        "correction": 0.29993501419034785
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 3.6719702451480174,
+        "raw_interval_score": 5.924858770994634,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 4.410429753288558,
+        "calibrated_interval_score": 5.771657724906219,
+        "raw_crps": 0.9563193059658457,
+        "correction": 0.37315893548770485
+      }
+    },
+    "8": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.6416666666666667,
+        "raw_width": 4.245677614356769,
+        "raw_interval_score": 9.04681718147213,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 4.964283691816754,
+        "calibrated_interval_score": 8.690147778267866,
+        "raw_crps": 1.262361465975012,
+        "correction": 0.36185853928830186
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 1.7821913704961645,
+        "raw_interval_score": 3.6545197736926514,
+        "calibrated_coverage": 0.775,
+        "calibrated_width": 1.9504620242916861,
+        "calibrated_interval_score": 3.526952546776416,
+        "raw_crps": 0.5105207214920477,
+        "correction": 0.10093968759790448
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.6,
+        "raw_width": 3.227906695599397,
+        "raw_interval_score": 6.616262179515178,
+        "calibrated_coverage": 0.7333333333333333,
+        "calibrated_width": 3.834179911643359,
+        "calibrated_interval_score": 6.258594883815902,
+        "raw_crps": 0.9433328109983788,
+        "correction": 0.3176553838228836
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.65,
+        "raw_width": 3.9792708909394188,
+        "raw_interval_score": 8.438804317098583,
+        "calibrated_coverage": 0.7666666666666667,
+        "calibrated_width": 4.756031458262089,
+        "calibrated_interval_score": 8.059619405928117,
+        "raw_crps": 1.1769888160843964,
+        "correction": 0.391024214675431
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.675,
+        "raw_width": 3.599474722976639,
+        "raw_interval_score": 8.12415158066087,
+        "calibrated_coverage": 0.825,
+        "calibrated_width": 4.442529033960431,
+        "calibrated_interval_score": 7.973599586021286,
+        "raw_crps": 1.165162591862527,
+        "correction": 0.42775068144984874
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.7166666666666667,
+        "raw_width": 1.683724910225391,
+        "raw_interval_score": 3.39818792829876,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 1.8469469966009773,
+        "calibrated_interval_score": 3.365264448858777,
+        "raw_crps": 0.4848337254090698,
+        "correction": 0.09574183746697225
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.675,
+        "raw_width": 2.8472754126511792,
+        "raw_interval_score": 5.890788066547642,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 3.4671254592657306,
+        "calibrated_interval_score": 5.7774297371822465,
+        "raw_crps": 0.8540918789242979,
+        "correction": 0.32057628438955205
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 3.374380192361362,
+        "raw_interval_score": 7.683598535313494,
+        "calibrated_coverage": 0.8333333333333334,
+        "calibrated_width": 4.204410282166979,
+        "calibrated_interval_score": 7.503481480737478,
+        "raw_crps": 1.0878080073330394,
+        "correction": 0.4206786835259979
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.6833333333333333,
+        "raw_width": 4.0071171489448725,
+        "raw_interval_score": 7.70388031870542,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 4.576721497924867,
+        "calibrated_interval_score": 7.649846999692973,
+        "raw_crps": 1.1575960182254004,
+        "correction": 0.2862084333851583
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.7,
+        "raw_width": 1.7070258881661202,
+        "raw_interval_score": 3.427269978014278,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 1.8613096701265774,
+        "calibrated_interval_score": 3.356397975511294,
+        "raw_crps": 0.4913716674534648,
+        "correction": 0.09091796415541013
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.6666666666666666,
+        "raw_width": 3.025528635079369,
+        "raw_interval_score": 5.8545028865641715,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 3.470369716701461,
+        "calibrated_interval_score": 5.718613083169768,
+        "raw_crps": 0.870927597416146,
+        "correction": 0.23330693261123597
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.675,
+        "raw_width": 3.752011019444883,
+        "raw_interval_score": 7.299208988112482,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 4.386146166569892,
+        "calibrated_interval_score": 7.191801795232937,
+        "raw_crps": 1.0820238050179285,
+        "correction": 0.31842789249505066
+      }
+    },
+    "9": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.6833333333333333,
+        "raw_width": 3.632812224691655,
+        "raw_interval_score": 8.139543934405774,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 4.756697969270967,
+        "calibrated_interval_score": 8.106026328792728,
+        "raw_crps": 1.1015940234458246,
+        "correction": 0.573491473930521
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.75,
+        "raw_width": 1.7448834495202197,
+        "raw_interval_score": 3.1738672166686426,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 2.0297825066385515,
+        "calibrated_interval_score": 3.16999168111081,
+        "raw_crps": 0.44773213924203403,
+        "correction": 0.1615996275537249
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.6583333333333333,
+        "raw_width": 2.9429846778775333,
+        "raw_interval_score": 5.767901757091843,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 3.682465004515448,
+        "calibrated_interval_score": 5.6480564531680635,
+        "raw_crps": 0.8152549135003552,
+        "correction": 0.3775743551818465
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.675,
+        "raw_width": 3.4774319364610897,
+        "raw_interval_score": 7.579034845621497,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 4.582977755141829,
+        "calibrated_interval_score": 7.518410349117475,
+        "raw_crps": 1.0423258757284908,
+        "correction": 0.5611190070450626
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.7,
+        "raw_width": 2.891200841900532,
+        "raw_interval_score": 6.0447210952276675,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 3.72548338689326,
+        "calibrated_interval_score": 6.120827731233476,
+        "raw_crps": 0.8766361347585665,
+        "correction": 0.4197959603289493
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.7666666666666667,
+        "raw_width": 1.451717038119677,
+        "raw_interval_score": 2.5907488411240167,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 1.5140784075800136,
+        "calibrated_interval_score": 2.5766979324319523,
+        "raw_crps": 0.3722379996986511,
+        "correction": 0.03582670202049161
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.6916666666666667,
+        "raw_width": 2.3140094170642755,
+        "raw_interval_score": 4.365354835493207,
+        "calibrated_coverage": 0.7916666666666666,
+        "calibrated_width": 2.65475833265684,
+        "calibrated_interval_score": 4.35916817918216,
+        "raw_crps": 0.6315628245507995,
+        "correction": 0.17506678938542553
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.7,
+        "raw_width": 2.763240670179966,
+        "raw_interval_score": 5.563578609413218,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 3.480821149754241,
+        "calibrated_interval_score": 5.566333228008585,
+        "raw_crps": 0.8097366822806606,
+        "correction": 0.35978077807798664
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.75,
+        "raw_width": 3.4735948313370555,
+        "raw_interval_score": 6.507901195023002,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 4.137848680999488,
+        "calibrated_interval_score": 6.658847425553663,
+        "raw_crps": 0.9173046706093103,
+        "correction": 0.3356453471728719
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.8,
+        "raw_width": 1.6548130500575435,
+        "raw_interval_score": 2.762574428761708,
+        "calibrated_coverage": 0.825,
+        "calibrated_width": 1.7503138301218155,
+        "calibrated_interval_score": 2.7692747731720737,
+        "raw_crps": 0.38934945214908284,
+        "correction": 0.05783605736967166
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.725,
+        "raw_width": 2.7040246410560855,
+        "raw_interval_score": 4.722927202022934,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 3.1364328699298523,
+        "calibrated_interval_score": 4.794711316886514,
+        "raw_crps": 0.6760859402598709,
+        "correction": 0.22225260295081575
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.75,
+        "raw_width": 3.3039728977126313,
+        "raw_interval_score": 5.985769709427833,
+        "calibrated_coverage": 0.8166666666666667,
+        "calibrated_width": 3.921503656891613,
+        "calibrated_interval_score": 6.111434266573214,
+        "raw_crps": 0.8588605919769862,
+        "correction": 0.3098335535258444
+      }
+    },
+    "10": {
+      "conventional_regime.daily_energy": {
+        "raw_coverage": 0.725,
+        "raw_width": 6.08562103658562,
+        "raw_interval_score": 9.296924975374173,
+        "calibrated_coverage": 0.8583333333333333,
+        "calibrated_width": 7.511876721964553,
+        "calibrated_interval_score": 9.259631750862846,
+        "raw_crps": 1.5545224466924623,
+        "correction": 0.7131278426894667
+      },
+      "conventional_regime.shortfall_0.25": {
+        "raw_coverage": 0.8,
+        "raw_width": 1.674111009957294,
+        "raw_interval_score": 2.6990069749204126,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 1.702220420056015,
+        "calibrated_interval_score": 2.709045714447775,
+        "raw_crps": 0.4437228515340982,
+        "correction": 0.017027149560120483
+      },
+      "conventional_regime.shortfall_0.5": {
+        "raw_coverage": 0.7083333333333334,
+        "raw_width": 3.4434195666787417,
+        "raw_interval_score": 5.562389398223689,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 3.983493718857796,
+        "calibrated_interval_score": 5.511856119043406,
+        "raw_crps": 0.9297369396789796,
+        "correction": 0.29034085380419655
+      },
+      "conventional_regime.shortfall_0.75": {
+        "raw_coverage": 0.7166666666666667,
+        "raw_width": 5.118023603912546,
+        "raw_interval_score": 8.080927015865202,
+        "calibrated_coverage": 0.8416666666666667,
+        "calibrated_width": 6.317150317603163,
+        "calibrated_interval_score": 7.91102961445171,
+        "raw_crps": 1.340529930895145,
+        "correction": 0.6044978562937444
+      },
+      "hybrid_regime.daily_energy": {
+        "raw_coverage": 0.7,
+        "raw_width": 4.66738173184859,
+        "raw_interval_score": 8.966120244150428,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 5.856625141963479,
+        "calibrated_interval_score": 8.990197382104553,
+        "raw_crps": 1.3092711965186898,
+        "correction": 0.5960288857669449
+      },
+      "hybrid_regime.shortfall_0.25": {
+        "raw_coverage": 0.7833333333333333,
+        "raw_width": 1.4956758224185749,
+        "raw_interval_score": 2.4835816168888245,
+        "calibrated_coverage": 0.8,
+        "calibrated_width": 1.519857735501825,
+        "calibrated_interval_score": 2.4921569389217613,
+        "raw_crps": 0.3815754310075295,
+        "correction": 0.013253480802641127
+      },
+      "hybrid_regime.shortfall_0.5": {
+        "raw_coverage": 0.7166666666666667,
+        "raw_width": 2.8354339346503705,
+        "raw_interval_score": 5.313175549804391,
+        "calibrated_coverage": 0.7583333333333333,
+        "calibrated_width": 3.2062728276703254,
+        "calibrated_interval_score": 5.291015454584254,
+        "raw_crps": 0.7797112843789833,
+        "correction": 0.19714610809260721
+      },
+      "hybrid_regime.shortfall_0.75": {
+        "raw_coverage": 0.675,
+        "raw_width": 3.898717220703973,
+        "raw_interval_score": 7.98210728877933,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 5.168933184762026,
+        "calibrated_interval_score": 7.723079785328903,
+        "raw_crps": 1.1435675035147512,
+        "correction": 0.644845273444835
+      },
+      "pool_regime.daily_energy": {
+        "raw_coverage": 0.7333333333333333,
+        "raw_width": 5.631278466542742,
+        "raw_interval_score": 8.844265140028192,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 6.354039684754906,
+        "calibrated_interval_score": 8.980131416057986,
+        "raw_crps": 1.3640707352550336,
+        "correction": 0.3613806091060821
+      },
+      "pool_regime.shortfall_0.25": {
+        "raw_coverage": 0.8416666666666667,
+        "raw_width": 1.6379442514954836,
+        "raw_interval_score": 2.5395097431376583,
+        "calibrated_coverage": 0.8416666666666667,
+        "calibrated_width": 1.6379442514954836,
+        "calibrated_interval_score": 2.5395097431376583,
+        "raw_crps": 0.4001766136706596,
+        "correction": 0
+      },
+      "pool_regime.shortfall_0.5": {
+        "raw_coverage": 0.7333333333333333,
+        "raw_width": 3.2584503883386717,
+        "raw_interval_score": 5.249626175200048,
+        "calibrated_coverage": 0.7833333333333333,
+        "calibrated_width": 3.464406678192859,
+        "calibrated_interval_score": 5.250762205029377,
+        "raw_crps": 0.818337589683419,
+        "correction": 0.11090662109857424
+      },
+      "pool_regime.shortfall_0.75": {
+        "raw_coverage": 0.725,
+        "raw_width": 4.700973192114932,
+        "raw_interval_score": 7.683187779470986,
+        "calibrated_coverage": 0.8083333333333333,
+        "calibrated_width": 5.5604710724571715,
+        "calibrated_interval_score": 7.666926369367229,
+        "raw_crps": 1.1848845988092633,
+        "correction": 0.43302582973458337
+      }
+    }
+  },
+  "limitations": [
+    "Earlier data were used to fit the previous benchmark; not independent evidence.",
+    "Rolling calibration uses only scores at least eight calendar days old. Time dependence means no guaranteed nominal coverage.",
+    "Marginal intervals only; scenarios and CRPS are unchanged. No joint risk or financial claim.",
+    "Normalized power and unverified forecast issue times; commercial data rights unresolved."
+  ],
+  "provenance": {
+    "run_id": 49604051189,
+    "job_id": 152754950549,
+    "commit": "1c7eb9175fed334d24c89b35b11ca25ef619f9a1",
+    "verified_on": "2026-12-15"
+  }
+}

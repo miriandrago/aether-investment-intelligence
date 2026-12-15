@@ -6,6 +6,27 @@ import pandas as pd
 import streamlit as st
 
 def render():
+    st.subheader("Interactive 24-hour financial stress lab")
+    st.caption("Recorded real-model output · synthetic weather and price inputs · no live API calls")
+    ip=Path(__file__).resolve().parent/"data/integrated_stress_case.json"
+    if ip.exists():
+        from recorded_stress import reprice
+        case=json.loads(ip.read_text(encoding="utf-8"))
+        st.write("Explore how a fixed delivery contract and signed prices affect cash flow under three generation paths and three commitments.")
+        a,b=st.columns(2)
+        mw=a.number_input("Fixed delivery (MW)",0.,30.,10.,1.,key="recorded_mw")
+        ppa=b.number_input("PPA (EUR/MWh)",-500.,2000.,80.,10.,key="recorded_ppa")
+        da=a.number_input("Day-ahead (EUR/MWh)",-500.,2000.,80.,10.,key="recorded_da")
+        imb=b.number_input("Imbalance (EUR/MWh)",-500.,2000.,200.,10.,key="recorded_imb")
+        rows=pd.DataFrame(reprice(case,mw,ppa,da,imb))
+        st.dataframe(rows.pivot(index="Generation path",columns="Commitment",values="Cash flow (EUR)").round(2),use_container_width=True)
+        with st.expander("Cash-flow components and energy quantities"):
+            st.dataframe(rows.round(2),hide_index=True)
+        st.caption("Constant price assumptions across 24 hours; fixed recorded nominations and generation paths. P10/P50/P90 are simultaneous marginal stress paths, not probabilities of daily outcomes. No recommendation, trading, live forecast, costs or real asset data.")
+        st.markdown("[Real-model integration test]("+case["workflow"]+")")
+    else:
+        st.info("Recorded integration evidence unavailable.")
+    st.divider()
     st.subheader("Predictive wind intelligence")
     st.caption("FORECAST CALIBRATION / CHRONOLOGICAL HOLDOUT")
     st.write("A statistical learning model calibrates published wind generation forecasts and estimates an empirical range of plausible hourly production.")

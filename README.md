@@ -127,7 +127,15 @@ On 2,208 hours in October–December 2025, conditional XGBoost reduced pinball l
 
 This is an experimental conditional inference API, not an operational forecast service. Client-supplied reference times do not prove forecast availability; the model has no asset-level validation. It is disabled without a provisioned model and does not place trades. The public Streamlit application does not serve this endpoint.
 
-`rebap_audit.py` downloads the official October–December 2025 monthly CSV files from [50Hertz](https://www.50hertz.com/Vertragspartner/Bilanzkreiskunden) and records hashes, structure and sample rows for schema verification. Actual price alignment, DST treatment and historical settlement calculations are not yet implemented. The CSV acquisition and the model-export smoke are pending verification.
+`rebap_audit.py` downloads the official October–December 2025 monthly CSV files from [50Hertz](https://www.50hertz.com/Vertragspartner/Bilanzkreiskunden) and records hashes, structure and sample rows for schema verification. Actual price alignment, DST treatment and historical settlement calculations are not yet implemented. The three monthly CSV downloads were verified in run 49555062489 (8,836 price rows). The original export failed because scikit-learn was absent; the workflow now includes it and checks authenticated API inference with the exported model. Results of the corrected run remain pending.
+
+### German quarter-hour settlement (development)
+
+`german_settlement.py` aligns the official 50Hertz reBAP end-of-quarter timestamps with UTC quarter starts using Europe/Berlin, including October's repeated hour and the source's 24:00 convention. It verifies the exact ordered local labels, monthly counts, signed prices, and reconciles SMARD 15-minute observed onshore energy with hourly observations. Day-ahead data uses the DE-LU quarter-hour series. An hourly commitment is divided equally across four quarters; no within-hour forecast is claimed. The fixed conditional XGBoost P20 is compared with the original point forecast and validation-residual P20 without selecting bids using realized prices.
+
+The modeled 0.1% national share is hypothetical. The quarter has already been inspected, so this is a development backtest, not independent validation. The result excludes incomplete UTC days and fees, intraday trades, PPA obligations and market impact. Historical daily cash-flow P05 and lower-tail mean are descriptive, not forward VaR/ES. Perfect generation is a reference, not necessarily a profit upper bound. The model and settlement workflow must pass before reporting any observed-price result.
+
+Reproduce with the optional model dependencies: `python german_settlement.py`. The original public demo and commercial launch plan remain unchanged.
 
 ## Explore the workspace
 

@@ -1,0 +1,59 @@
+{
+  "matched_quarters": 8828,
+  "complete_days": 91,
+  "settled_quarters": 8736,
+  "strategies": {
+    "raw": {
+      "cash_flow_eur": 2652480.1354628005,
+      "daily_cash_flow_p05_eur": 6645.387486374999,
+      "lower_tail_mean_daily_cash_flow_eur": 3041.5276809849997
+    },
+    "calibrated_p20": {
+      "cash_flow_eur": 2666585.8456818755,
+      "daily_cash_flow_p05_eur": 6548.5556748125,
+      "lower_tail_mean_daily_cash_flow_eur": 3230.25154878
+    },
+    "hybrid_p20": {
+      "cash_flow_eur": 2660104.5873932545,
+      "daily_cash_flow_p05_eur": 6587.25609960357,
+      "lower_tail_mean_daily_cash_flow_eur": 3240.311484060059
+    },
+    "perfect_generation_reference": {
+      "cash_flow_eur": 2688102.1005463996,
+      "daily_cash_flow_p05_eur": 6468.29571015,
+      "lower_tail_mean_daily_cash_flow_eur": 3340.972165779999
+    }
+  },
+  "hybrid_minus_calibrated_eur": -6481.258288620971,
+  "status": "historical_price_development_backtest",
+  "period": "October–December 2025; complete matched UTC days only",
+  "national_share": 0.001,
+  "rebap_sources": {
+    "202510": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202510_reBAP.CSV?ver=ifdTguWKcMm_LZAIWByVNg%3D%3D",
+      "sha256": "7cf452123f43c05d586b45078482087732428187af81d010e188899c98182ccd",
+      "quarters": 2980
+    },
+    "202511": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202511_reBAP.CSV?ver=QSdmj7Vxbn1UDReThX_xag%3D%3D",
+      "sha256": "6829ea9d1a7889f039d9bd49bbbd54e2945b3cb37fda9e3de6b91b611cd8a1b9",
+      "quarters": 2880
+    },
+    "202512": {
+      "url": "https://www.50hertz.com/Portals/1/Dokumente/Transparenz/Regelenergie/Bilanzkreisabrechnung/Aktueller_Inhalt/reBAP/202512_reBAP.CSV?ver=GvCgvbf3mTbCE3aA6WHA1Q%3D%3D",
+      "sha256": "cd30d86a76413ec81d587a69e9fa0c587903af20c96a70d2afaa7cae29501913",
+      "quarters": 2976
+    }
+  },
+  "model_training_sha256": "93042a0776d74a1e3e706d32eaa17e2d5023d0aa6de403064d0856fce48bcd94",
+  "limitations": [
+    "Previously inspected quarter; historical-price developmental comparison, not a fresh holdout.",
+    "National generation share is hypothetical, not an actual asset or balancing group. Hourly forecasts allocated evenly to four quarters.",
+    "Actual generation, day-ahead prices and signed reBAP by quarter. No fees, intraday trades, PPAs or market impact.",
+    "Operator forecast issuance vintage and actual availability are unverified; not a deployable bidding claim.",
+    "P20 policies were fixed under earlier hypothetical asymmetric penalties, not chosen using realized prices. Perfect generation is a reference, not a profit upper bound.",
+    "Daily cash flow quantiles and lower-tail means are historical descriptive measures, not calibrated forward VaR/ES."
+  ],
+  "workflow": "https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49557227375",
+  "commit": "371f9fd216e786e6991b8808bc84a3f54958b89a"
+}

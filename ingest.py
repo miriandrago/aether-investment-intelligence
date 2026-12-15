@@ -5,7 +5,7 @@ import json
 import re
 import urllib.request
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 from bs4 import BeautifulSoup
 
 SOURCES=[
@@ -42,14 +42,26 @@ def parse_html(html,prefix,title,url):
     if len(chunks)<20 or len(counters)<5:
         raise ValueError("Unexpected EUR-Lex HTML or incomplete extraction; refuse to publish a partial index")
     return chunks
+TRUSTED_HOSTS={"publications.europa.eu","op.europa.eu","eur-lex.europa.eu","cellar-cdn.europarl.europa.eu","cellar-cdn.publications.europa.eu"}
+
+class SecureRedirect(urllib.request.HTTPRedirectHandler):
+    """CELLAR can advertise HTTP locations; fetch them over HTTPS instead."""
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        target=urlsplit(newurl)
+        if target.hostname not in TRUSTED_HOSTS or target.scheme not in {"http","https"}:
+            raise ValueError("Untrusted CELLAR redirect")
+        secure=urlunsplit(("https",target.netloc,target.path,target.query,target.fragment))
+        return super().redirect_request(req,fp,code,msg,headers,secure)
+
 def main():
+    opener=urllib.request.build_opener(SecureRedirect())
     all_chunks=[]
     for prefix,title,url,celex in SOURCES:
         endpoint="https://publications.europa.eu/resource/celex/"+celex
         req=urllib.request.Request(endpoint,headers={"User-Agent":"Aether portfolio research/2.0","Accept":"application/xhtml+xml","Accept-Language":"eng"})
-        with urllib.request.urlopen(req,timeout=45) as response:
+        with opener.open(req,timeout=45) as response:
             final=urlsplit(response.geturl())
-            if final.scheme!="https" or final.hostname not in {"publications.europa.eu","op.europa.eu","eur-lex.europa.eu","cellar-cdn.europarl.europa.eu","cellar-cdn.publications.europa.eu"}:
+            if final.scheme!="https" or final.hostname not in TRUSTED_HOSTS:
                 raise ValueError(f"Unexpected redirect: {final.scheme}://{final.hostname}")
             if response.status!=200:
                 raise ValueError(f"CELLAR returned HTTP {response.status}")

@@ -39,6 +39,7 @@ else:
     with st.form("research"):
         q=st.text_area("Research question","How could a wind generation shortfall and higher electricity price affect a renewable portfolio, and what human oversight is required for high-risk AI?")
         live=st.checkbox("Retrieve historical SMARD and weather data (internet required)",False)
+        full_text=st.checkbox("Use locally ingested EU regulations (run python ingest.py first)",False)
         a,b=st.columns(2)
         start=a.date_input("Start date UTC",dt.date(2024,12,9))
         end=b.date_input("End date exclusive UTC",dt.date(2024,12,16))
@@ -55,7 +56,7 @@ else:
     if submit:
         try:
             with st.spinner("Planning and gathering evidence…"):
-                r=run(q,live,str(start),str(end),model.strip() or None,dict(hours=hours,base_price=base,stress_price=stress,wind_factor=wf,solar_factor=sf))
+                r=run(q,live,str(start),str(end),model.strip() or None,dict(hours=hours,base_price=base,stress_price=stress,wind_factor=wf,solar_factor=sf),full_text=full_text)
                 Store().save(r)
                 st.session_state["rid"]=r["id"]
         except Exception as exc:
@@ -72,6 +73,12 @@ else:
                 st.caption(claim["locator"])
                 st.write("Source excerpt: "+claim["quote"])
                 st.markdown("[Open source]("+claim["url"]+")")
+        if r.get("llm_draft"):
+            st.subheader("Model-generated research draft")
+            st.warning("Citation identifiers were checked, but semantic accuracy and applicability require human review.")
+            for item in r["llm_draft"]:
+                st.write(item["text"])
+                st.caption("Evidence IDs: "+", ".join(item["citations"]))
         if r["portfolio"]:
             p=r["portfolio"]; a,b,c=st.columns(3)
             a.metric("Baseline gross revenue",f"€{p['baseline_eur']:,.2f}")

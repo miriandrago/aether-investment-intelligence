@@ -41,7 +41,7 @@ class PublicWorkspaceTests(unittest.TestCase):
         next(b for b in app.button if b.label=="Record review").click().run()
         self.assertFalse(app.exception)
         self.assertEqual(app.session_state["workspace"]["review"]["decision"],"approved_for_research")
-        app.selectbox[0].select("Out-of-domain challenge").run()
+        next(x for x in app.selectbox if x.label=="Research scenario").select("Out-of-domain challenge").run()
         next(b for b in app.button if b.label=="Run investigation").click().run()
         self.assertFalse(app.exception)
         self.assertIsNone(app.session_state["workspace"]["review"])

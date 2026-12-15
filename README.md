@@ -11,6 +11,20 @@ Evidence-first investment research: investigate historical energy-market events,
 
 **Independent research prototype.** Not affiliated with Allianz or another financial institution. No trading, investment advice, legal advice, or compliance certification.
 
+## Aether 3.0 — Energy Risk Lab
+
+The original AI research copilot remains available. The new Energy Risk Lab adds a deterministic, seller-perspective cash-flow model with 15-minute intervals for fixed-volume physical PPAs, pay-as-produced PPAs (assuming buyer balancing responsibility), and merchant sales.
+
+The model separates signed day-ahead trades, intraday forecast adjustments and residual imbalance settlement. It validates ordered, consecutive UTC quarter hours and supports negative prices. A counterfactual without intraday adjustment measures the scenario-specific financial effect of acting on a revised forecast. The public demo uses synthetic constant MW profiles and assumed prices; it does not fetch observed reBAP data or forecast actual production. This is not a full German TSO billing implementation or a fair-value PPA model.
+
+- [Official German imbalance price information](https://www.netztransparenz.de/en/Balancing-Capacity/Imbalance-price/Uniform-imbalance-price-reBAP)
+- [Quarter-hour settlement context (TransnetBW)](https://www.transnetbw.de/en/energy-market/balancing-group-management/balancing-group-billing)
+- [PPA structures (Pexapark)](https://pexapark.com/faq/)
+
+Local API: authenticated `POST /energy-risk/settlement` accepts 1–2,976 consecutive quarter-hour intervals, a contract type and an intraday adjustment fraction. Each interval contains UTC timestamp, forecast MWh, updated forecast MWh, actual MWh, contracted MWh and separate PPA/day-ahead/intraday/imbalance prices in EUR/MWh. See FastAPI `/docs`. It returns signed settlement legs, residual shortfall/surplus, interval results and the no-adjustment counterfactual. The API is read-only with respect to reports; it does not place trades or persist data.
+
+The public Energy Risk Lab is separate from the original research report and approval flow. Forecast models, historical reBAP data integration, PPA valuation, curtailment, battery dispatch, commercial validation and private-cloud deployment are future work.
+
 ## Explore the workspace
 
 ```bash

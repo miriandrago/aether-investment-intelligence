@@ -1,87 +1,88 @@
-# Aether | Climate & Energy Investment Intelligence Agent
+# Aether Investment Intelligence
+### Climate, Energy & Regulatory Risk Copilot
 
-**Evidence-first investigation of unusual German electricity prices, with bounded tool use and transparent financial scenarios.**
+Evidence-first investment research: investigate historical energy-market events, retrieve traceable regulatory evidence, explore synthetic renewable-asset revenue scenarios, and record human review before research export.
 
-Aether is an independent research/portfolio prototype. It is not affiliated with any energy company, investment manager or insurer. It is not an investment recommendation or a validated forecasting or causal attribution model.
+**Independent research prototype.** Not affiliated with Allianz or another financial institution. No trading, investment advice, legal advice, or compliance certification.
 
-## Interactive workspace
-
-The Streamlit application contains two modes: a regulator-sourced historical reference case with interactive revenue sensitivity, and a tool-driven investigation of a chosen date window.
+## Explore the workspace
 
 ```bash
 python -m pip install -r requirements.txt
+python -m unittest discover -v
 streamlit run app.py
 ```
 
-No private documents, API keys or paid subscriptions are needed for the reference case. Internet access is required for live historical retrieval. Optional Ollama execution requires a separately running local model.
+Python 3.10+. The reference case, curated evidence retrieval and portfolio scenarios work without external services. Live historical investigation requires internet access. For optional local generative AI, install Ollama, run a model (e.g. `ollama pull llama3.2`), and specify its name in the workspace. No paid model API is required.
 
-[Historical case: 12 December 2024](docs/historical-case.md) · [Agent source](aether.py) · [Tests](test_aether.py) · [CI workflow](.github/workflows/tests.yml)
+## Architecture
 
-The historical reference is independently reported by the German regulator: EUR 936.28/MWh, 1.4 GWh combined wind and solar generation, and 66.8 GWh consumption. These values are not the output of an Aether run.
+```mermaid
+flowchart TD
+ U[Streamlit workspace] --> P[Bounded research planner]
+ A[FastAPI local REST API] --> P
+ P --> E[BM25 evidence retrieval]
+ P --> M[SMARD and weather tools]
+ P --> S[Portfolio scenario calculator]
+ E --> D[Source-linked draft]
+ M --> D
+ S --> D
+ L[Optional local LLM] --> P
+ L --> E
+ D --> H[Human review + SQLite report fingerprint]
+ H --> X[Approved research export]
+```
 
-## Why Aether?
+## What is implemented
 
-A sharp electricity-price movement can have several competing explanations. Instead of asking a language model to guess why a price moved, Aether detects a historical price spike, collects market and meteorological context, checks hypotheses and produces a structured evidence report. A reference wind asset illustrates sensitivity of one-hour gross revenue to the observed price difference. All calculations use Python rather than an LLM.
+- **Evidence retrieval:** BM25 over a small curated, source-linked corpus, with article/section locators, short original excerpts and separately labeled summaries. Optional LLM selects evidence IDs and tool order; ungrounded generated free text is not accepted. This is constrained retrieval-augmented generation, not a full-document semantic RAG system.
+- **Investigation:** historical SMARD hourly prices, generation, demand and forecast comparisons; Open-Meteo contextual historical wind. Explicit opt-in for network calls; missing tools are recorded, never substituted with invented observations. Existing price-event detector remains available through the CLI.
+- **Synthetic portfolio:** three fictional wind/solar assets with editable duration, baseline/stress prices and generation multipliers. Numerical results are calculated in Python, not by a model.
+- **Governance:** local SQLite report storage, SHA-256 fingerprints, tool traces, explicit review decisions and export gate. Reviewer identity is self-reported in the UI; this is not production-grade identity management or tamper-proof logging. EU AI Act/DORA references are informational; classification and current legal applicability require review.
+- **Evaluation:** twelve manually authored development questions (eight target-source questions and four unrelated questions), with target-ID hit, citation precision proxy and abstention metrics. No independent benchmark or real LLM accuracy claims.
+- **Integration:** REST endpoints with token authentication for local API use, Docker configuration, automated tests and GitHub Actions.
 
-## Quick start
+## Source-grounded historical case
 
-Python 3.10+; no Python dependencies or credentials for the core historical investigation. Internet access is needed to fetch public data.
+The German regulator reports a peak of **EUR 936.28/MWh** on 12 December 2024, 17:00–18:00 CET. It reports 66.8 GWh consumption and 1.4 GWh combined wind/solar output in that hour. These are independently published reference facts, **not Aether-generated observations**. See [case notes](docs/historical-case.md) and [SMARD](https://www.smard.de/page/en/topic-article/213922/215704/evaluation-of-last-year).
 
-    python -m unittest -v
-    python aether.py --start 2024-12-09 --end 2024-12-16 --output report.json
+## Data and regulatory evidence
 
-The end date is exclusive; dates are UTC. No user-supplied documents are required. The historical default covers a period of interest in the German electricity market; no result for this period is claimed until the live run is performed. The current version accepts 1–31 day scan windows ending no later than 2025-10-01.
+See [curated corpus](data/evidence.json) for provenance, exact locators and short excerpts. The AI Act entries refer to the original 2024 publication, not an assertion of the current consolidated text. The ECB source concerns supervised banks; DORA and AI Act obligations depend on entity and system scope.
 
-Optional local LLM tool ordering, after installing Ollama and pulling a supported model:
+- [EUR-Lex — AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)
+- [EUR-Lex — DORA](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng)
+- [ECB — climate risk supervisory expectations](https://www.ecb.europa.eu/press/key/date/2023/html/ecb.sp230327~595cc102da.en.html)
+- [SMARD](https://www.smard.de/en), [Open-Meteo historical API](https://open-meteo.com/en/docs/historical-weather-api)
 
-    ollama pull llama3.2
-    python aether.py --model llama3.2 --output report.json
+SMARD chart endpoints are unofficial and may change. Forecast vintage is not verified; retrospective comparisons are not trading backtests. Weather points are contextual, not fleet-weighted. Respect third-party data terms. No private institutional data are included.
 
-The optional LLM selects the order of allowed tools; it cannot execute arbitrary commands or change numerical results. Invalid decisions and unavailable local models fall back to deterministic ordering. All six checks remain mandatory once an event is found. Without a model, the agent is rule-driven, not generative AI.
+## API
 
-## Investigation flow
+Set a strong local token as the environment variable `AETHER_TOKEN`. Start:
+```bash
+uvicorn api:app --host 127.0.0.1 --port 8000
+```
+Open http://127.0.0.1:8000/docs. Supply the `X-Aether-Token` header for report creation, reads, reviews and exports. `GET /health` is public. Use `POST /reports` with a question; optional scenario inputs and live dates. `POST /reports/{id}/review` accepts an explicit decision, reviewer and rationale; `GET /reports/{id}/export` requires approval. This is a single-user local prototype; do not expose it publicly without identity, authorization, network controls, limits and security review.
 
-    SMARD price series
-       -> robust event detector (historical same-UTC-hour median and MAD)
-       -> bounded planner
-       -> wind / solar / demand / forecast / weather / revenue tools
-       -> directional hypothesis checks
-       -> JSON report with evidence, sources, status and tool trace
+## Docker and evaluation
 
-The default detector requires at least 14 historical same-hour values, a robust score of at least 3 and an absolute price increase of at least EUR 40/MWh. A 10% directional comparison threshold is illustrative and has not been calibrated. The highest-scoring event in the requested scan window is investigated. Missing values are not treated as zeros. Generation totals use only common timestamps.
+```bash
+docker build -t aether .
+docker run --rm -p 127.0.0.1:8501:8501 aether
+python evaluate.py
+```
 
-### Financial scenario
+Docker's default command runs Streamlit; local Ollama needs a separate network configuration and is not included. Container data are ephemeral unless a volume is mounted and `AETHER_DB` points to it.
 
-Gross revenue difference = (event price minus baseline median price) × reference MW × assumed capacity factor × one hour.
+## Verification status & limitations
 
-The 10 MW reference capacity and 20%, 50%, 80% capacity factors are illustrative, editable assumptions, not real asset data. They do not measure profit, investment returns, realized losses, balancing costs or hedging exposure.
+Check [GitHub Actions](https://github.com/miriandrago/aether-investment-intelligence/actions) for actual CI outcomes. The previous core passed five local tests on synthetic fixtures. Version 2 adds unit tests and a development evaluation; do not treat the workflow configuration as proof of a passing run. Live API integration, actual local LLM operation, full browser execution and Docker execution require separate validation. No hosted demo or measured commercial performance is claimed.
 
-## Data sources and provenance
+The corpus is deliberately small; keyword matches can be irrelevant. Citation matching proves provenance, not semantic correctness. No full PDF ingestion, vector database, LangGraph integration, independent benchmark, calibrated asset forecasting, causal inference, individual investment recommendation or enterprise compliance. Gross spot revenue excludes hedges, costs, taxes, contracts and balancing. Human approval permits research export only.
 
-- Bundesnetzagentur, SMARD: https://www.smard.de/en — German generation, demand and published forecasts; German/Luxembourg day-ahead price. SMARD data terms must be respected (CC BY 4.0 where applicable).
-- SMARD chart JSON interface, community-maintained endpoint documentation: https://github.com/bundesAPI/smard-api — unofficial interface; subject to changes.
-- Open-Meteo Historical Weather API: https://open-meteo.com/en/docs/historical-weather-api — contextual modeled wind and gusts at three sample locations. Check applicable attribution and service terms.
+## Technical walkthrough
 
-The report records source URLs for successful retrievals. Weather data are not national or wind-farm-weighted observations. Forecast vintage is not verified; the retrospective comparison must not be interpreted as a real-time trading backtest. Data may be revised.
+See [interview and implementation notes](docs/technical-walkthrough.md).
 
-## Verification status
-
-The original prototype passed five local unit/integration tests on synthetic fixtures, including missing-data handling, timestamp intersection, price detection with past-only baselines, adaptive tool ordering and a complete investigation. Network access was unavailable in the development environment, so live API calls, the historical case study and local LLM execution were not validated. No performance, revenue improvement or scientific novelty is claimed.
-
-## Scope and next steps
-
-- The current implementation investigates wind, solar and load associations, plus forecast differences and weather context; imports, power-plant outages and grid constraints are not modeled.
-- No causal inference; a directional check is not proof of the cause.
-- The local LLM is an optional bounded planner, not an unrestricted multi-agent architecture.
-- No continuous monitoring, database, hosted deployment or trading capability in this release. A Streamlit workspace is included but has not been runtime-tested in this environment.
-- Next: validate source schemas and coverage on real data, add import and outage data, evaluate detection thresholds across multiple historical events, record model-selection provenance and compare investigation coverage against a static baseline.
-
-**Skills demonstrated:** Python, public data integration, time-series statistics, bounded tool orchestration, AI governance concepts, transparent scenario analysis and automated testing.
-
-## Continuous integration
-
-The GitHub Actions workflow runs offline tests and Python syntax checks on pushes. A manually triggered historical smoke test retrieves public data and stores the resulting JSON report as a workflow artifact. A successful workflow run must be verified before claiming validation. See [Actions](https://github.com/miriandrago/aether-investment-intelligence/actions).
-
-## License
-
-MIT for the software; third-party data retain their own terms and attribution requirements.
+MIT license for software; source materials retain their respective rights and terms.

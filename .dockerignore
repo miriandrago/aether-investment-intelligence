@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+*.sqlite3
+*.sqlite3-*
+.env
+.streamlit/secrets.toml
+data/fulltext.local.json
+data/fulltext.local.tmp
+report*.json
+*-report.json
+evaluation.json

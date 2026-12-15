@@ -105,7 +105,17 @@ The complete-day sample contains 3,504 training, 1,008 validation and 4,224 test
 
 ### New German temporal holdout (pre-specified)
 
-`confirmatory_weather.py` reuses the original training and validation windows and model-selection rule; it excludes the inspected July–September 2025 period from evaluation and instead tests October–December 2025. The public archive can be revised; the original operator forecast issue times remain unverified. The paired daily penalty difference is evaluated with a seven-day circular block bootstrap (2,000 resamples), conditional on hypothetical prices and exposure; uncertainty does not make the scenario an actual financial backtest. The results are pending. Reproduce with `python confirmatory_weather.py` using the optional quantile model dependencies.
+`confirmatory_weather.py` reuses the original training and validation windows and model-selection rule; it excludes the inspected July–September 2025 period from evaluation and instead tests October–December 2025. The public archive can be revised; the original operator forecast issue times remain unverified. The paired daily penalty difference is evaluated with a seven-day circular block bootstrap (2,000 resamples), conditional on hypothetical prices and exposure; uncertainty does not make the scenario an actual financial backtest. The experiment completed successfully. Reproduce with `python confirmatory_weather.py` using the optional quantile model dependencies.
+
+### German new temporal holdout — observed results
+
+[Successful run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49553068686) · [Recorded result](data/confirmatory_weather_case.json)
+
+On 2,208 hours in October–December 2025, conditional XGBoost reduced pinball loss from 433.77 to 407.64 (6.02%), with median MAE 1,272.06 versus 1,282.50 MWh/hour and P10–P90 coverage 79.76% versus 74.18%. Low-generation recall declined from 86.32% to 77.78%. Simulated P20 penalty fell from €152,732.66 to €148,150.96 (3.00%). The 92-day paired block bootstrap estimated a 95% interval for the penalty difference of −€6,329 to +€15,625. It crosses zero; economic advantage is not statistically conclusive. Published forecast issue vintage is unverified, source revisions are possible, and the penalties are hypothetical rather than actual settlement costs.
+
+### UK interval recalibration and stronger comparator
+
+`heft_calibration.py` adds a separate calibration period (30 January–9 February 2024) and policy-selection period (10–19 February 2024), retaining the original training and February–May evaluation windows. A conformal-inspired expansion calibrates the prediction interval separately from the bidding decision. A monotonic isotonic-regression empirical power curve with residual quantiles is a stronger weather-informed comparator than climatology. Serial dependence and distribution shift prevent guaranteed coverage claims. The test period was already inspected, so this is developmental. [Evaluation run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49554292631). Results pending.
 
 ## Explore the workspace
 

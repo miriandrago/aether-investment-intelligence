@@ -20,7 +20,7 @@ from q3_frozen import ORIGINS as Q3_ORIGINS,NEW_START as Q3_START
 from market_recent import recent_da_rows,da_quantiles,replace_da
 CONTRACTS=(0.,10.,20.)
 PPA=80.
-def run(test,hq,bq,market,da,actual,rebap,origins=Q3_ORIGINS,report_start=Q3_START):
+def run(test,hq,bq,market,da,actual,rebap,origins=Q3_ORIGINS,report_start=Q3_START,recent_rows=None,min_days=85,strong_baseline=False):
     hist=[]
     for ix in full_days(test):
         start=test[ix[0]][0];keys=[start+j*Q for j in range(96)]
@@ -37,11 +37,14 @@ def run(test,hq,bq,market,da,actual,rebap,origins=Q3_ORIGINS,report_start=Q3_STA
         if origin<timestamp(report_start):continue
         tr,te=partition(market,origin,end)
         ml=model_quantiles(tr,te,"xgboost");base=empirical(tr,te,True)
-        recent=recent_da_rows(market,origin)
+        recent=recent_da_rows(market if recent_rows is None else recent_rows,origin)
         updates={m:replace_da(ml,da_quantiles(recent,te,m)) for m in ("direct","residual","seasonal_residual")}
         from market_risk import metrics as market_metrics
         outcomes=np.array([r[2] for r in te])
         price_scores={m:market_metrics(outcomes,p)["day_ahead_eur_mwh"] for m,p in {"old":ml,"conventional":base,**updates}.items()}
+        if strong_baseline:
+            recent_base=replace_da(base,da_quantiles(recent,te,"seasonal_residual"))
+            price_scores["conventional_recent"]=market_metrics(outcomes,recent_base)["day_ahead_eur_mwh"]
         mp={r[0]:i for i,r in enumerate(te)}
         folds.append({"origin":a,"train_quarters":len(tr),"recent_da_train_quarters":len(recent),"test_quarters":len(te),"da_scores":price_scores})
         print("CALIBRATION_FOLD="+json.dumps(folds[-1]),flush=True)
@@ -62,6 +65,7 @@ def run(test,hq,bq,market,da,actual,rebap,origins=Q3_ORIGINS,report_start=Q3_STA
             paths={"hybrid":joint_paths(hq[idx],ml[pi],eligible,tail_extension=True),
                    "conventional":joint_paths(bq[idx],base[pi],conv,tail_extension=True)}
             paths.update({"recent_"+m:joint_paths(hq[idx],v[pi],eligible,tail_extension=True) for m,v in updates.items()})
+            if strong_baseline:paths["conventional_recent"]=joint_paths(bq[idx],recent_base[pi],conv,tail_extension=True)
             rec={"date":iso(start)[:10],"methods":{}}
             for mw in CONTRACTS:
                 observed=contract_distribution(tuple(v[None,:] for v in (d["actual"],*realprices)),bid,mw,PPA,24*mw*PPA)
@@ -78,7 +82,7 @@ def run(test,hq,bq,market,da,actual,rebap,origins=Q3_ORIGINS,report_start=Q3_STA
                     metrics["gross_cash_floor_event"]=event
                     rec["methods"][key]=metrics
             records.append(rec)
-    if len(records)<85:raise ValueError("Insufficient complete evaluation days")
+    if len(records)<min_days:raise ValueError("Insufficient complete evaluation days")
     methods=records[0]["methods"]
     return {"days":len(records),"first_day":records[0]["date"],"last_day":records[-1]["date"],
         "contract_mw":CONTRACTS,"ppa_eur_mwh":PPA,

@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from copilot import run, Store
 from financial_risk import Interval, evaluate
 
-app=FastAPI(title="Aether Investment Intelligence",version="3.0.0",description="Local research prototype. No trading or investment advice.")
+app=FastAPI(title="Aether Investment Intelligence",version="3.2.0",description="Local research prototype. No trading or investment advice.")
 def auth(x_aether_token:str=Header(default="")):
     token=os.environ.get("AETHER_TOKEN")
     if not token or not secrets.compare_digest(token,x_aether_token):
@@ -32,7 +32,7 @@ class Review(BaseModel):
     reviewer:str=Field(min_length=1,max_length=120)
     note:str=Field(min_length=1,max_length=2000)
 @app.get("/health")
-def health(): return {"status":"ok","version":"3.0.0"}
+def health(): return {"status":"ok","version":"3.2.0"}
 @app.post("/reports",dependencies=[Depends(auth)])
 def create(req:Request):
     try:
@@ -74,3 +74,23 @@ def energy_settlement(req:SettlementRequest):
         return evaluate([Interval(**i.model_dump()) for i in req.intervals],req.contract,req.hedge_fraction)
     except ValueError as exc:
         raise HTTPException(400,str(exc))
+
+class WindInferenceRequest(BaseModel):
+    target_utc:str=Field(max_length=40)
+    reference_utc:str=Field(max_length=40)
+    winds_ms:list[float]=Field(min_length=6,max_length=6)
+    operator_mwh:float=Field(ge=0,le=100000)
+@app.post("/energy-risk/predict",dependencies=[Depends(auth)])
+def wind_prediction(req:WindInferenceRequest):
+    from wind_inference import features,predict
+    directory=os.environ.get("AETHER_WIND_MODEL_DIR")
+    try:
+        features(req.target_utc,req.reference_utc,req.winds_ms,req.operator_mwh)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc))
+    if not directory:
+        raise HTTPException(503,"Experimental wind model is not provisioned")
+    try:
+        return predict(directory,req.target_utc,req.reference_utc,req.winds_ms,req.operator_mwh)
+    except Exception:
+        raise HTTPException(503,"Experimental wind model unavailable or invalid")

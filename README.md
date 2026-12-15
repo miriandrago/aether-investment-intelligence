@@ -60,13 +60,30 @@ python weather_risk.py --lead 24 --compare --output weather-risk-24h.json
 
 [Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api) · [Initial CI experiment](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49546590878)
 
-The data join checks UTC timestamps, units, duplicate records and minimum partition coverage; failure is explicit. Archive requests now retry transient HTTP/connection errors, use bounded timeouts, and print each requested location/window. The initial live experiment failed during the TLS handshake, before model training. [Retry](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547271499). The embargo is at least 48 hours and increases with the requested lead. [Synthetic integration smoke (not forecasting evidence)](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547477971). The pilot is experimental until its external-data run is verified. There is no claim of improved accuracy or economic savings. A two-year archive, real-data validation of additional lead times and model comparison, asset-level validation, observed price integration and production inference remain separate future work. Confirm source licensing and provider access before commercial use.
+The data join checks UTC timestamps, units, duplicate records and minimum partition coverage; failure is explicit. Archive requests now retry transient HTTP/connection errors, use bounded timeouts, and print each requested location/window. The initial live experiment failed during the TLS handshake, before model training. [Retry](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547271499). The embargo is at least 48 hours and increases with the requested lead. [Synthetic integration smoke (not forecasting evidence)](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547477971). The initial 24-hour external-data experiment is verified; see the results below. There is no claim of improved accuracy or economic savings. A two-year archive, real-data validation of additional lead times and model comparison, asset-level validation, observed price integration and production inference remain separate future work. Confirm source licensing and provider access before commercial use.
+
+### Verified one-year German weather benchmark
+
+[Successful real-data run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547271499) · [Recorded case](data/weather_risk_case.json)
+
+All three weather locations returned 8,760 hourly records; the matched experiment used 5,040 training hours, 1,416 validation hours and 2,208 test hours. The initial HGB weather-only model was substantially worse than the operator forecast.
+
+| July–September 2025 | Weather-only HGB | Published SMARD | Published + residual calibration |
+|---|---:|---:|---:|
+| MAE (MWh/hour) | 2,392.18 | 1,022.87 | 1,039.83 |
+| Low generation recall | 36.24% | 77.52% | 83.49% |
+| P10–P90 coverage | 68.16% | — | 82.65% |
+| Illustrative penalty (€) | 265,614.38 (P20) | 166,079.60 (point) | 131,618.78 (P20) |
+
+The calibrated operator commitment incurred about 20.75% less assumed penalty than the raw operator point forecast. This is a scenario-specific comparison of decision rules, not demonstrated AI savings or actual settlement. The simple calibration is the relevant baseline for future models. Coverage below nominal 80% also indicates weather-only undercoverage.
+
+The optional `--hybrid` flag learns conditional residual quantiles using the published operator forecast and archived weather inputs; the operator forecast vintage is unverified. It is restricted to 24 hours. Because the July–September test outcomes have already been inspected, the next comparison on these dates is developmental, not a fresh confirmatory holdout. [Hybrid experiment](https://github.com/miriandrago/aether-investment-intelligence/actions). Fresh data and independently verified issue times are required before claiming deployable superiority.
 
 ### Independent asset-level benchmark preparation (Great Britain)
 
 The original German experiment remains separate. The three quantile-model implementations successfully fitted, selected on validation, and evaluated a held-out synthetic dataset in [run 49547477971](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547477971); all 47 unit/integration tests also passed. This only verifies software execution, not predictive accuracy.
 
-As a second data path, `heft_audit.py` downloads and verifies four pinned files from Browell (2025), *Hybrid Energy Forecasting and Trading Competition Data*, [doi:10.5281/zenodo.13950764](https://doi.org/10.5281/zenodo.13950764). The selected subset includes two archived ICON-EU forecast windows for Hornsea 1 and energy-market CSVs. It records file SHA-256, schema, missing values and forecast reference/valid-time coordinates; a checksum mismatch fails the audit. It does not train a model or claim economic performance. Do not combine UK settlement data with German reBAP assumptions. Data and provider licensing must be reviewed before commercial use.
+As a second data path, `heft_audit.py` downloads and verifies four pinned files from Browell (2025), *Hybrid Energy Forecasting and Trading Competition Data*, [doi:10.5281/zenodo.13950764](https://doi.org/10.5281/zenodo.13950764). The selected subset includes two archived ICON-EU forecast windows for Hornsea 1 and energy-market CSVs. It records file SHA-256, schema, missing values and forecast reference/valid-time coordinates; a checksum mismatch fails the audit. The first acquisition reached all four verified downloads but failed on an assumed NetCDF coordinate name. The revised schema audit records time-coordinate candidates and flags unresolved timing rather than assuming names. It does not train a model or claim economic performance. Do not combine UK settlement data with German reBAP assumptions. Data and provider licensing must be reviewed before commercial use.
 
 [Independent data audit](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49547975474). Future benchmark requires validating the forecast availability cutoff, units and time alignment before fitting and evaluating on the separate competition period.
 

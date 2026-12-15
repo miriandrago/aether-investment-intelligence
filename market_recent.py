@@ -44,3 +44,26 @@ def replace_da(original,updated):
         raise ValueError("Invalid DA replacement")
     a[:,0,:]=b
     return a
+
+
+def build_da_rows(da,wind,start,end):
+    """Build DA-only training labels without requiring any reBAP file.
+
+    UTC daily profiles and target DA label match market_risk.build_rows
+    for overlapping valid quarters. No current-day observed wind feature.
+    """
+    from market_risk import market_features
+    if start%DAY or end%DAY or end<=start:raise ValueError("Require whole UTC days")
+    rows=[]
+    for day in range(start,end,DAY):
+        keys2=[day-2*DAY+i*Q for i in range(96)]
+        keys7=[day-7*DAY+i*Q for i in range(96)]
+        if not all(k in da and k in wind for k in keys2+keys7):continue
+        x=market_features(day,[da[k] for k in keys2],[da[k] for k in keys7],
+                          [wind[k] for k in keys2],[wind[k] for k in keys7])
+        for i,t in enumerate(range(day,day+DAY,Q)):
+            if t not in da:continue
+            label=float(da[t])
+            if not np.isfinite(label):raise ValueError("Nonfinite DA label")
+            rows.append((t,x[i],[label]))
+    return rows

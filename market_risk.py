@@ -16,6 +16,23 @@ LEVELS=np.array([.1,.5,.9])
 TARGETS=("day_ahead_eur_mwh","surplus_spread_eur_mwh","shortfall_spread_eur_mwh")
 MONTH_STARTS=("2026-01-01","2026-02-01","2026-03-01","2026-04-01")
 
+def market_features(day_start,d2_da,d7_da,d2_wind,d7_wind):
+    """96 quarter-hour features from complete D-2 and D-7 profiles only."""
+    if day_start%DAY:raise ValueError("Require UTC midnight")
+    arrays=[np.asarray(v,dtype=float) for v in (d2_da,d7_da,d2_wind,d7_wind)]
+    if any(v.shape!=(96,) or not np.isfinite(v).all() for v in arrays):
+        raise ValueError("Require four finite 96-quarter profiles")
+    p2,p7,w2,w7=arrays
+    if np.any(w2<0) or np.any(w7<0):raise ValueError("Negative historical generation")
+    dt=datetime.fromtimestamp(day_start/1000,timezone.utc)
+    out=[]
+    for slot in range(96):
+        out.append([math.sin(2*math.pi*slot/96),math.cos(2*math.pi*slot/96),
+           math.sin(2*math.pi*dt.weekday()/7),math.cos(2*math.pi*dt.weekday()/7),
+           float(dt.weekday()>=5),float(p2[slot]),float(p7[slot]),float(w2[slot]),float(w7[slot]),
+           float(p2.mean()),float(p2.std()),float(w2.mean()),float(w2.std())])
+    return out
+
 def build_rows(da,wind,rebap,start,end):
     """Features: calendar + observed DA/wind histories ending before cutoff."""
     rows=[]

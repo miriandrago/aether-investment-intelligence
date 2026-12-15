@@ -80,6 +80,8 @@ def evaluate(test,bq,hq,actual,da,rebap,report_start=None,available=None):
                 counts[key][NAMES[choice]]=counts[key].get(NAMES[choice],0)+1
                 row[key+"_adaptive"]=float(cash(y,bid[choice],p,over,under))
                 row[key+"_fixed_p20"]=float(cash(y,bid[2],p,over,under))
+                row[key+"_fixed_p10"]=float(cash(y,bid[1],p,over,under))
+                row[key+"_fixed_p50"]=float(cash(y,bid[3],p,over,under))
             result.append(row)
         history.append({"start":start,"da":p,"over":over,"under":under,
             "conventional_error":y-np.repeat(bq[ix,2]*SHARE/4,4),

@@ -1,0 +1,195 @@
+"""Aether 2: bounded evidence retrieval, scenario modelling and review workflow."""
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+import re
+import sqlite3
+import uuid
+from collections import Counter
+from pathlib import Path
+
+from aether import SMARD, investigate, timestamp, get_json
+
+ROOT = Path(__file__).resolve().parent
+DB = os.environ.get("AETHER_DB", str(ROOT / "aether.sqlite3"))
+CORPUS = json.loads((ROOT / "data/evidence.json").read_text(encoding="utf-8"))
+STOP = set("a an the of to in on is are does do what which how for and or with about from can should my our me please explain tell provide".split())
+TOOLS = ("evidence", "portfolio", "market")
+ASSETS = [
+    {"name": "North Sea Wind (synthetic)", "type": "wind", "mw": 40, "capacity_factor": .42},
+    {"name": "Onshore Wind (synthetic)", "type": "wind", "mw": 25, "capacity_factor": .30},
+    {"name": "Bavarian Solar (synthetic)", "type": "solar", "mw": 20, "capacity_factor": .16},
+]
+
+def tokens(s):
+    return [w for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP]
+
+def retrieve(question, k=3):
+    # Small curated corpus, lexical BM25. No embedding claims.
+    docs = [Counter(tokens(" ".join(x[t] for t in ("title","summary","tags","locator")))) for x in CORPUS]
+    q = set(tokens(question))
+    avg = sum(sum(d.values()) for d in docs)/len(docs)
+    scores = []
+    for d, item in zip(docs, CORPUS):
+        score = 0.
+        for w in q:
+            n = sum(w in other for other in docs)
+            if not d[w]:
+                continue
+            idf = math.log(1+(len(docs)-n+.5)/(n+.5))
+            score += idf*d[w]*2.2/(d[w]+1.2*(.25+.75*sum(d.values())/avg))
+        scores.append((score,item))
+    return [{**item,"score":round(score,4)} for score,item in sorted(scores,key=lambda x:(-x[0],x[1]["id"]))[:k] if score >= 1.2]
+
+def portfolio(hours=24, base_price=80., stress_price=120., wind_factor=.5, solar_factor=.8):
+    vals=(hours,base_price,stress_price,wind_factor,solar_factor)
+    if not all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) for v in vals):
+        raise ValueError("All scenario inputs must be finite numbers")
+    if not 0<hours<=8760 or not 0<=wind_factor<=1 or not 0<=solar_factor<=1:
+        raise ValueError("Hours must be in (0,8760]; generation multipliers must be 0–1")
+    rows=[]
+    for a in ASSETS:
+        baseline=a["mw"]*a["capacity_factor"]*hours
+        stressed=baseline*(wind_factor if a["type"]=="wind" else solar_factor)
+        rows.append({**a,"baseline_mwh":round(baseline,4),"stress_mwh":round(stressed,4),
+                     "baseline_eur":round(baseline*base_price,2),"stress_eur":round(stressed*stress_price,2),
+                     "delta_eur":round(stressed*stress_price-baseline*base_price,2)})
+    return {"status":"synthetic_scenario","inputs":dict(zip(("hours","base_price","stress_price","wind_factor","solar_factor"),vals)),
+            "assets":rows,"baseline_eur":round(sum(r["baseline_eur"] for r in rows),2),
+            "stress_eur":round(sum(r["stress_eur"] for r in rows),2),
+            "delta_eur":round(sum(r["delta_eur"] for r in rows),2),
+            "limitation":"Illustrative gross spot revenue, not profit, market valuation, expected return or observed asset output. Fixed assumptions; no hedges, costs, contracts or probabilities."}
+
+def ask_model(model, prompt):
+    body=json.dumps({"model":model,"prompt":prompt,"stream":False,"format":"json","options":{"temperature":0}}).encode()
+    return json.loads(get_json("http://127.0.0.1:11434/api/generate",body)["response"])
+
+def plan(question, live, model=None, model_fn=ask_model):
+    q=set(tokens(question))
+    selected=["evidence"]
+    if q & {"portfolio","revenue","stress","scenario","asset","investment","wind","solar","generation","price"}:
+        selected.append("portfolio")
+    if live:
+        selected.append("market")
+    mode="deterministic"
+    if model:
+        try:
+            # Model can choose order, not bypass mandatory evidence or opt-in boundaries.
+            result=model_fn(model,"Return JSON {tools:[...]}. Order exactly these tools once: "+json.dumps(selected)+". Research question: "+question)
+            ordered=result["tools"]
+            if isinstance(ordered,list) and len(ordered)==len(selected) and set(ordered)==set(selected):
+                selected=ordered
+                mode="llm_ordered"
+            else:
+                mode="llm_invalid_fallback"
+        except Exception:
+            mode="llm_unavailable_fallback"
+    return selected,mode
+
+def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, scenario=None, model_fn=ask_model, market_fn=None):
+    if not isinstance(question,str) or not question.strip() or len(question)>2000:
+        raise ValueError("Research question must have 1–2000 characters")
+    order,mode=plan(question,live,model,model_fn)
+    report={"id":str(uuid.uuid4()),"created_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
+            "question":question,"planner":mode,"model_requested":model,"trace":[],"evidence":[],"claims":[],
+            "portfolio":None,"market":None,"status":"pending_review","generation":"extractive",
+            "limitations":["Curated, small historical evidence corpus; not comprehensive or current legal advice.",
+                           "No automated recommendations, trades or external publication. Human review is a demo control.",
+                           "Financial scenarios use synthetic assets and assumptions, not forecasts."]}
+    for tool in order:
+        try:
+            if tool=="evidence":
+                report["evidence"]=retrieve(question)
+                status="ok" if report["evidence"] else "insufficient_evidence"
+            elif tool=="portfolio":
+                report["portfolio"]=portfolio(**(scenario or {}))
+                status="synthetic_scenario"
+            else:
+                t0,t1=timestamp(start),timestamp(end)
+                if not 0<t1-t0<=31*86400000 or t1>timestamp("2025-10-01"):
+                    raise ValueError("Select 1–31 historical days ending by 2025-10-01")
+                report["market"]=(market_fn(t0,t1) if market_fn else investigate(SMARD(t0-35*86400000,t1),t0,model=None))
+                status=report["market"]["status"]
+        except Exception as exc:
+            status="unavailable"
+            report["trace"].append({"tool":tool,"status":status,"error":str(exc)[:240]})
+            continue
+        report["trace"].append({"tool":tool,"status":status})
+    evidence=report["evidence"]
+    if evidence:
+        # Optional GenAI selects and orders supported evidence only; generated free text is not trusted.
+        selected=[e["id"] for e in evidence]
+        if model:
+            try:
+                res=model_fn(model,"Select evidence IDs relevant to the question. Return JSON {ids:[...]}; empty array if insufficient. No new text. Question: "+question+" Evidence: "+json.dumps(evidence))
+                ids=res["ids"]
+                if not isinstance(ids,list) or len(ids)!=len(set(ids)) or not set(ids)<=set(selected):
+                    raise ValueError("Invalid evidence IDs")
+                selected=ids
+                report["generation"]="llm_evidence_selection"
+            except Exception:
+                report["generation"]="llm_fallback_extractive"
+        for eid in selected:
+            e=next(x for x in evidence if x["id"]==eid)
+            report["claims"].append({"text":e["summary"],"citation":eid,"quote":e["quote"],"url":e["url"],"locator":e["locator"]})
+    report["answer_status"]="evidence_found" if report["claims"] else "insufficient_evidence"
+    report["answer"]=("Retrieved source-grounded statements; relevance and legal applicability require human review." if report["claims"] else "I don't know from the available evidence. No supported answer is available in this corpus.")
+    report["governance"]={
+        "intended_use":"Research support only; no individual credit or insurance decisions and no automated trades.",
+        "classification":"not_assessed; legal review required",
+        "source_trace":"available" if report["claims"] else "no_supported_claims",
+        "human_review":"pending", "ai_literacy":"operator training required before institutional use",
+        "compliance":"not_certified", "legal_basis":["AI-4","AI-13","AI-14","DORA-5"]}
+    return report
+
+def canonical(obj):
+    return json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
+
+def digest(obj):
+    return hashlib.sha256(canonical(obj).encode()).hexdigest()
+
+class Store:
+    def __init__(self,path=DB):
+        self.path=str(path)
+        with self.connect() as c:
+            c.execute("CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, payload TEXT NOT NULL, hash TEXT NOT NULL)")
+            c.execute("CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, decision TEXT NOT NULL, reviewer TEXT NOT NULL, note TEXT NOT NULL, time TEXT NOT NULL, report_hash TEXT NOT NULL)")
+    def connect(self):
+        return sqlite3.connect(self.path,timeout=10)
+    def save(self,report):
+        h=digest(report)
+        with self.connect() as c:
+            c.execute("INSERT INTO reports VALUES (?,?,?)",(report["id"],canonical(report),h))
+        return h
+    def read(self,id):
+        with self.connect() as c:
+            r=c.execute("SELECT payload,hash FROM reports WHERE id=?",(id,)).fetchone()
+            review=c.execute("SELECT decision,reviewer,note,time,report_hash FROM reviews WHERE id=?",(id,)).fetchone()
+        if not r:
+            raise KeyError(id)
+        payload=json.loads(r[0])
+        if digest(payload)!=r[1]:
+            raise ValueError("Report integrity check failed")
+        if review and review[4]!=r[1]:
+            raise ValueError("Review hash mismatch")
+        return {"report":payload,"report_hash":r[1],"review":dict(zip(("decision","reviewer","note","time","report_hash"),review)) if review else None}
+    def review(self,id,decision,reviewer,note):
+        if decision not in ("approved_for_research","rejected") or not reviewer.strip() or not note.strip():
+            raise ValueError("Explicit decision, reviewer and note required")
+        if len(reviewer)>120 or len(note)>2000:
+            raise ValueError("Review input too long")
+        current=self.read(id)
+        if current["review"]:
+            raise ValueError("Already reviewed; create a new report for changes")
+        if decision=="approved_for_research" and current["report"]["answer_status"]!="evidence_found":
+            raise ValueError("Insufficient-evidence report cannot be approved")
+        with self.connect() as c:
+            c.execute("INSERT INTO reviews VALUES (?,?,?,?,?,?)",(id,decision,reviewer.strip(),note.strip(),dt.datetime.now(dt.timezone.utc).isoformat(),current["report_hash"]))
+        return self.read(id)
+    def export(self,id):
+        result=self.read(id)
+        if not result["review"] or result["review"]["decision"]!="approved_for_research":
+            raise ValueError("Human approval required for research export")
+        return result

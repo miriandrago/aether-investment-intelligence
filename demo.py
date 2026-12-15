@@ -7,6 +7,7 @@ import streamlit as st
 from public_workspace import SCENARIOS, DEFAULT, research, review, sensitivity, export
 from hosted_model import RequestBudget, authorize, synthesize
 from energy_risk_ui import render as render_energy_risk
+from predictive_ui import render as render_predictive
 
 @st.cache_resource
 def shared_budget():
@@ -63,7 +64,7 @@ if st.session_state.signature!=(choice,tuple(assumptions.items())):
     st.warning("Configuration changed. Run a new investigation to apply these assumptions.")
 st.subheader(active)
 st.write(r["question"])
-tabs=st.tabs(["Overview","Evidence & agent trace","Human review","AI validation","Energy risk lab"])
+tabs=st.tabs(["Overview","Evidence & agent trace","Human review","AI validation","Energy risk lab","Predictive intelligence"])
 with tabs[0]:
     if active==DEFAULT:
         st.markdown("#### Historical market context")
@@ -215,5 +216,7 @@ with tabs[3]:
     st.write("**Full local version:** optional Qwen/Ollama generation, BGE hybrid retrieval, full legal ingestion and historical live market tools. The public default uses curated evidence and scenario tools without external inference. Optional controlled cloud synthesis requires owner configuration.")
 with tabs[4]:
     render_energy_risk()
+with tabs[5]:
+    render_predictive()
 st.divider()
 st.caption("Independent research prototype · Synthetic asset scenarios · No investment advice, legal advice, or compliance certification.")

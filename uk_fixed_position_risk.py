@@ -45,7 +45,7 @@ def conditional_mean(ratio,values,target,min_count=100):
         out[tb==k]=v[abs(b-k)<=radius].mean()
     return out
 
-def evaluate(df, coherent=False):
+def evaluate(df, coherent=False, projection=False):
     from sklearn.ensemble import HistGradientBoostingClassifier,HistGradientBoostingRegressor
     from sklearn.linear_model import LogisticRegression,Ridge
     from sklearn.pipeline import make_pipeline
@@ -56,7 +56,7 @@ def evaluate(df, coherent=False):
     if tuple(x.date.nunique() for x in (train,cal,test))!=(8,6,13):raise ValueError("Require all 27 fresh Friday dates")
     X=train[FEATURES];C=cal[FEATURES];T=test[FEATURES]
     cap=test.capacity.to_numpy(); days=test.date.to_numpy()
-    out={}
+    out={};direct={}
     opts=dict(max_iter=100,max_leaf_nodes=12,min_samples_leaf=40,l2_regularization=1.,early_stopping=False,random_state=42)
     for threshold in THRESHOLDS:
         e,s=targets(train.actual,train.capacity,threshold)
@@ -88,6 +88,7 @@ def evaluate(df, coherent=False):
                 pp=np.clip(pp,1e-5,1-1e-5)
                 brier=(pp-te)**2; mse=(vv-ts)**2
                 key=name+"_"+mode
+                if projection and mode=="adjusted":direct.setdefault(key,[]).append((pp.copy(),vv.copy()))
                 losses[key]=(brier,mse)
                 scores[key]={"brier":float(brier.mean()),"log_loss":float(np.mean(-te*np.log(pp)-(1-te)*np.log1p(-pp))),
                              "event_rate":float(te.mean()),"mean_probability":float(pp.mean()),
@@ -105,12 +106,17 @@ def evaluate(df, coherent=False):
     if coherent:
         from coherent_exposure import evaluate_coherent
         result["coherent"]=evaluate_coherent(train,cal,test)
+    if projection:
+        from risk_moment_reconciliation import evaluate_projection
+        result["projection"]=evaluate_projection(train,test,direct,THRESHOLDS)
     return result
 
 def main():
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument("--coherent",action="store_true")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--coherent",action="store_true")
+    mode.add_argument("--projection",action="store_true")
     args=parser.parse_args()
     slots=schedule();df,audit=acquire_pilot(slots)
     r={"status":"fresh_date_retrospective_fixed_position_risk","scheduled_slots":len(slots),"joined_rows":len(df),"audit":audit,
@@ -121,9 +127,9 @@ def main():
     try:
         if len(audit)!=len(slots) or any(x.get("joined",0)==0 for x in audit):raise ValueError("Incomplete Friday schedule")
         r["input_sha256"]=hashlib.sha256(df.to_csv(index=False).encode()).hexdigest()
-        r["evaluation"]=evaluate(df,coherent=args.coherent)
+        r["evaluation"]=evaluate(df,coherent=args.coherent,projection=args.projection)
     except Exception as exc:r["evaluation_error"]=str(exc)
-    Path("uk-coherent-exposure.json" if args.coherent else "uk-fixed-position-risk.json").write_text(json.dumps(r,indent=2,allow_nan=False))
-    print(("UK_COHERENT=" if args.coherent else "UK_FIXED_RISK=")+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
+    Path("uk-risk-projection.json" if args.projection else "uk-coherent-exposure.json" if args.coherent else "uk-fixed-position-risk.json").write_text(json.dumps(r,indent=2,allow_nan=False))
+    print(("UK_RISK_PROJECTION=" if args.projection else "UK_COHERENT=" if args.coherent else "UK_FIXED_RISK=")+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
     if "evaluation_error" in r:raise SystemExit("Fixed-position risk benchmark blocked")
 if __name__=="__main__":main()

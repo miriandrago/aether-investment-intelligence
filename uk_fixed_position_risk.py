@@ -45,7 +45,7 @@ def conditional_mean(ratio,values,target,min_count=100):
         out[tb==k]=v[abs(b-k)<=radius].mean()
     return out
 
-def evaluate(df, coherent=False, projection=False, portfolio=False):
+def evaluate(df, coherent=False, projection=False, portfolio=False, mixture=False):
     from sklearn.ensemble import HistGradientBoostingClassifier,HistGradientBoostingRegressor
     from sklearn.linear_model import LogisticRegression,Ridge
     from sklearn.pipeline import make_pipeline
@@ -109,9 +109,9 @@ def evaluate(df, coherent=False, projection=False, portfolio=False):
     if projection:
         from risk_moment_reconciliation import evaluate_projection
         result["projection"]=evaluate_projection(train,test,direct,THRESHOLDS)
-    if portfolio:
+    if portfolio or mixture:
         from uk_portfolio_dependence import evaluate_portfolio
-        result["portfolio"]=evaluate_portfolio(train,cal,test)
+        result["portfolio"]=evaluate_portfolio(train,cal,test,mixture=mixture)
     return result
 
 def main():
@@ -121,6 +121,7 @@ def main():
     mode.add_argument("--coherent",action="store_true")
     mode.add_argument("--projection",action="store_true")
     mode.add_argument("--portfolio",action="store_true")
+    mode.add_argument("--mixture",action="store_true")
     args=parser.parse_args()
     slots=schedule();df,audit=acquire_pilot(slots)
     r={"status":"fresh_date_retrospective_fixed_position_risk","scheduled_slots":len(slots),"joined_rows":len(df),"audit":audit,
@@ -131,9 +132,9 @@ def main():
     try:
         if len(audit)!=len(slots) or any(x.get("joined",0)==0 for x in audit):raise ValueError("Incomplete Friday schedule")
         r["input_sha256"]=hashlib.sha256(df.to_csv(index=False).encode()).hexdigest()
-        r["evaluation"]=evaluate(df,coherent=args.coherent,projection=args.projection,portfolio=args.portfolio)
+        r["evaluation"]=evaluate(df,coherent=args.coherent,projection=args.projection,portfolio=args.portfolio,mixture=args.mixture)
     except Exception as exc:r["evaluation_error"]=str(exc)
-    Path("uk-portfolio-dependence.json" if args.portfolio else "uk-risk-projection.json" if args.projection else "uk-coherent-exposure.json" if args.coherent else "uk-fixed-position-risk.json").write_text(json.dumps(r,indent=2,allow_nan=False))
-    print(("UK_PORTFOLIO=" if args.portfolio else "UK_RISK_PROJECTION=" if args.projection else "UK_COHERENT=" if args.coherent else "UK_FIXED_RISK=")+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
+    Path("uk-portfolio-mixture.json" if args.mixture else "uk-portfolio-dependence.json" if args.portfolio else "uk-risk-projection.json" if args.projection else "uk-coherent-exposure.json" if args.coherent else "uk-fixed-position-risk.json").write_text(json.dumps(r,indent=2,allow_nan=False))
+    print(("UK_PORTFOLIO_MIXTURE=" if args.mixture else "UK_PORTFOLIO=" if args.portfolio else "UK_RISK_PROJECTION=" if args.projection else "UK_COHERENT=" if args.coherent else "UK_FIXED_RISK=")+json.dumps(r,separators=(",",":"),allow_nan=False),flush=True)
     if "evaluation_error" in r:raise SystemExit("Fixed-position risk benchmark blocked")
 if __name__=="__main__":main()

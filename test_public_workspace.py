@@ -11,7 +11,15 @@ class PublicWorkspaceTests(unittest.TestCase):
         self.assertEqual(r["portfolio"]["inputs"],ASSUMPTIONS)
         self.assertTrue(r["claims"])
         self.assertIsNone(saved["review"])
-        self.assertEqual(len(sensitivity(ASSUMPTIONS)),35)
+        rows=sensitivity(ASSUMPTIONS)
+        self.assertEqual(len(rows),555)
+        chosen=[x for x in rows if x["Selected curve"] and x["Price (EUR/MWh)"]==ASSUMPTIONS["stress_price"]]
+        self.assertEqual(len(chosen),1)
+        self.assertEqual(chosen[0]["Revenue difference (EUR)"],r["portfolio"]["delta_eur"])
+        self.assertEqual(min(x["Price (EUR/MWh)"] for x in rows),-50)
+        self.assertEqual(max(x["Price (EUR/MWh)"] for x in rows),500)
+        off_grid=sensitivity({**ASSUMPTIONS,"wind_factor":.37,"stress_price":123})
+        self.assertEqual(len([x for x in off_grid if x["Selected curve"] and x["Price (EUR/MWh)"]==123]),1)
     def test_review_and_rejection(self):
         saved=research(DEFAULT,ASSUMPTIONS)
         with self.assertRaises(ValueError): export(saved)

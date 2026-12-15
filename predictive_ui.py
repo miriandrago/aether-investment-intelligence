@@ -45,3 +45,34 @@ def render():
         for item in case["limitations"]: st.write("• "+item)
         st.caption("Input SHA-256: "+case["input_sha256"])
         st.markdown("[Reproduce in GitHub Actions]("+case["workflow"]+") · [SMARD](https://www.smard.de/en)")
+
+    st.divider()
+    st.subheader("Weather-to-financial risk · 24-hour pilot")
+    wp=Path(__file__).resolve().parent/"data/weather_risk_case.json"
+    if not wp.exists():
+        st.info("Weather benchmark not yet recorded.")
+        return
+    w=json.loads(wp.read_text(encoding="utf-8"))
+    st.caption("Recorded public-data experiment · ICON-EU archived winds at three German proxy locations · SMARD national onshore generation.")
+    a,b,c=st.columns(3)
+    a.metric("Held-out hours",f"{w['counts']['test']:,}")
+    b.metric("Weather-only MAE",f"{w['weather_ml']['mae_mwh']:,.0f} MWh")
+    c.metric("Published forecast MAE",f"{w['operator_raw']['mae_mwh']:,.0f} MWh")
+    st.warning("Weather-only ML did not outperform the published operator forecast. The benchmark is a research result, not an improved operational forecast.")
+    labels={"weather_ml":"Weather-only ML","operator_raw":"Published forecast","operator_calibrated":"Published + residual calibration"}
+    table=pd.DataFrame([{"Model":label,"MAE (MWh)":round(w[k]["mae_mwh"],2),
+        "Low generation recall":f"{w[k]['low_generation_recall']:.1%}",
+        "P10–P90 coverage":f"{w[k]['coverage_p10_p90']:.1%}" if "coverage_p10_p90" in w[k] else "Not applicable"} for k,label in labels.items()])
+    st.dataframe(table,hide_index=True,use_container_width=True)
+    st.markdown("#### Illustrative cost of forecast deviations")
+    ec=w["economic_scenario"]
+    a,b,c=st.columns(3)
+    a.metric("Weather-only P20",f"€{ec['weather_p20_cost_eur']:,.0f}")
+    b.metric("Published point forecast",f"€{ec['operator_raw_cost_eur']:,.0f}")
+    c.metric("Published + calibrated P20",f"€{ec['operator_p20_cost_eur']:,.0f}")
+    st.caption("Assumed penalties: €120/MWh shortfall, €30/MWh surplus, hypothetical 0.1% national exposure. No actual reBAP or realized savings. The comparison also differs by commitment quantile.")
+    with st.expander("Weather benchmark method and evidence"):
+        st.write("Training: October 2024–April 2025; validation: May–June 2025; test: July–September 2025, with 48-hour embargoes.")
+        for item in w["limitations"]: st.write("• "+item)
+        st.markdown("[Verified public-data experiment]("+w["workflow"]+")")
+        st.caption("Input SHA-256: "+w["input_sha256"])

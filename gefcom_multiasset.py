@@ -39,14 +39,29 @@ def task15_tables(path):
         if len(nested)!=1 or nested[0].file_size>MAX_BYTES:raise ValueError("Expected one bounded official wind archive")
         with zipfile.ZipFile(io.BytesIO(outer.read(nested[0]))) as z:
             tables=[]
-            for item in z.infolist():
-                if not re.search(r"(?:^|/)Task\s*15/",item.filename,re.I) or not item.filename.lower().endswith(".csv"):continue
+            # Print paths and sizes only, not the observations. Support
+            # an additional nested Task 15 ZIP when present in the archive.
+            inventory=[{"name":v.filename,"bytes":v.file_size} for v in z.infolist() if re.search(r"15|Train_W_Zone",v.filename,re.I)]
+            print("GEFCOM_INVENTORY="+json.dumps(inventory[:100]),flush=True)
+            tasks=[v for v in z.infolist() if re.fullmatch(r"(?:.*/)?Task[ _-]*15(?:[_ -][^/]*)?\.zip",v.filename,re.I)]
+            if len(tasks)>1:raise ValueError("Ambiguous Task 15 archive")
+            if tasks:
+                if tasks[0].file_size>MAX_BYTES:raise ValueError("Oversized Task 15 ZIP")
+                inner=zipfile.ZipFile(io.BytesIO(z.read(tasks[0])))
+                candidates=[(inner,v) for v in inner.infolist()]
+            else:
+                candidates=[(z,v) for v in z.infolist() if re.search(r"(?:^|/)Task[ _-]*15(?:[_ -][^/]*)?/",v.filename,re.I)]
+            print("GEFCOM_TASK15_MEMBERS="+json.dumps([v.filename for _,v in candidates][:100]),flush=True)
+            for archive,item in candidates:
+                if not item.filename.lower().endswith(".csv"):continue
                 if item.file_size>100*1024*1024:raise ValueError("Oversized task CSV")
-                with z.open(item) as stream:
+                with archive.open(item) as stream:
                     header=pd.read_csv(stream,nrows=0).columns
+                print("GEFCOM_HEADER="+json.dumps({"file":item.filename,"columns":list(header)}),flush=True)
                 if set(COLS)<=set(header):
-                    with z.open(item) as stream:df=pd.read_csv(stream,usecols=COLS)
+                    with archive.open(item) as stream:df=pd.read_csv(stream,usecols=COLS)
                     if df.TARGETVAR.notna().any():tables.append((item.filename,df))
+            if tasks:inner.close()
             if not tables:raise ValueError("No labeled Task 15 wind tables with expected schema")
     # Duplicates from overlapping identical labeled tables can be removed.
     print("GEFCOM_TABLES="+json.dumps([{"file":n,"rows":len(d)} for n,d in tables]),flush=True)

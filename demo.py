@@ -83,9 +83,24 @@ with tabs[0]:
         chart["Scenario"]=chart["Scenario"].map({"baseline_eur":"Baseline","stress_eur":"Stress"})
         st.altair_chart(alt.Chart(chart).mark_bar(cornerRadiusEnd=3).encode(x=alt.X("Gross revenue (EUR):Q"),y=alt.Y("name:N",title=None),yOffset="Scenario:N",color=alt.Color("Scenario:N",scale=alt.Scale(domain=["Baseline","Stress"],range=["#7896b8","#27c0ae"])),tooltip=["name","Scenario",alt.Tooltip("Gross revenue (EUR):Q",format=",.2f")]).properties(height=210),use_container_width=True)
         st.markdown("#### Price and wind sensitivity")
-        st.caption("Illustrative difference in gross revenue versus baseline. All other assumptions held constant; no probabilities assigned.")
+        st.caption("How the portfolio's gross revenue changes with electricity price and retained wind output. Other assumptions are fixed.")
         sens=pd.DataFrame(sensitivity(p["inputs"]))
-        st.altair_chart(alt.Chart(sens).mark_rect().encode(x=alt.X("Price (EUR/MWh):O"),y=alt.Y("Wind output retained (%):O",sort="descending"),color=alt.Color("Revenue difference (EUR):Q",scale=alt.Scale(scheme="redblue",domainMid=0)),tooltip=[alt.Tooltip("Price (EUR/MWh):O"),alt.Tooltip("Wind output retained (%):O"),alt.Tooltip("Revenue difference (EUR):Q",format=",.2f")]).properties(height=220),use_container_width=True)
+        current=sens[sens["Selected curve"]]
+        alternatives=sens[~sens["Selected curve"]]
+        point=current[current["Price (EUR/MWh)"]==p["inputs"]["stress_price"]]
+        x=alt.X("Price (EUR/MWh):Q",title="Electricity price · EUR/MWh",scale=alt.Scale(domain=[-50,500]),axis=alt.Axis(grid=False,tickCount=7,labelPadding=8))
+        y=alt.Y("Revenue difference (EUR):Q",title="Gross revenue difference · EUR",axis=alt.Axis(format="~s",grid=True,tickCount=5,labelPadding=8))
+        hover=alt.selection_point(name="price_hover",nearest=True,on="pointerover",fields=["Price (EUR/MWh)"],empty=False,clear="pointerout")
+        guides=alt.Chart(alternatives).mark_line(strokeWidth=1.4,opacity=.60,strokeDash=[4,4]).encode(x=x,y=y,color=alt.Color("Wind scenario:N",title="Other wind scenarios",scale=alt.Scale(range=["#657c98","#8ba2bd","#a5b9cd","#59728b","#c5d0dc"])),detail="Wind scenario:N",order="Price (EUR/MWh):Q")
+        focus=alt.Chart(current).mark_line(color="#62d3c6",strokeWidth=3.2,strokeCap="round").encode(x=x,y=y,order="Price (EUR/MWh):Q")
+        zero=alt.Chart(pd.DataFrame({"zero":[0]})).mark_rule(color="#8b9bad",strokeDash=[3,4],opacity=.7).encode(y="zero:Q")
+        marker=alt.Chart(point).mark_point(filled=True,size=140,color="#62d3c6",stroke="#0e1726",strokeWidth=2).encode(x=x,y=y,tooltip=[alt.Tooltip("Price (EUR/MWh):Q",format=",.0f"),alt.Tooltip("Wind output retained (%):Q",format=".0f"),alt.Tooltip("Revenue difference (EUR):Q",format=",.2f")])
+        guide=alt.Chart(point).mark_rule(color="#62d3c6",opacity=.35,strokeDash=[3,5]).encode(x=x)
+        hover_points=alt.Chart(current).mark_point(opacity=0).encode(x=x,y=y,tooltip=[alt.Tooltip("Price (EUR/MWh):Q",format=",.0f"),alt.Tooltip("Wind output retained (%):Q",format=".0f"),alt.Tooltip("Revenue difference (EUR):Q",format=",.2f")]).add_params(hover)
+        hover_rule=alt.Chart(current).mark_rule(color="#a7bbcf",opacity=.45).encode(x=x).transform_filter(hover)
+        plot=alt.layer(zero,guides,guide,focus,marker,hover_points,hover_rule).properties(height=290).configure_view(stroke=None).configure_axis(gridColor="#30415a",gridOpacity=.3,domain=False,tickSize=0,labelFontSize=11,titleFontSize=12,titlePadding=14).configure_legend(orient="bottom",titleFontSize=11,labelFontSize=11,symbolType="stroke")
+        st.altair_chart(plot,use_container_width=True)
+        st.caption(f"Teal line: selected wind output ({p['inputs']['wind_factor']:.0%}). Dot: current scenario at EUR {p['inputs']['stress_price']:,.0f}/MWh. The dashed horizontal line marks unchanged gross revenue. No probabilities assigned.")
         with st.expander("Asset assumptions and detailed calculations"):
             st.dataframe(frame,hide_index=True,use_container_width=True)
             st.json(p["inputs"])

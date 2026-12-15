@@ -26,16 +26,29 @@ ASSETS = [
 def tokens(s):
     return [w for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP]
 
-def retrieve(question, k=3):
-    # Small curated corpus, lexical BM25. No embedding claims.
-    docs = [Counter(tokens(" ".join(x[t] for t in ("title","summary","tags","locator")))) for x in CORPUS]
+def evidence_corpus(full_text=False):
+    if not full_text:
+        return CORPUS
+    local=ROOT/"data/fulltext.local.json"
+    if not local.exists():
+        raise ValueError("Run python ingest.py to create the optional official full-text index")
+    extra=json.loads(local.read_text(encoding="utf-8"))
+    if not isinstance(extra,list) or not extra:
+        raise ValueError("Full-text index is empty or invalid")
+    return CORPUS+extra
+
+def retrieve(question, k=3, full_text=False):
+    # Lexical BM25. No embedding claims.
+    corpus=evidence_corpus(full_text)
+    docs = [Counter(tokens(" ".join(x[t] for t in ("title","summary","tags","locator")))) for x in corpus]
     q = set(tokens(question))
     avg = sum(sum(d.values()) for d in docs)/len(docs)
+    counts={w:sum(w in other for other in docs) for w in q}
     scores = []
-    for d, item in zip(docs, CORPUS):
+    for d, item in zip(docs, corpus):
         score = 0.
         for w in q:
-            n = sum(w in other for other in docs)
+            n = counts[w]
             if not d[w]:
                 continue
             idf = math.log(1+(len(docs)-n+.5)/(n+.5))
@@ -88,20 +101,20 @@ def plan(question, live, model=None, model_fn=ask_model):
             mode="llm_unavailable_fallback"
     return selected,mode
 
-def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, scenario=None, model_fn=ask_model, market_fn=None):
+def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, scenario=None, model_fn=ask_model, market_fn=None, full_text=False):
     if not isinstance(question,str) or not question.strip() or len(question)>2000:
         raise ValueError("Research question must have 1–2000 characters")
     order,mode=plan(question,live,model,model_fn)
     report={"id":str(uuid.uuid4()),"created_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
             "question":question,"planner":mode,"model_requested":model,"trace":[],"evidence":[],"claims":[],
-            "portfolio":None,"market":None,"status":"pending_review","generation":"extractive",
+            "portfolio":None,"market":None,"status":"pending_review","generation":"extractive","corpus_mode":"curated_plus_local" if full_text else "curated","llm_draft":[],
             "limitations":["Curated, small historical evidence corpus; not comprehensive or current legal advice.",
                            "No automated recommendations, trades or external publication. Human review is a demo control.",
                            "Financial scenarios use synthetic assets and assumptions, not forecasts."]}
     for tool in order:
         try:
             if tool=="evidence":
-                report["evidence"]=retrieve(question)
+                report["evidence"]=retrieve(question,full_text=full_text)
                 status="ok" if report["evidence"] else "insufficient_evidence"
             elif tool=="portfolio":
                 report["portfolio"]=portfolio(**(scenario or {}))
@@ -134,6 +147,20 @@ def run(question, live=False, start="2024-12-09", end="2024-12-16", model=None, 
         for eid in selected:
             e=next(x for x in evidence if x["id"]==eid)
             report["claims"].append({"text":e["summary"],"citation":eid,"quote":e["quote"],"url":e["url"],"locator":e["locator"]})
+    if model and report["claims"]:
+        try:
+            ids={c["citation"] for c in report["claims"]}
+            result=model_fn(model,"Draft a short research synthesis using ONLY the supplied statements and excerpts, without investment or legal recommendations. Return JSON {statements:[{text:string,citations:[id]}]}. If unsupported, return empty statements. Question: "+question+" Evidence: "+json.dumps(report["claims"]))
+            statements=result["statements"]
+            if not isinstance(statements,list) or len(statements)>5:
+                raise ValueError("Invalid synthesis")
+            for item in statements:
+                if not isinstance(item["text"],str) or not 0<len(item["text"])<=800 or not isinstance(item["citations"],list) or not item["citations"] or not set(item["citations"])<=ids:
+                    raise ValueError("Unsupported citation ID or invalid statement")
+            report["llm_draft"]=statements
+            report["llm_draft_status"]="citation_ids_checked_semantic_review_required"
+        except Exception:
+            report["llm_draft_status"]="unavailable_or_invalid"
     report["answer_status"]="evidence_found" if report["claims"] else "insufficient_evidence"
     report["answer"]=("Retrieved source-grounded statements; relevance and legal applicability require human review." if report["claims"] else "I don't know from the available evidence. No supported answer is available in this corpus.")
     report["governance"]={

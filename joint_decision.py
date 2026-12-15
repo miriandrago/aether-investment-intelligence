@@ -60,7 +60,7 @@ def optimize(paths,operator,q,reference):
     return chosen,gated,{"objective_eur":s,"scenario_mean_gain_eur":float(total.mean()),"scenario_lower_tail_gain_eur":lower_tail(total,ALPHA),
         "changed_hours":int(np.sum(np.any(chosen.reshape(24,4)!=ref.reshape(24,4),axis=1))),"gate_pass":bool(lower_tail(total,ALPHA)>=0)}
 
-def run(test,hq,bq,market,da,actual,rebap):
+def run(test,hq,bq,market,da,actual,rebap,origins=ORIGINS,report_start=NEW_START):
     hist=[]
     for ix in full_days(test):
         start=test[ix[0]][0];keys=[start+j*Q for j in range(96)]
@@ -72,9 +72,9 @@ def run(test,hq,bq,market,da,actual,rebap):
         hist.append({"start":start,"indices":ix,"error":y.sum(axis=1)-hq[ix,2],
             "conventional_error":y.sum(axis=1)-bq[ix,2],"fractions":frac,"prices":p,"actual":y.ravel()*SHARE})
     records=[];folds=[]
-    for a,b in zip(ORIGINS,ORIGINS[1:]):
+    for a,b in zip(origins,origins[1:]):
         origin,end=timestamp(a),timestamp(b)
-        if origin<timestamp(NEW_START):continue
+        if origin<timestamp(report_start):continue
         tr,te=partition(market,origin,end)
         ml=model_quantiles(tr,te,"xgboost");base=empirical(tr,te,True)
         mp={r[0]:i for i,r in enumerate(te)}
@@ -99,14 +99,16 @@ def run(test,hq,bq,market,da,actual,rebap):
             rec={"date":iso(start)[:10],"raw":real,
                  "conventional_fixed_p10":float(cash(d["actual"],ref,*realprices)),
                  "hybrid_fixed_p10":float(cash(d["actual"],candidates(op,hq[idx])[1],*realprices))}
+            from financial_calibration import score
+            rec["forecast_scores"]={m:score(cash(v[0],bid,*v[1:]),real) for m,v in paths.items()}
             for m,q in (("hybrid",hq[idx]),("conventional",bq[idx])):
                 chosen,gated,diag=optimize(paths[m],op,q,ref)
                 rec[m+"_optimized"]=float(cash(d["actual"],chosen,*realprices))
                 rec[m+"_gated"]=float(cash(d["actual"],gated,*realprices))
                 rec[m+"_diagnostic"]=diag
             records.append(rec)
-    if len(records)<85:raise ValueError("Insufficient complete Q2 days")
-    methods=[k for k in records[0] if k!="date" and not k.endswith("_diagnostic")]
+    if len(records)<85:raise ValueError("Insufficient complete evaluation days")
+    methods=[k for k in records[0] if k not in ("date","forecast_scores") and not k.endswith("_diagnostic")]
     base=np.array([r["conventional_fixed_p10"] for r in records])
     summary={}
     for k in methods:

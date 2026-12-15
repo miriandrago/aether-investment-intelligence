@@ -169,6 +169,14 @@ The parser validated all 8,836 local-month reBAP records, including autumn A/B l
 
 `confirmatory_policy.py` extends the same frozen model, five nomination candidates, 28-day history and 75/25 objective to January–March 2026. Q4 2025 data provides history, not evaluation observations. A more conservative price-availability rule allows historic days only 45 days after their final local delivery month's end, before the nominal prior-day decision time. The earlier 48-hour proxy is insufficient to establish publication of final monthly reBAP. This stricter rule is an explicit protocol change, not a verified point-in-time archive; actual revisions and operator forecast vintage remain unknown. Official Q1 CSV links were identified on the [50Hertz balancing-group customer page](https://www.50hertz.com/Vertragspartner/Bilanzkreiskunden); the CI job must verify file contents, DST, coverage and results. No parameters are selected on Q1 outcomes, and no new-period results are claimed until the run completes.
 
+### Adaptive policy development result (Q4 2025)
+
+[Verified run](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49559534022) · [Recorded metrics](data/financial_policy_case.json).
+
+On 61 common complete days, the adaptive XGBoost policy improved its own fixed P20 simulation by €4,698.38, but fell €3,138.57 below the adaptive conventional comparator. The conventional adaptive policy produced €1,910,194.93 versus €1,907,056.36 for adaptive XGBoost. Both adaptive policies selected P10 on most days (57 and 58 of 61 respectively). Historical lower-tail cash flow was €9,087.47 for the original point forecast, €8,827.15 for conventional adaptive, and €8,990.73 for hybrid adaptive; neither adaptive policy exceeded the original forecast on that metric. These results are simulated cash flows, not actual earnings or a validated business advantage. The earlier 48-hour price-availability assumption is unverified.
+
+The first Q1 2026 holdout run stopped at the March spring clock change: the source uses 02:00 as the end label of the interval spanning the jump to 03:00. The parser now accepts that alternate endpoint only at the actual offset transition, retaining UTC sequencing and exact month counts. A regression test rejects a nonexistent 02:15 label. No Q1 financial result exists yet.
+
 ## Explore the workspace
 
 ```bash

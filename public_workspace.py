@@ -30,10 +30,14 @@ def review(saved, decision, checks):
     return {**saved,"review":{"decision":decision,"reviewer":"Anonymous demo reviewer","note":"Session-only demonstration; source relevance, scenario assumptions and limitations reviewed." if decision=="approved_for_research" else "Rejected in demonstration; not approved for export.","time":dt.datetime.now(dt.timezone.utc).isoformat(),"report_hash":saved["report_hash"]}}
 def sensitivity(assumptions):
     rows=[]
-    for wind in (.0,.25,.5,.75,1.0):
-        for price in (0,50,100,150,200,250,300):
+    current_wind=assumptions["wind_factor"]
+    current_price=assumptions["stress_price"]
+    winds=sorted({0.,.25,.5,.75,1.,current_wind})
+    prices=sorted(set(range(-50,501,5))|{current_price})
+    for wind in winds:
+        for price in prices:
             p=portfolio(**{**assumptions,"wind_factor":wind,"stress_price":price})
-            rows.append({"Wind output retained (%)":round(wind*100),"Price (EUR/MWh)":price,"Revenue difference (EUR)":p["delta_eur"]})
+            rows.append({"Wind output retained (%)":round(wind*100,6),"Price (EUR/MWh)":price,"Revenue difference (EUR)":p["delta_eur"],"Wind scenario":f"{wind:.0%} retained","Selected curve":wind==current_wind})
     return rows
 def export(saved):
     return approved_brief(saved)

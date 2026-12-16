@@ -19,6 +19,7 @@ PERIODS=(13,37)
 RUN="SF"
 PRODUCT="fourteen_day"
 DEADLINE_DAYS=60
+FIRST_OUTCOME_DAY=35
 WINDOW_HOURS=2
 
 def seal(payload,field):
@@ -50,7 +51,8 @@ def register(*,registered_at,manifest,units,dates):
         "model_frozen_at":frozen.isoformat(),"artifact_sha256":artifact,"model_hashes":method_hashes(artifact),
         "product":PRODUCT,"resource_id":LIVE[PRODUCT],"units":sorted(units),"dates":sorted(dates),
         "periods":list(PERIODS),"levels":list(LEVELS),"capture_window_hours":WINDOW_HOURS,
-        "observation_run":RUN,"observation_deadline_days":DEADLINE_DAYS,
+        "observation_run":RUN,"observation_first_day":FIRST_OUTCOME_DAY,"observation_deadline_days":DEADLINE_DAYS,
+        "selection_policy":"first_complete_slot_snapshot_no_replacement",
         "primary_metric":"normalized_expected_deficit_mse","secondary_metric":"brier","weighting":"equal_date"},
         "plan_sha256")
 
@@ -91,7 +93,8 @@ def capture_outcomes(plan,rows,*,date,period,received_at):
     verify_plan(plan);verify_slot(plan,date,period)
     end=start_time(date,period)+dt.timedelta(minutes=30)
     received=utc(received_at)
-    if received>end+dt.timedelta(days=DEADLINE_DAYS):raise ValueError("Outcome after deadline")
+    if not end+dt.timedelta(days=FIRST_OUTCOME_DAY)<=received<=end+dt.timedelta(days=DEADLINE_DAYS):
+        raise ValueError("Outcome outside registered window")
     selected,diag=select_observations(rows,date=date,period=period,run=RUN,units=plan["units"],
                                       received_at=received_at,allow_naive_utc=True)
     out=[]
@@ -114,7 +117,7 @@ def score(plan,bundle,outcome):
         raise ValueError("Mismatched observation")
     end=utc(c["target_start"])+dt.timedelta(minutes=30)
     published=utc(v["source_publish_time"]);received=utc(v["received_at"])
-    if utc(v["target_end"])!=end or not end<=published<=received<=end+dt.timedelta(days=DEADLINE_DAYS):
+    if utc(v["target_end"])!=end or not end<=published<=received<=end+dt.timedelta(days=DEADLINE_DAYS) or received<end+dt.timedelta(days=FIRST_OUTCOME_DAY):
         raise ValueError("Invalid outcome chronology")
     sha(v["source_sha256"])
     actual=finite(v["actual_mwh"]);capacity=finite(c["capacity_mw"])*.5

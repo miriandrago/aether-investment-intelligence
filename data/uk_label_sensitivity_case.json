@@ -1,0 +1,158 @@
+{
+  "status": "deterministic_label_sensitivity_bound",
+  "input_sha256": "dafd01a2f1a599bb52e16ac0649833cc27235795e04f750fc08184ca7eb447ee",
+  "levels": {
+    "0.25": {
+      "empirical_direct": {
+        "full": {
+          "equal_date_gain": 0.0007545553115881683,
+          "prediction_difference_rmse_upper": 0.1590728383821454,
+          "strict_positive_gain_if_revision_rmse_below": 0.002371728949022327
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-10-14",
+          "equal_date_gain": 0.0007275934554633461,
+          "prediction_difference_rmse_upper": 0.16035512551687092,
+          "strict_positive_gain_if_revision_rmse_below": 0.002268694103534583
+        }
+      },
+      "linear_direct": {
+        "full": {
+          "equal_date_gain": 0.0026827228783695683,
+          "prediction_difference_rmse_upper": 0.1695504492229925,
+          "strict_positive_gain_if_revision_rmse_below": 0.007911282130669129
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-09-23",
+          "equal_date_gain": 0.002588137948603416,
+          "prediction_difference_rmse_upper": 0.17081940522951844,
+          "strict_positive_gain_if_revision_rmse_below": 0.007575655544303971
+        }
+      }
+    },
+    "0.375": {
+      "empirical_direct": {
+        "full": {
+          "equal_date_gain": 0.0014318980235059954,
+          "prediction_difference_rmse_upper": 0.22788888442988928,
+          "strict_positive_gain_if_revision_rmse_below": 0.003141658328549419
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-08-05",
+          "equal_date_gain": 0.0013252721655974966,
+          "prediction_difference_rmse_upper": 0.22346968193637015,
+          "strict_positive_gain_if_revision_rmse_below": 0.0029652169236425753
+        }
+      },
+      "linear_direct": {
+        "full": {
+          "equal_date_gain": 0.0039572057676816735,
+          "prediction_difference_rmse_upper": 0.2377512832833193,
+          "strict_positive_gain_if_revision_rmse_below": 0.008322154381320456
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-09-23",
+          "equal_date_gain": 0.00384613698085026,
+          "prediction_difference_rmse_upper": 0.23989887664150694,
+          "strict_positive_gain_if_revision_rmse_below": 0.008016162965610167
+        }
+      }
+    },
+    "0.5": {
+      "empirical_direct": {
+        "full": {
+          "equal_date_gain": 0.002226818907873144,
+          "prediction_difference_rmse_upper": 0.2892105311023909,
+          "strict_positive_gain_if_revision_rmse_below": 0.003849823343889179
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-08-05",
+          "equal_date_gain": 0.0020353648015982093,
+          "prediction_difference_rmse_upper": 0.2827676416066751,
+          "strict_positive_gain_if_revision_rmse_below": 0.0035990058657938066
+        }
+      },
+      "linear_direct": {
+        "full": {
+          "equal_date_gain": 0.0046109758638746825,
+          "prediction_difference_rmse_upper": 0.2966714739062179,
+          "strict_positive_gain_if_revision_rmse_below": 0.007771181710130105
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-09-11",
+          "equal_date_gain": 0.004310963360021281,
+          "prediction_difference_rmse_upper": 0.2928119657451407,
+          "strict_positive_gain_if_revision_rmse_below": 0.007361316927487658
+        }
+      }
+    },
+    "0.625": {
+      "empirical_direct": {
+        "full": {
+          "equal_date_gain": 0.0029934299488593203,
+          "prediction_difference_rmse_upper": 0.3424751264870455,
+          "strict_positive_gain_if_revision_rmse_below": 0.004370288113423838
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-08-05",
+          "equal_date_gain": 0.0026893456119733215,
+          "prediction_difference_rmse_upper": 0.33391590500698337,
+          "strict_positive_gain_if_revision_rmse_below": 0.0040269804038191555
+        }
+      },
+      "linear_direct": {
+        "full": {
+          "equal_date_gain": 0.0046567773617781335,
+          "prediction_difference_rmse_upper": 0.3469110498431965,
+          "strict_positive_gain_if_revision_rmse_below": 0.006711774335068014
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-09-11",
+          "equal_date_gain": 0.0042418482211424545,
+          "prediction_difference_rmse_upper": 0.3414956673619809,
+          "strict_positive_gain_if_revision_rmse_below": 0.006210691125176343
+        }
+      }
+    },
+    "0.75": {
+      "empirical_direct": {
+        "full": {
+          "equal_date_gain": 0.003638720860541075,
+          "prediction_difference_rmse_upper": 0.3867945963506465,
+          "strict_positive_gain_if_revision_rmse_below": 0.0047036862651028515
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-08-05",
+          "equal_date_gain": 0.0032299264803373052,
+          "prediction_difference_rmse_upper": 0.37597526545497123,
+          "strict_positive_gain_if_revision_rmse_below": 0.004295397566152046
+        }
+      },
+      "linear_direct": {
+        "full": {
+          "equal_date_gain": 0.00430262686785868,
+          "prediction_difference_rmse_upper": 0.3883140737940299,
+          "strict_positive_gain_if_revision_rmse_below": 0.005540137685224469
+        },
+        "worst_leave_one_date_out": {
+          "removed_date": "2025-09-11",
+          "equal_date_gain": 0.00379802542625494,
+          "prediction_difference_rmse_upper": 0.3817903992272091,
+          "strict_positive_gain_if_revision_rmse_below": 0.004973966650212542
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Sufficient bound only; exceeding it does not imply loss of advantage.",
+    "Perturbation is RMSE of normalized deficit with equal-date weights, separately on each retained subset; not a bound on individual records.",
+    "Fixed forecasts, cohort, capacities and dates. No retraining, sample shift, probability or financial guarantee.",
+    "Uses previously inspected retrospective scores, not independent statistical significance or an estimate of actual SF/RF revisions.",
+    "Normalized generation revision RMSE upper bounds deficit revision RMSE by the 1-Lipschitz positive-part map."
+  ],
+  "provenance": {
+    "source": "data/uk_sdk_lead_ablation_case.json",
+    "implementation": "317ecd89c6f87d3c731d8303c8aad6bcbd61aefe",
+    "calculation": "independently calculated from archived daily losses"
+  }
+}

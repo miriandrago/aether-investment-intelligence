@@ -8,13 +8,15 @@ on:
       - 'prospective_risk_models.py'
       - 'lead_independent_risk.py'
       - 'private_lead_artifact.py'
-      - 'test_lead_independent_risk.py'
-      - 'test_private_lead_artifact.py'
-      - 'test_local_receipt_pilot.py'
+      - 'tests/test_lead_independent_risk.py'
+      - 'tests/test_private_lead_artifact.py'
+      - 'tests/test_local_receipt_pilot.py'
       - '.github/workflows/local-pilot.yml'
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/tests:${{ github.workspace }}/research'
 jobs:
   local-pilot:
     runs-on: ubuntu-latest

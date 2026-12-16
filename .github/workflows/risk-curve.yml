@@ -4,11 +4,13 @@ on:
     paths:
       - '.github/workflows/risk-curve.yml'
       - 'contract_risk_sdk.py'
-      - 'test_contract_risk_sdk.py'
+      - 'tests/test_contract_risk_sdk.py'
       - 'risk_moment_reconciliation.py'
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/tests:${{ github.workspace }}/research'
 jobs:
   risk-curve:
     runs-on: ubuntu-latest

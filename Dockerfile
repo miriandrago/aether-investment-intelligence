@@ -3,6 +3,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-RUN python -m unittest discover -v
+RUN PYTHONPATH=/app:/app/tests:/app/research python -m unittest discover -s tests -v
 EXPOSE 8501
 CMD ["streamlit","run","app.py","--server.address=0.0.0.0","--server.port=8501"]

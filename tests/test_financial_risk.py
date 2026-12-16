@@ -53,7 +53,7 @@ class FinancialRiskTests(unittest.TestCase):
             self.assertEqual(r.status_code,200,r.text)
             self.assertAlmostEqual(r.json()["totals"]["net_settlement_eur"],302.5)
     def test_public_risk_lab(self):
-        app=AppTest.from_file("demo.py",default_timeout=30).run()
+        app=AppTest.from_file("../demo.py",default_timeout=30).run()
         self.assertFalse(app.exception)
         self.assertTrue(any(m.label=="Net settlement cash flow" for m in app.metric))
         next(r for r in app.radio if r.label=="Contract to investigate").set_value("pay_as_produced").run()

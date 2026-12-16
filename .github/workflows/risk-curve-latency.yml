@@ -3,10 +3,12 @@ on:
   push:
     paths:
       - '.github/workflows/risk-curve-latency.yml'
-      - 'uk_risk_curve_latency.py'
+      - 'research/uk_risk_curve_latency.py'
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/tests:${{ github.workspace }}/research'
 jobs:
   risk-curve-latency:
     runs-on: ubuntu-latest
@@ -20,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
-      - run: python uk_risk_curve_latency.py
+      - run: python research/uk_risk_curve_latency.py
       - uses: actions/upload-artifact@v5
         with:
           name: uk-risk-curve-latency

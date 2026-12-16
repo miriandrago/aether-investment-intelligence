@@ -34,7 +34,7 @@ class PublicWorkspaceTests(unittest.TestCase):
         self.assertEqual(saved["report"]["answer_status"],"insufficient_evidence")
         with self.assertRaises(ValueError): review(saved,"approved_for_research",[True]*3)
     def test_public_render_and_review(self):
-        app=AppTest.from_file("demo.py",default_timeout=30).run()
+        app=AppTest.from_file("../demo.py",default_timeout=30).run()
         self.assertFalse(app.exception)
         self.assertTrue(any(m.label=="Baseline gross revenue" for m in app.metric))
         for check in app.checkbox: check.check()

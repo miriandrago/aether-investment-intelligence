@@ -55,6 +55,28 @@ class LocalPilotTests(unittest.TestCase):
             self.assertEqual(result["status"],"complete")
             self.assertEqual(result["paired_unit_slots"],2)
             self.assertFalse(result["production_authorized"])
+    def test_health_deadlines_and_corruption(self):
+        p=fixture.plan();key=b"k"*32
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for kind in ("predictions","outcomes"):(root/kind).mkdir()
+            runner.put(root/"plan.json",p,key)
+            def check(at):
+                return runner.health(root,key,at=dt.datetime.fromisoformat(at))
+            self.assertEqual(check("2027-01-04T09:59:00+00:00")["slots"]["predictions"]["pending"],2)
+            self.assertEqual(check("2027-01-04T11:00:00+00:00")["slots"]["predictions"]["open"],2)
+            self.assertEqual(check("2027-01-04T11:59:30+00:00")["slots"]["predictions"]["closing"],2)
+            self.assertEqual(check("2027-01-04T12:00:00+00:00")["slots"]["predictions"]["missed"],2)
+            path=runner.slot_path(root,"predictions","2027-01-05",13)
+            runner.put(path,{"bundles":[fixture.bundle(p,13)]},key)
+            r=check("2027-01-04T12:01:00+00:00")
+            self.assertEqual(r["status"],"blocked")
+            self.assertEqual(r["slots"]["predictions"]["saved"],1)
+            self.assertEqual(r["slots"]["predictions"]["missed"],1)
+            self.assertFalse(r["scores_computed"])
+            path.write_text("invalid")
+            self.assertEqual(check("2027-01-04T12:01:00+00:00")["slots"]["predictions"]["invalid"],1)
+            self.assertEqual(check("2027-02-02T06:30:00+00:00")["slots"]["outcomes"]["open"],1)
     def test_wrong_model_blocked(self):
         p=fixture.plan();model=FakeModel(p);model.manifest["artifact_sha256"]="b"*64
         with tempfile.TemporaryDirectory() as d:

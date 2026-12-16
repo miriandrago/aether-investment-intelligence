@@ -4,6 +4,12 @@ on:
     paths:
       - 'local_receipt_pilot.py'
       - 'receipt_pilot_panel.py'
+      - 'contract_risk_sdk.py'
+      - 'prospective_risk_models.py'
+      - 'lead_independent_risk.py'
+      - 'private_lead_artifact.py'
+      - 'test_lead_independent_risk.py'
+      - 'test_private_lead_artifact.py'
       - 'test_local_receipt_pilot.py'
       - '.github/workflows/local-pilot.yml'
   workflow_dispatch:

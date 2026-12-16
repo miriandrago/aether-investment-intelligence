@@ -18,6 +18,12 @@ class VintageGateTests(unittest.TestCase):
     def test_conflicting_revision(self):
         with self.assertRaises(ValueError):
             available_observations([self.row("2026-11-20T12:00:00Z",1),self.row("2026-11-20T12:00:00Z",2)],"2026-11-21T00:00:00Z")
+    def test_older_conflict_order_independent(self):
+        rows=[self.row("2026-11-19T12:00:00Z",1),self.row("2026-11-19T12:00:00Z",2),self.row("2026-11-20T12:00:00Z",3)]
+        from itertools import permutations
+        for order in permutations(rows):
+            with self.assertRaises(ValueError):
+                available_observations(order,"2026-11-21T00:00:00Z")
     def test_invalid_and_duplicate(self):
         r=self.row("2026-11-20T12:00:00Z")
         chosen,diag=available_observations([r,r,self.row("2026-11-14T12:00:00Z"),self.row("2026-11-20T12:00:00Z",float("nan"))],"2026-11-21T00:00:00Z")

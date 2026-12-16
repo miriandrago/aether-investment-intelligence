@@ -99,12 +99,17 @@ def score_case(plan,bundle,observation):
 def evaluate_panel(plan,bundles,observations):
     verify_plan(plan)
     expected={tuple(c) for c in plan["cases"]}
-    by_case={}
+    by_case={};inputs_by_target={}
     for b in bundles:
         check(b,"case_sha256")
         key=tuple(b["case"])
         if key not in expected or key in by_case or b["plan_sha256"]!=plan["plan_sha256"]:
             raise ValueError("Unexpected or duplicate prediction case")
+        p=b["predictions"]["sdk"]
+        identity=(b["forecast_source_sha256"],p["issued_at"],p["captured_at"],p["forecast_mw"],p["capacity_mw"])
+        if key[:2] in inputs_by_target and inputs_by_target[key[:2]]!=identity:
+            raise ValueError("All commitment levels require the same captured forecast")
+        inputs_by_target[key[:2]]=identity
         by_case[key]=b
     by_target={}
     planned_targets={(u,t) for u,t,q in expected}

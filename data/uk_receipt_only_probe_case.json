@@ -1,0 +1,86 @@
+{
+  "status": "receipt_only_feasibility",
+  "started_at": "2026-12-16T02:50:49.285214+00:00",
+  "samples": [
+    {
+      "date": "2026-12-17",
+      "period": 13,
+      "product": "day_ahead",
+      "source_rows": 0,
+      "distinct_units": 0,
+      "eligible_units": 0
+    },
+    {
+      "date": "2026-12-17",
+      "period": 13,
+      "product": "fourteen_day",
+      "source_rows": 233,
+      "distinct_units": 233,
+      "eligible_units": 231,
+      "invalid_record": 2
+    },
+    {
+      "date": "2026-12-17",
+      "period": 37,
+      "product": "day_ahead",
+      "source_rows": 0,
+      "distinct_units": 0,
+      "eligible_units": 0
+    },
+    {
+      "date": "2026-12-17",
+      "period": 37,
+      "product": "fourteen_day",
+      "source_rows": 233,
+      "distinct_units": 233,
+      "eligible_units": 231,
+      "invalid_record": 2
+    },
+    {
+      "date": "2026-12-18",
+      "period": 13,
+      "product": "day_ahead",
+      "source_rows": 0,
+      "distinct_units": 0,
+      "eligible_units": 0
+    },
+    {
+      "date": "2026-12-18",
+      "period": 13,
+      "product": "fourteen_day",
+      "source_rows": 233,
+      "distinct_units": 233,
+      "eligible_units": 231,
+      "invalid_record": 2
+    },
+    {
+      "date": "2026-12-18",
+      "period": 37,
+      "product": "day_ahead",
+      "source_rows": 0,
+      "distinct_units": 0,
+      "eligible_units": 0
+    },
+    {
+      "date": "2026-12-18",
+      "period": 37,
+      "product": "fourteen_day",
+      "source_rows": 233,
+      "distinct_units": 233,
+      "eligible_units": 231,
+      "invalid_record": 2
+    }
+  ],
+  "limitations": [
+    "Local receipt timestamps are not independent trusted timestamps.",
+    "Digests cover parsed JSON, not original response bytes.",
+    "No original records or individual identifiers published; no live pilot, inference or forecast product equivalence.",
+    "Issue time remains null; source-specific UTC delivery convention is experimental."
+  ],
+  "provenance": {
+    "run_id": 49704976029,
+    "job_id": 153111255787,
+    "commit": "64b049d247bb02481e9be966c842788b25694147",
+    "verified_on": "2026-12-15"
+  }
+}

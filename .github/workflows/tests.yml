@@ -999,3 +999,18 @@ jobs:
         with:
           name: uk-current-feed-probe
           path: uk-current-feed-probe.json
+  uk-live-resource-probe:
+    if: contains(github.event.head_commit.message, '[uk-live-resource-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest test_uk_live_resource_probe -v
+      - run: python uk_live_resource_probe.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: uk-live-resource-probe
+          path: uk-live-resource-probe.json

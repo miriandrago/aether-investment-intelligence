@@ -1,0 +1,302 @@
+{
+  "status": "retrospective_settlement_revision_feasibility",
+  "planned_slots": 20,
+  "successful_slots": 20,
+  "paired_slots": 1,
+  "forecast_rf_units_total": 4157,
+  "paired_units_total": 206,
+  "pooled_pair_metrics": {
+    "pairs": 206,
+    "mean_absolute_revision_mwh": 0.15045631067961165,
+    "median_absolute_revision_mwh": 0,
+    "p95_absolute_revision_mwh": 0.02125000000000199,
+    "mean_signed_revision_mwh": -0.016999999999999973,
+    "exact_match_fraction": 0.941747572815534,
+    "mean_absolute_capacity_normalized_revision": 0.001470956352068428,
+    "levels": {
+      "0.25": {
+        "event_disagreement_fraction": 0.0048543689320388345,
+        "mean_absolute_normalized_deficit_revision": 0.001007550128380594
+      },
+      "0.375": {
+        "event_disagreement_fraction": 0.0048543689320388345,
+        "mean_absolute_normalized_deficit_revision": 0.0012603824638880278
+      },
+      "0.5": {
+        "event_disagreement_fraction": 0,
+        "mean_absolute_normalized_deficit_revision": 0.0014702071247091422
+      },
+      "0.625": {
+        "event_disagreement_fraction": 0,
+        "mean_absolute_normalized_deficit_revision": 0.0014709563520684278
+      },
+      "0.75": {
+        "event_disagreement_fraction": 0,
+        "mean_absolute_normalized_deficit_revision": 0.0014709563520684274
+      }
+    }
+  },
+  "samples": [
+    {
+      "date": "2025-01-02",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 5994,
+      "forecast_rf_units": 204,
+      "validated_rf_units": 204,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-01-30",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 6048,
+      "forecast_rf_units": 204,
+      "validated_rf_units": 204,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-02-04",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 6055,
+      "forecast_rf_units": 204,
+      "validated_rf_units": 204,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-02-27",
+      "period": 13,
+      "SF_source_rows": 6306,
+      "RF_source_rows": 6306,
+      "forecast_rf_units": 206,
+      "validated_rf_units": 206,
+      "validated_sf_units": 206,
+      "paired_units": 206,
+      "revision_metrics": {
+        "pairs": 206,
+        "mean_absolute_revision_mwh": 0.15045631067961165,
+        "median_absolute_revision_mwh": 0,
+        "p95_absolute_revision_mwh": 0.02125000000000199,
+        "mean_signed_revision_mwh": -0.016999999999999973,
+        "exact_match_fraction": 0.941747572815534,
+        "mean_absolute_capacity_normalized_revision": 0.001470956352068428,
+        "levels": {
+          "0.25": {
+            "event_disagreement_fraction": 0.0048543689320388345,
+            "mean_absolute_normalized_deficit_revision": 0.001007550128380594
+          },
+          "0.375": {
+            "event_disagreement_fraction": 0.0048543689320388345,
+            "mean_absolute_normalized_deficit_revision": 0.0012603824638880278
+          },
+          "0.5": {
+            "event_disagreement_fraction": 0,
+            "mean_absolute_normalized_deficit_revision": 0.0014702071247091422
+          },
+          "0.625": {
+            "event_disagreement_fraction": 0,
+            "mean_absolute_normalized_deficit_revision": 0.0014709563520684278
+          },
+          "0.75": {
+            "event_disagreement_fraction": 0,
+            "mean_absolute_normalized_deficit_revision": 0.0014709563520684274
+          }
+        }
+      }
+    },
+    {
+      "date": "2025-03-04",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 6328,
+      "forecast_rf_units": 206,
+      "validated_rf_units": 206,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-03-27",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 6529,
+      "forecast_rf_units": 207,
+      "validated_rf_units": 207,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-04-01",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 6528,
+      "forecast_rf_units": 207,
+      "validated_rf_units": 207,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-04-29",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 6580,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-05-01",
+      "period": 37,
+      "SF_source_rows": 0,
+      "RF_source_rows": 6581,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-05-31",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7026,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-06-03",
+      "period": 37,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7017,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-06-28",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7462,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-07-01",
+      "period": 37,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7464,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-07-31",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7684,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-08-02",
+      "period": 37,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7685,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-08-30",
+      "period": 37,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7705,
+      "forecast_rf_units": 210,
+      "validated_rf_units": 210,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-09-02",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7720,
+      "forecast_rf_units": 210,
+      "validated_rf_units": 210,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-09-30",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7783,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-10-02",
+      "period": 37,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7796,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    },
+    {
+      "date": "2025-10-23",
+      "period": 13,
+      "SF_source_rows": 0,
+      "RF_source_rows": 7717,
+      "forecast_rf_units": 209,
+      "validated_rf_units": 209,
+      "validated_sf_units": 0,
+      "paired_units": 0,
+      "revision_metrics": null
+    }
+  ],
+  "limitations": [
+    "Fixed first/last slot of each month Jan-Oct 2025; already inspected dates; no independent performance evidence.",
+    "Missing archived SF/RF runs do not prove historical nonavailability; conditional overlap may be selected.",
+    "No historical publication-time claim; measures numerical revisions only, not model accuracy.",
+    "Pooled unit-slot diagnostics are descriptive, not independent statistical samples. No metering equivalence or commercial clearance."
+  ],
+  "provenance": {
+    "run_id": 49708355928,
+    "job_id": 153122455314,
+    "commit": "7d3160b7fd010daac9b0086d69566ff6007ff241"
+  }
+}

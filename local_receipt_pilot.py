@@ -11,14 +11,13 @@ from private_lead_artifact import train_and_freeze,restore
 from prospective_risk_ledger import digest
 from prospective_risk_panel import decision_cutoff,case_key
 from receipt_pilot_panel import (register,verify_plan,freeze_bundle,capture_outcomes,evaluate,
-                                PERIODS,LEVELS,METHODS,RUN,PRODUCT,DEADLINE_DAYS,WINDOW_HOURS)
+                                PERIODS,LEVELS,METHODS,RUN,PRODUCT,DEADLINE_DAYS,WINDOW_HOURS,FIRST_OUTCOME_DAY)
 from uk_source_audit import UTC,UK,start_time
 from uk_receipt_only_capture import retrieve,verify_capture
 from uk_prospective_observation import request_observations
 
 COHORT_SIZE=20
 DAYS=30
-FIRST_OUTCOME_DAY=35
 MAX_RECORD_BYTES=8*1024*1024
 
 def now():

@@ -1,0 +1,28 @@
+name: Hornsea trigger sensitivity
+on:
+  push:
+    paths:
+      - '.github/workflows/hornsea-trigger-sensitivity.yml'
+      - 'research/hornsea_trigger_sensitivity.py'
+      - 'tests/test_hornsea_trigger_sensitivity.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/research:${{ github.workspace }}/tests'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' xarray netCDF4
+      - run: python -m unittest test_hornsea_trigger_sensitivity -v
+      - run: python research/hornsea_trigger_sensitivity.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: hornsea-sensitivity-result
+          path: hornsea-sensitivity-result.json

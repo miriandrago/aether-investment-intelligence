@@ -71,7 +71,19 @@ The day-ahead measure approximates foregone market sales on the assumed 480 MW c
 
 ## Operational strata and independent weather index
 
-The [fixed interpretation protocol](hornsea-interpretation-protocol.md) records the calendar strata and wind bins before their new results are examined. The operational analysis is exploratory. Subperiod outcomes remain pending CI. The [Copernicus ERA5 single-level time series](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries) supplies hourly 100 m wind vector components under CC BY 4.0; it is modelled reanalysis, not direct observation. A separate aligned index is not yet acquired or validated. Do not claim an observed-vs-forecast comparison.
+The [fixed interpretation protocol](hornsea-interpretation-protocol.md) records the calendar strata and wind bins before their new results are examined. The operational analysis is exploratory. Both the dedicated experiment and standard test suite passed. All 4,224 matched intervals are accounted for; boundary dates are listed separately, and the archive contains 9 complete matched days in the last 10-calendar-day window.
+
+| UTC subperiod | Matched days | Intervals | Deficit frequency | Mean deficit (MWh) | Mean forecast wind (m/s) |
+|---|---:|---:|---:|---:|---:|
+| 20–23 Feb: central cable fault overlaps | 4 | 192 | 100.00% | 62.25 | 12.33 |
+| 24 Feb: boundary | 1 | 48 | 100.00% | 205.51 | 4.99 |
+| 25 Feb–8 May: ongoing deratings | 73 | 3,504 | 41.55% | 63.48 | 9.91 |
+| 9 May: boundary | 1 | 48 | 81.25% | 160.34 | 4.68 |
+| 10–19 May: circuit 1 repair outage | 9 | 432 | 83.10% | 151.15 | 6.22 |
+
+During 20–23 February, all 154 matched intervals with forecast wind at least 9 m/s were below the generation commitment; the same wind bin had deficits in 9.95% of 1,999 intervals during ongoing deratings, and 17.05% of 88 intervals during the May repair window. In the 6–9 m/s bin, the corresponding rates were 100% (34 intervals), 69.82% (709), and 100% (121). These are associations, not attributable losses. In particular, lower mean forecast wind in May and small early/late strata prevent isolating the transmission effect; none of the windows is a verified unaffected control. No significance or causal claim.
+
+[Complete stratified results](../data/hornsea_operational_case.json) · [Operational analysis code](../research/hornsea_operational_strata.py) · [Successful dedicated CI](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49720992750). The [Copernicus ERA5 single-level time series](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries) supplies hourly 100 m wind vector components under CC BY 4.0; it is modelled reanalysis, not direct observation. A separate aligned index is not yet acquired or validated. Do not claim an observed-vs-forecast comparison.
 
 ## Source and reproducibility
 

@@ -43,12 +43,7 @@ class PairedRiskModels:
         self._sdk=sdk
         return self
 
-    def predict(self,frame,level):
-        if self._sdk is None:raise ValueError("Fit models before prediction")
-        if level not in LEVELS:raise ValueError("Unsupported commitment")
-        T=features(frame,1000)
-        cap=frame.capacity.to_numpy(float)
-        sdk=self._sdk.predict(frame,cap*level)
+    def _paired_outputs(self,T,cap,level,sdk):
         e,s=self._models[level]["empirical_targets"]
         lin,ridge=self._models[level]["linear_models"]
         out={"sdk":{"probability_shortfall":sdk["probability_shortfall"],
@@ -61,6 +56,21 @@ class PairedRiskModels:
             v=np.maximum(np.maximum(v,0)+shift,0)*cap*.5
             out[name]={"probability_shortfall":p.tolist(),"expected_shortfall_mwh":v.tolist()}
         return {"methods":out,"outside_training_feature_range":sdk["outside_training_feature_range"]}
+
+    def predict(self,frame,level):
+        if self._sdk is None:raise ValueError("Fit models before prediction")
+        if level not in LEVELS:raise ValueError("Unsupported commitment")
+        T=features(frame,1000)
+        cap=frame.capacity.to_numpy(float)
+        return self._paired_outputs(T,cap,level,self._sdk.predict(frame,cap*level))
+
+    def predict_curve(self,frame):
+        """Five matched contractual levels, sharing the SDK projection."""
+        if self._sdk is None:raise ValueError("Fit models before prediction")
+        T=features(frame,1000);cap=frame.capacity.to_numpy(float)
+        curve=self._sdk.predict_curve(frame,LEVELS)
+        return {str(q):self._paired_outputs(T,cap,q,sdk)
+                for q,sdk in zip(LEVELS,curve["results"])}
 
 def predict_case(models,plan,*,unit,target_start,level,issued_at,captured_at,forecast_mw,capacity_mw,forecast_source_sha256):
     """Translate one captured forecast into an aligned paired evidence record.

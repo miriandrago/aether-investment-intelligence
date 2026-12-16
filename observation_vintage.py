@@ -3,7 +3,7 @@
 Latest revised records may be retrospective labels but are never assumed
 available historically. No inference of publication times from run types.
 """
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import math
 
 def utc(value):
@@ -18,12 +18,12 @@ def available_observations(rows, cutoff):
     """Latest eligible unique observation per unit and half-hour end.
 
     Records without a publication time are excluded, not backfilled.
-    Conflicting simultaneous latest revisions fail closed. Input may contain
+    Conflicting simultaneous eligible revisions fail closed. Input may contain
     mixed settlement run types, but an older revision cannot overwrite a
     later one. Retain signed metered MWh without clipping.
     """
     decision=utc(cutoff)
-    chosen={}
+    chosen={};seen={}
     diagnostics={"missing_publish_time":0,"after_cutoff":0,"invalid":0,"eligible_rows":0}
     for row in rows:
         if not row.get("publishTime"):
@@ -44,9 +44,11 @@ def available_observations(rows, cutoff):
             continue
         diagnostics["eligible_rows"]+=1
         key=(unit,end)
+        revision=(unit,end,published)
+        if revision in seen and seen[revision]!=quantity:
+            raise ValueError("Conflicting simultaneous observation revisions")
+        seen[revision]=quantity
         if key not in chosen or published>chosen[key][0]:
             chosen[key]=(published,quantity)
-        elif published==chosen[key][0] and quantity!=chosen[key][1]:
-            raise ValueError("Conflicting simultaneous observation revisions")
     diagnostics["unique_observations"]=len(chosen)
     return chosen,diagnostics

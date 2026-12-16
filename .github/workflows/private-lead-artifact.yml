@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - 'private_lead_artifact.py'
-      - 'test_private_lead_artifact.py'
+      - 'tests/test_private_lead_artifact.py'
       - '.github/workflows/private-lead-artifact.yml'
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/tests:${{ github.workspace }}/research'
 jobs:
   private-lead-artifact:
     runs-on: ubuntu-latest

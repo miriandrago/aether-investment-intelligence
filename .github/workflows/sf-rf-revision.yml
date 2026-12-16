@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - '.github/workflows/sf-rf-revision.yml'
-      - 'uk_sf_rf_revision.py'
-      - 'test_uk_sf_rf_revision.py'
+      - 'research/uk_sf_rf_revision.py'
+      - 'tests/test_uk_sf_rf_revision.py'
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/tests:${{ github.workspace }}/research'
 jobs:
   sf-rf-revision:
     runs-on: ubuntu-latest
@@ -19,7 +21,7 @@ jobs:
           python-version: '3.12'
       - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3'
       - run: python -m unittest test_uk_sf_rf_revision -v
-      - run: python uk_sf_rf_revision.py
+      - run: python research/uk_sf_rf_revision.py
       - uses: actions/upload-artifact@v5
         if: always()
         with:

@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - '.github/workflows/fixed-cohort-preflight.yml'
-      - 'uk_fixed_cohort_preflight.py'
-      - 'test_uk_fixed_cohort_preflight.py'
+      - 'research/uk_fixed_cohort_preflight.py'
+      - 'tests/test_uk_fixed_cohort_preflight.py'
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/tests:${{ github.workspace }}/research'
 jobs:
   fixed-cohort-preflight:
     runs-on: ubuntu-latest
@@ -19,7 +21,7 @@ jobs:
           python-version: '3.12'
       - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3'
       - run: python -m unittest test_uk_fixed_cohort_preflight -v
-      - run: python uk_fixed_cohort_preflight.py
+      - run: python research/uk_fixed_cohort_preflight.py
       - uses: actions/upload-artifact@v5
         if: always()
         with:

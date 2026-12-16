@@ -41,6 +41,21 @@ streamlit run app.py
 
 The transferable capability is estimating climate-sensitive exposure and validating quantitative models with traceable data. Renewable-energy insurance, parametric trigger design and basis-risk analysis are potential applications, **not implemented insurance products or validated claims workflows**. Aether's current use case remains energy risk.
 
+## Repository layout
+
+- `tests/` — automated unit and integration tests.
+- `research/` — standalone validation and performance experiments.
+- `data/` — aggregate experiment outputs and provenance.
+- `docs/` — technical documentation, protocols and limitations.
+
+The current application entry points and SDK modules remain at the repository root for compatibility.
+
+Run the test suite from the repository root (Linux/macOS):
+
+```bash
+PYTHONPATH=.:tests:research python -m unittest discover -s tests -v
+```
+
 ## Explore the code and evidence
 
 - [Risk SDK](contract_risk_sdk.py) — experimental unit-level risk model.

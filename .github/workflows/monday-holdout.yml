@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - '.github/workflows/monday-holdout.yml'
-      - 'uk_monday_holdout.py'
-      - 'test_uk_monday_holdout.py'
+      - 'research/uk_monday_holdout.py'
+      - 'tests/test_uk_monday_holdout.py'
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/tests:${{ github.workspace }}/research'
 jobs:
   monday-holdout:
     runs-on: ubuntu-latest
@@ -22,7 +24,7 @@ jobs:
           python-version: '3.12'
       - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
       - run: python -m unittest test_uk_monday_holdout -v
-      - run: python uk_monday_holdout.py
+      - run: python research/uk_monday_holdout.py
       - uses: actions/upload-artifact@v5
         if: always()
         with:

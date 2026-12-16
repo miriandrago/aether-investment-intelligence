@@ -3,10 +3,12 @@ on:
   push:
     paths:
       - '.github/workflows/paired-pilot-latency.yml'
-      - 'uk_paired_pilot_latency.py'
+      - 'research/uk_paired_pilot_latency.py'
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/tests:${{ github.workspace }}/research'
 jobs:
   paired-pilot-latency:
     runs-on: ubuntu-latest
@@ -20,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
-      - run: python uk_paired_pilot_latency.py
+      - run: python research/uk_paired_pilot_latency.py
       - uses: actions/upload-artifact@v5
         with:
           name: uk-paired-pilot-latency

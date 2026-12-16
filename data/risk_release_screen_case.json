@@ -1,0 +1,219 @@
+{
+  "status": "experimental_only",
+  "portfolio": {
+    "status": "fail",
+    "comparisons": {
+      "official_mixture": {
+        "candidate": 465.72835547810894,
+        "reference": 475.23175255416277,
+        "relative_gain": 0.01999739500775617,
+        "leave_one_date_out_min_gain": -1.6997613467059929,
+        "passed": false
+      },
+      "linear_mixture": {
+        "candidate": 465.72835547810894,
+        "reference": 465.6395069703067,
+        "relative_gain": -0.00019080964237839002,
+        "leave_one_date_out_min_gain": -9.618893641373697,
+        "passed": false
+      }
+    },
+    "scope": "Retrospective aggregate CRPS only; no inference of commercial superiority."
+  },
+  "sdk": {
+    "status": "fail",
+    "anchors_passed": false,
+    "intermediate_passed": true,
+    "comparisons": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "candidate": 0.13831609379795495,
+            "reference": 0.14739725995432523,
+            "relative_gain": 0.0616101422725518,
+            "leave_one_date_out_min_gain": 0.008349900742622708,
+            "passed": true
+          },
+          "shortfall_mse": {
+            "candidate": 0.0059592873758185765,
+            "reference": 0.006713306562737979,
+            "relative_gain": 0.1123171092922473,
+            "leave_one_date_out_min_gain": 0.000713481524543429,
+            "passed": true
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "candidate": 0.13831609379795495,
+            "reference": 0.158156898671293,
+            "relative_gain": 0.12545013869154323,
+            "leave_one_date_out_min_gain": 0.018262850802768578,
+            "passed": true
+          },
+          "shortfall_mse": {
+            "candidate": 0.0059592873758185765,
+            "reference": 0.008642415126167943,
+            "relative_gain": 0.31046041079712267,
+            "leave_one_date_out_min_gain": 0.0025881799308676854,
+            "passed": true
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "candidate": 0.10273964315079502,
+            "reference": 0.10660568675412259,
+            "relative_gain": 0.03626489093629954,
+            "leave_one_date_out_min_gain": 0.0030243141383488642,
+            "passed": true
+          },
+          "shortfall_mse": {
+            "candidate": 0.019816241527653225,
+            "reference": 0.02204118893638548,
+            "relative_gain": 0.10094498146873206,
+            "leave_one_date_out_min_gain": 0.0020353648015982093,
+            "passed": true
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "candidate": 0.10273964315079502,
+            "reference": 0.10872457027736314,
+            "relative_gain": 0.055046684583808396,
+            "leave_one_date_out_min_gain": 0.004828914493893586,
+            "passed": true
+          },
+          "shortfall_mse": {
+            "candidate": 0.019816241527653225,
+            "reference": 0.02442659320789345,
+            "relative_gain": 0.18874313093937264,
+            "leave_one_date_out_min_gain": 0.004311011588025985,
+            "passed": true
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "candidate": 0.06783332258239462,
+            "reference": 0.06796723565508764,
+            "relative_gain": 0.001970259219789141,
+            "leave_one_date_out_min_gain": -0.0005901835162798249,
+            "passed": false
+          },
+          "shortfall_mse": {
+            "candidate": 0.035605030360335396,
+            "reference": 0.039241057089182886,
+            "relative_gain": 0.09265873548166444,
+            "leave_one_date_out_min_gain": 0.003229926480337305,
+            "passed": true
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "candidate": 0.06783332258239462,
+            "reference": 0.06749205294991717,
+            "relative_gain": -0.005056441722563862,
+            "leave_one_date_out_min_gain": -0.0009008042220488106,
+            "passed": false
+          },
+          "shortfall_mse": {
+            "candidate": 0.035605030360335396,
+            "reference": 0.03990652491094691,
+            "relative_gain": 0.10778925401824582,
+            "leave_one_date_out_min_gain": 0.0037980605492128347,
+            "passed": true
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "candidate": 0.12212278551668843,
+            "reference": 0.1290894917033142,
+            "relative_gain": 0.05396803484699852,
+            "leave_one_date_out_min_gain": 0.006063952048477392,
+            "passed": true
+          },
+          "shortfall_mse": {
+            "candidate": 0.012281781558343618,
+            "reference": 0.013712465895726975,
+            "relative_gain": 0.10433457762175229,
+            "leave_one_date_out_min_gain": 0.0013252721655974962,
+            "passed": true
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "candidate": 0.12212278551668843,
+            "reference": 0.13346773303824352,
+            "relative_gain": 0.08500142516322162,
+            "leave_one_date_out_min_gain": 0.009836322330090541,
+            "passed": true
+          },
+          "shortfall_mse": {
+            "candidate": 0.012281781558343618,
+            "reference": 0.016239047777255704,
+            "relative_gain": 0.24368831677769953,
+            "leave_one_date_out_min_gain": 0.003811808851805443,
+            "passed": true
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "candidate": 0.08504516340726709,
+            "reference": 0.08652707154860721,
+            "relative_gain": 0.017126526008772312,
+            "leave_one_date_out_min_gain": 0.000836769918028496,
+            "passed": true
+          },
+          "shortfall_mse": {
+            "candidate": 0.027845682046322717,
+            "reference": 0.03083667163394084,
+            "relative_gain": 0.09699456618158643,
+            "leave_one_date_out_min_gain": 0.0026893456119733215,
+            "passed": true
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "candidate": 0.08504516340726709,
+            "reference": 0.08718447193145826,
+            "relative_gain": 0.024537724170343403,
+            "leave_one_date_out_min_gain": 0.0014082566417764318,
+            "passed": true
+          },
+          "shortfall_mse": {
+            "candidate": 0.027845682046322717,
+            "reference": 0.03250131395104155,
+            "relative_gain": 0.1432444211865359,
+            "leave_one_date_out_min_gain": 0.0042418861726261975,
+            "passed": true
+          }
+        }
+      }
+    },
+    "scope": "Strict internal screening on reused development dates; not statistical significance."
+  },
+  "production_authorized": false,
+  "criteria": "Proposed conservative screen: strictly lower matched error and positive minimum leave-one-date-out gain against each reference.",
+  "remaining_release_requirements": [
+    "Independent prespecified evaluation, with decision-time observation vintages.",
+    "Commercial data rights and real customer contract requirements.",
+    "Evidence of incremental economic value or actionable risk decisions.",
+    "Deployment security, model versioning, monitoring, rollback and explicit approval."
+  ],
+  "limitations": [
+    "Passing this screen does not establish statistical significance, production readiness or commercial value.",
+    "A failed comparison may justify retaining a simpler model; do not tune against these test outcomes."
+  ],
+  "provenance": {
+    "run_id": 49694584225,
+    "job_id": 153076521442,
+    "commit": "da5383903d52b19125091dcb33214b0d73e5a9da",
+    "verified_on": "2026-12-15"
+  }
+}

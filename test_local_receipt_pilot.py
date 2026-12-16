@@ -14,6 +14,9 @@ class FakeModel:
         return {"methods":{m:{"probability_shortfall":[.5]*len(frame),"expected_shortfall_mwh":[5.]*len(frame)} for m in METHODS},
                 "outside_training_feature_range":[False]*len(frame)}
 
+    def predict_curve(self,frame):
+        return {str(q):self.predict(frame,q) for q in runner.LEVELS}
+
 class LocalPilotTests(unittest.TestCase):
     def test_atomic_authentication(self):
         with tempfile.TemporaryDirectory() as d:

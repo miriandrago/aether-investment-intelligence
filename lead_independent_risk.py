@@ -19,19 +19,28 @@ class LeadIndependentRiskModels:
         self._paired=PairedRiskModels().fit(remove_lead(train),remove_lead(cal))
         return self
 
-    def predict(self,frame,level):
+    def _input(self,frame):
         if self._paired is None:raise ValueError("Fit models before prediction")
         if not isinstance(frame,pd.DataFrame) or not frame.columns.is_unique or set(frame.columns)!=set(INPUTS):
             raise ValueError("Require only forecast, capacity and period")
-        if level not in LEVELS:raise ValueError("Unsupported commitment level")
         f=frame.loc[:,list(INPUTS)].copy()
         f["issue_lead_h"]=ABLATION_CONSTANT
-        result=self._paired.predict(f,level)
+        return f
+
+    def _annotate(self,result):
         return {**result,"status":"experimental_lead_independent",
                 "issue_timestamp_required":False,
                 "limitations":["Lead feature removed through constant ablation; no issue timestamp inferred.",
                  "Retrospective evidence only; current forecast product portability not established.",
                  "No financial loss, operational readiness or production authorization claim."]}
+
+    def predict(self,frame,level):
+        f=self._input(frame)
+        if level not in LEVELS:raise ValueError("Unsupported commitment level")
+        return self._annotate(self._paired.predict(f,level))
+
+    def predict_curve(self,frame):
+        return {q:self._annotate(r) for q,r in self._paired.predict_curve(self._input(frame)).items()}
 
     def predict_capture(self,record,level):
         """Accept forecast values only, not fabricated issue timestamps.

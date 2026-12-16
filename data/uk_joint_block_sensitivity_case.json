@@ -1,0 +1,93 @@
+{
+  "status": "exploratory_joint_date_block_sensitivity",
+  "input_sha256": "dafd01a2f1a599bb52e16ac0649833cc27235795e04f750fc08184ca7eb447ee",
+  "replicates_per_block": 10000,
+  "seed": 20261216,
+  "results": {
+    "shortfall_mse": {
+      "dates": 36,
+      "comparisons": 10,
+      "observed_minimum_relative_gain": 0.09267942290842472,
+      "circular_blocks": {
+        "1": {
+          "all_comparisons_positive_fraction": 1,
+          "minimum_relative_gain_percentile_2_5": 0.06357423798066716,
+          "minimum_relative_gain_median": 0.09148609532420125,
+          "minimum_relative_gain_percentile_97_5": 0.11786030990162147
+        },
+        "2": {
+          "all_comparisons_positive_fraction": 1,
+          "minimum_relative_gain_percentile_2_5": 0.06738212557538183,
+          "minimum_relative_gain_median": 0.09218104163218713,
+          "minimum_relative_gain_percentile_97_5": 0.11901419912388136
+        },
+        "3": {
+          "all_comparisons_positive_fraction": 1,
+          "minimum_relative_gain_percentile_2_5": 0.06587016426052074,
+          "minimum_relative_gain_median": 0.09239101552643543,
+          "minimum_relative_gain_percentile_97_5": 0.1206301191719829
+        },
+        "6": {
+          "all_comparisons_positive_fraction": 1,
+          "minimum_relative_gain_percentile_2_5": 0.06950285646949776,
+          "minimum_relative_gain_median": 0.09249664848728002,
+          "minimum_relative_gain_percentile_97_5": 0.11803631699106654
+        }
+      },
+      "contiguous_deletion": {
+        "1": 0.08646651740872677,
+        "2": 0.08607908045884173,
+        "3": 0.0852732704998105,
+        "6": 0.0809740087011284
+      }
+    },
+    "brier": {
+      "dates": 36,
+      "comparisons": 10,
+      "observed_minimum_relative_gain": -0.004989544233831604,
+      "circular_blocks": {
+        "1": {
+          "all_comparisons_positive_fraction": 0.3214,
+          "minimum_relative_gain_percentile_2_5": -0.052141915240301324,
+          "minimum_relative_gain_median": -0.008871831812521087,
+          "minimum_relative_gain_percentile_97_5": 0.024981579306818838
+        },
+        "2": {
+          "all_comparisons_positive_fraction": 0.3333,
+          "minimum_relative_gain_percentile_2_5": -0.054734841253433024,
+          "minimum_relative_gain_median": -0.008250066351013509,
+          "minimum_relative_gain_percentile_97_5": 0.025417816826870582
+        },
+        "3": {
+          "all_comparisons_positive_fraction": 0.3408,
+          "minimum_relative_gain_percentile_2_5": -0.05419432978118999,
+          "minimum_relative_gain_median": -0.008158493726272547,
+          "minimum_relative_gain_percentile_97_5": 0.025892794375073646
+        },
+        "6": {
+          "all_comparisons_positive_fraction": 0.3298,
+          "minimum_relative_gain_percentile_2_5": -0.050627659207000415,
+          "minimum_relative_gain_median": -0.007827402738313515,
+          "minimum_relative_gain_percentile_97_5": 0.023117952704580298
+        }
+      },
+      "contiguous_deletion": {
+        "1": -0.014175210925717349,
+        "2": -0.020625026756959187,
+        "3": -0.02767220812566175,
+        "6": -0.0259424326087029
+      }
+    }
+  },
+  "limitations": [
+    "Minimum relative gain across ten comparisons computed jointly per resample.",
+    "Blocks follow sampled dates (not consecutive calendar days), wrap end to beginning; stationarity not established.",
+    "Previously inspected fixed predictions, no model refitting or independent confirmation.",
+    "Resampling fractions and percentile ranges are descriptive sensitivity diagnostics, not probabilities of future success or confidence guarantees."
+  ],
+  "provenance": {
+    "source": "data/uk_sdk_lead_ablation_case.json",
+    "implementation": "588e82fc3d43a60f72a15adee35d72edd7b54422",
+    "calculation": "independent deterministic JavaScript reproduction"
+  }
+}

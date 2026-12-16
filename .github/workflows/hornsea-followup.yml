@@ -1,0 +1,28 @@
+name: Hornsea followup audit
+on:
+  push:
+    paths:
+      - '.github/workflows/hornsea-followup.yml'
+      - 'research/hornsea_followup.py'
+      - 'tests/test_hornsea_followup.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  followup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/research:${{ github.workspace }}/tests'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2' xarray netCDF4
+      - run: python -m unittest test_hornsea_followup -v
+      - run: python research/hornsea_followup.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: hornsea-followup-result
+          path: hornsea-followup-result.json

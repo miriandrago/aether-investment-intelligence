@@ -7,7 +7,7 @@ Status: experimental; not a production risk service. This runner is designed for
 - 20 units selected solely from the 2025 training/calibration sample: present on every eligible historical date, ranked by median reported capacity, stable ID tie-break.
 - 30 calendar delivery days, excluding UK clock-transition days; two half-hour slots per day (periods 13 and 37). 1,200 unit-slots, 18,000 method/level prediction pairs. Thirty dates are an engineering pilot scope, not a powered efficacy trial; shared weather and serial correlation reduce effective sample size.
 - NESO fourteen-day forecast product only; first complete cohort snapshot captured and inferred between 10:00 and 12:00 UK local time on D−1. No provider issue timestamp is inferred. This product is not established as equivalent to the historic day-ahead product.
-- SF settlement run only, first complete cohort snapshot obtained between 35 and 60 days after each delivery interval. Explicit publication time required; source-specific naive UTC end normalization is experimental and must match independent slot keys.
+- SF settlement run only, first complete cohort snapshot obtained between 28 and 60 days after each delivery interval. Explicit publication time required; source-specific naive UTC end normalization is experimental and must match independent slot keys.
 - Five commitments and three methods. Primary normalized deficit MSE, secondary Brier, equal date weights. Any missing planned unit-slot prevents a complete score. The primary descriptive screen requires positive equal-date gain and a strictly positive leave-one-date-out minimum against both references at all five levels; no statistical significance or commercial authorization follows from a pass. No post-hoc substitutions, no replacing forecasts or outcomes.
 - An authenticated model and plan, private record directory, and local clock. HMAC authenticates against possession of the private key, not the source, and does not encrypt data or establish independent timestamps.
 
@@ -34,7 +34,7 @@ This reacquires the archived historical sample and refuses changed input, fits t
 
 ## Operate
 
-Use the host scheduler, configured in Europe/London, after verifying allowed access frequency. Run capture once around 10:15 local on decision days, and retry only if no full snapshot exists, with sufficient time before noon. Run observe once daily during the observation window. The commands do nothing outside applicable windows and do not replace a saved slot. Do not run concurrent ticks; the runner uses an exclusive lock. Inspect failures and stale locks manually. A source outage can permanently make the strict panel incomplete; do not fill missing slots retroactively.
+Use the host scheduler, configured in Europe/London, after verifying allowed access frequency. Run capture once around 10:15 local on decision days, and retry only if no full snapshot exists, with sufficient time before noon. Run observe once daily during the observation window, starting at day 28; the fixed-cohort preflight found complete SF records at ages 35–45 calendar days but none at 50–59. The earlier start is a precaution, not a verified availability SLA. The commands do nothing outside applicable windows and do not replace a saved slot. Do not run concurrent ticks; the runner uses an exclusive lock. Inspect failures and stale locks manually. A source outage can permanently make the strict panel incomplete; do not fill missing slots retroactively.
 
 ```sh
 python local_receipt_pilot.py capture --root "$PILOT_ROOT"

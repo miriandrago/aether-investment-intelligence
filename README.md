@@ -1,67 +1,38 @@
 # Aether | Climate & Energy Risk Intelligence
 
-**Quantify the risk of renewable generation falling short of contractual commitments.**
+**Understand how uncertain wind generation affects contractual exposure.**
 
-Aether is an independent research prototype for renewable-energy risk analysts, direct marketers and portfolio teams. It combines probabilistic machine learning, contract exposure calculations and auditable evidence to support risk assessment under uncertain wind generation.
+Independent research project for energy risk analysts and renewable portfolio teams. Relevant to climate-risk modelling in insurance and reinsurance.
 
-[![Tests](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml/badge.svg) · [Interactive demo](https://aether-investment-intelligence.streamlit.app/) · [Technical evidence](docs/mvp-consolidation.md)
+**Skills demonstrated:** probabilistic forecasting · settlement modelling · model validation · Python · FastAPI · CI/CD
+
+[![Tests](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml) · [Interactive demo](https://aether-investment-intelligence.streamlit.app/) · [Technical evidence](docs/mvp-consolidation.md)
 
 ## What it does
 
-- **Quantifies exposure:** estimates the probability and expected MWh of a generation shortfall across contract commitment levels.
-- **Supports scenario analysis:** evaluates synthetic energy cash flows and contractual exposure; no trading or automatic decisions.
-- **Makes results auditable:** chronological train/calibration/test splits, matched statistical baselines, authenticated experimental evidence and explicit limitations.
+- Estimates the likelihood and expected size of wind generation shortfalls at contractual thresholds.
+- Models energy settlement and hypothetical financial exposure.
+- Compares predictions with statistical baselines using chronological evaluation and traceable evidence.
 
-## Evidence at a glance
+## Why this matters for (re)insurance
 
-| Experiment | Recorded result |
-|---|---|
-| UK wind retrospective, 110 dates / 22,888 eligible records | 9.27–11.23% lower normalized expected-deficit MSE than the empirical reference across five commitments |
-| Joint date-block sensitivity, 36 test dates | All ten deficit-MSE comparisons positive in each of 40,000 resamples |
-| Synthetic five-level SDK latency | 4.9× median speedup on a shared CI runner, identical outputs |
+A low-generation parametric cover can pay when an agreed generation index falls below a threshold. Estimating trigger probability and expected deficit helps assess exposure. Basis risk requires comparing payouts with an independent loss measure, or an explicitly labelled loss proxy. Aether's current model estimates energy deficits; it does not price real insurance contracts or settle claims. A worked Hornsea One feasibility experiment is being prepared; see [the protocol](docs/hornsea-parametric-case.md).
 
-[Retrospective benchmark](data/uk_sdk_lead_ablation_case.json) · [Robustness](data/uk_joint_block_sensitivity_case.json) · [Latency](data/uk_risk_curve_latency_case.json)
+## Evidence
 
-These are retrospective and synthetic engineering results, not verified financial savings. Probability and portfolio-risk superiority are not established. Prospective validation and customer testing remain pending.
+In a retrospective UK wind study (110 dates, including 36 test dates), expected-shortfall estimates had roughly 9–11% lower mean-squared error than a historical conditional-average baseline across five contractual thresholds. This is a modest improvement on a limited test sample, not prospective evidence or financial savings. [Reproducible results](data/uk_sdk_lead_ablation_case.json).
 
-## How to explore
+## Explore
 
-The public demo includes earlier research and energy scenario tools; it is not a deployed version of the latest experimental SDK.
+The public demo includes earlier research and synthetic energy scenarios, not the latest experimental risk SDK.
 
 ```bash
-python -m venv .venv
-# Activate your environment, then:
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-**Stack:** Python, NumPy, pandas, scikit-learn (optional research dependency), FastAPI, Streamlit, GitHub Actions.
+- [Risk model](contract_risk_sdk.py) · [Tests](tests/) · [Research experiments](research/)
+- [Evidence and limitations](docs/mvp-consolidation.md) · [Data provenance](docs/data-provenance.md)
+- [Prospective pilot protocol](docs/private-pilot-runbook.md)
 
-## Relevance to insurance and reinsurance
-
-The transferable capability is estimating climate-sensitive exposure and validating quantitative models with traceable data. Renewable-energy insurance, parametric trigger design and basis-risk analysis are potential applications, **not implemented insurance products or validated claims workflows**. Aether's current use case remains energy risk.
-
-## Repository layout
-
-- `tests/` — automated unit and integration tests.
-- `research/` — standalone validation and performance experiments.
-- `data/` — aggregate experiment outputs and provenance.
-- `docs/` — technical documentation, protocols and limitations.
-
-The current application entry points and SDK modules remain at the repository root for compatibility.
-
-Run the test suite from the repository root (Linux/macOS):
-
-```bash
-PYTHONPATH=.:tests:research python -m unittest discover -s tests -v
-```
-
-## Explore the code and evidence
-
-- [Risk SDK](contract_risk_sdk.py) — experimental unit-level risk model.
-- [Data and results](data/) — recorded aggregate experiments.
-- [Technical documentation](docs/mvp-consolidation.md) — reproducibility, failed experiments and release gates.
-- [Private pilot protocol](docs/private-pilot-runbook.md) — planned prospective validation.
-- [Research history (previous README)](https://github.com/miriandrago/aether-investment-intelligence/blob/9cea566fb864bccb90bc515b45c59c99a107b04d/README.md).
-
-Research prototype, not investment, underwriting or legal advice. No production authorization.
+Research prototype. No verified financial savings, insurance pricing, or production authorization.

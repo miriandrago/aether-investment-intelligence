@@ -50,6 +50,8 @@ class FrozenLeadModel:
         return json.loads(json.dumps(self._manifest))
     def predict(self,frame,level):
         return self._model.predict(frame,level)
+    def predict_curve(self,frame):
+        return self._model.predict_curve(frame)
 
 def restore(directory,*,key,expected_artifact_sha256):
     """Only restore artifacts created by a trusted local producer."""

@@ -34,7 +34,21 @@ def timestamp_diagnostics(rows,units,date,period,run):
 
 RUNS=("II","SF","R1","RF")
 
-def select_observations(rows,*,date,period,run,units,received_at):
+def settlement_end(row,date,period,allow_naive_utc=False):
+    """Experimental source-specific normalization, requiring independent slot keys."""
+    value=row["halfHourEndTime"]
+    try:return utc(value),False
+    except ValueError:
+        if not allow_naive_utc or not isinstance(value,str):raise
+        parsed=dt.datetime.fromisoformat(value)
+        if parsed.tzinfo is not None or "T" not in value:raise ValueError("Invalid naive end")
+        if row.get("settlementDate")!=date or type(row.get("settlementPeriod")) is not int or row["settlementPeriod"]!=period:
+            raise ValueError("Missing or inconsistent settlement slot keys")
+        expected=start_time(date,period)+dt.timedelta(minutes=30)
+        if parsed!=expected.replace(tzinfo=None):raise ValueError("Naive end does not match expected UTC")
+        return parsed.replace(tzinfo=UTC),True
+
+def select_observations(rows,*,date,period,run,units,received_at,allow_naive_utc=False):
     if run not in RUNS or period not in (13,37):raise ValueError("Unsupported run or period")
     if not isinstance(rows,list):raise ValueError("Expected settlement rows")
     target=start_time(date,period)
@@ -53,7 +67,9 @@ def select_observations(rows,*,date,period,run,units,received_at):
         if r.get("settlementRunType")!=run:
             counts["wrong_run"]+=1;continue
         try:
-            if utc(r["halfHourEndTime"])!=end:
+            parsed,normalized=settlement_end(r,date,period,allow_naive_utc)
+            counts["naive_utc_normalized"]+=int(normalized)
+            if parsed!=end:
                 counts["wrong_target"]+=1;continue
         except (TypeError,ValueError,KeyError,AttributeError,OverflowError):
             counts["invalid_end"]+=1;continue
@@ -106,6 +122,7 @@ def main():
           "Explicit run types queried separately, no fallback or substitution.",
           "Receipt time records this probe, not historical availability; missing source publication is not imputed.",
           "Availability at four sampled ages cannot establish routine latency or metering equivalence.",
+          "Experimental naive UTC normalization requires exact settlementDate, settlementPeriod and expected UTC end; default remains strict.",
           "Aggregate counts only; no ongoing collection, actual pilot or rights clearance."]}
     try:
         units=cohort(now)
@@ -117,7 +134,9 @@ def main():
                 try:
                     rows,received=request_observations(date,period,run)
                     _,diag=select_observations(rows,date=date,period=period,run=run,units=units,received_at=received)
-                    item["runs"][run]={**diag,"timestamp_diagnostics":timestamp_diagnostics(rows,units,date,period,run)}
+                    _,experimental=select_observations(rows,date=date,period=period,run=run,units=units,received_at=received,allow_naive_utc=True)
+                    item["runs"][run]={**diag,"experimental_naive_utc":experimental,
+                                       "timestamp_diagnostics":timestamp_diagnostics(rows,units,date,period,run)}
                 except Exception as exc:item["runs"][run]={"error":str(exc)}
             report["samples"].append(item)
             print("UK_SETTLEMENT_SLOT="+json.dumps(item,separators=(",",":"),allow_nan=False),flush=True)

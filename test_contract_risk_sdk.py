@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 import pandas as pd
-from contract_risk_sdk import ContractRiskModel,features
+from contract_risk_sdk import ContractRiskModel,features,commitment_ratios
 try:
     import sklearn
 except ImportError:
@@ -28,6 +28,11 @@ class RiskSDKTests(unittest.TestCase):
         self.assertLessEqual(low["expected_shortfall_mwh"][0],high["expected_shortfall_mwh"][0])
         self.assertTrue(m.predict(x.assign(issue_lead_h=40),50.)["outside_training_feature_range"][0])
         with self.assertRaises(ValueError):m.predict(x,80.)
+    def test_exact_commitment_anchors(self):
+        cap=np.array([.3,123.456,123.456])
+        q=np.array([.75,.5,.25])
+        np.testing.assert_array_equal(commitment_ratios(cap*q,cap),q)
+        with self.assertRaises(ValueError):commitment_ratios(cap*.751,cap)
     def test_invalid_numeric(self):
         with self.assertRaises(ValueError):features(frame("2025-01-01",1).assign(capacity=0))
         with self.assertRaises(ValueError):features(frame("2025-01-01",1).assign(forecast=np.nan))

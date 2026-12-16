@@ -1,0 +1,27 @@
+name: Settlement revision compatibility
+on:
+  push:
+    paths:
+      - '.github/workflows/sf-rf-revision.yml'
+      - 'uk_sf_rf_revision.py'
+      - 'test_uk_sf_rf_revision.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sf-rf-revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3'
+      - run: python -m unittest test_uk_sf_rf_revision -v
+      - run: python uk_sf_rf_revision.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: uk-sf-rf-revision
+          path: uk-sf-rf-revision.json

@@ -1,0 +1,191 @@
+{
+  "status": "fixed_cohort_preflight_only",
+  "forecast_samples": [
+    {
+      "date": "2026-12-17",
+      "period": 13,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_eligible_units": 231
+    },
+    {
+      "date": "2026-12-17",
+      "period": 37,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_eligible_units": 231
+    },
+    {
+      "date": "2026-12-18",
+      "period": 13,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_eligible_units": 231
+    },
+    {
+      "date": "2026-12-18",
+      "period": 37,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_eligible_units": 231
+    }
+  ],
+  "settlement_samples": [
+    {
+      "date": "2026-11-11",
+      "period": 13,
+      "age_days": 35,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_rows": 9338,
+      "inside_outcome_window": false
+    },
+    {
+      "date": "2026-11-11",
+      "period": 37,
+      "age_days": 35,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_rows": 9338,
+      "inside_outcome_window": false
+    },
+    {
+      "date": "2026-11-06",
+      "period": 13,
+      "age_days": 40,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_rows": 9336,
+      "inside_outcome_window": true
+    },
+    {
+      "date": "2026-11-06",
+      "period": 37,
+      "age_days": 40,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_rows": 9336,
+      "inside_outcome_window": true
+    },
+    {
+      "date": "2026-11-01",
+      "period": 13,
+      "age_days": 45,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_rows": 9337,
+      "inside_outcome_window": true
+    },
+    {
+      "date": "2026-11-01",
+      "period": 37,
+      "age_days": 45,
+      "planned_units": 20,
+      "eligible_units": 20,
+      "missing_units": 0,
+      "complete": true,
+      "source_rows": 9337,
+      "inside_outcome_window": true
+    },
+    {
+      "date": "2026-10-27",
+      "period": 13,
+      "age_days": 50,
+      "planned_units": 20,
+      "eligible_units": 0,
+      "missing_units": 20,
+      "complete": false,
+      "source_rows": 0,
+      "inside_outcome_window": true
+    },
+    {
+      "date": "2026-10-27",
+      "period": 37,
+      "age_days": 50,
+      "planned_units": 20,
+      "eligible_units": 0,
+      "missing_units": 20,
+      "complete": false,
+      "source_rows": 0,
+      "inside_outcome_window": true
+    },
+    {
+      "date": "2026-10-22",
+      "period": 13,
+      "age_days": 55,
+      "planned_units": 20,
+      "eligible_units": 0,
+      "missing_units": 20,
+      "complete": false,
+      "source_rows": 0,
+      "inside_outcome_window": true
+    },
+    {
+      "date": "2026-10-22",
+      "period": 37,
+      "age_days": 55,
+      "planned_units": 20,
+      "eligible_units": 0,
+      "missing_units": 20,
+      "complete": false,
+      "source_rows": 0,
+      "inside_outcome_window": true
+    },
+    {
+      "date": "2026-10-18",
+      "period": 13,
+      "age_days": 59,
+      "planned_units": 20,
+      "eligible_units": 0,
+      "missing_units": 20,
+      "complete": false,
+      "source_rows": 0,
+      "inside_outcome_window": true
+    },
+    {
+      "date": "2026-10-18",
+      "period": 37,
+      "age_days": 59,
+      "planned_units": 20,
+      "eligible_units": 0,
+      "missing_units": 20,
+      "complete": false,
+      "source_rows": 0,
+      "inside_outcome_window": true
+    }
+  ],
+  "limitations": [
+    "Cohort selected only from original historical training/calibration rows, never altered after current checks.",
+    "Current forecasts sampled before cutoff, not necessarily within registered 10–12 UK capture window.",
+    "Recent SF observations retrieved now, not historical point-in-time proof; limited sampled dates.",
+    "No real pilot registration, individual IDs, predictions, rights clearance or production guarantee."
+  ],
+  "input_sha256": "dafd01a2f1a599bb52e16ac0649833cc27235795e04f750fc08184ca7eb447ee",
+  "cohort_size": 20,
+  "probe_started_at": "2026-12-16T03:56:49.344691+00:00",
+  "forecast_complete_slots": 4,
+  "settlement_complete_in_window_slots": 4,
+  "provenance": {
+    "run_id": 49713418046,
+    "job_id": 153139220724,
+    "commit": "810db697374a6896ab9faa55d7ea8d7f359bcbd7"
+  }
+}

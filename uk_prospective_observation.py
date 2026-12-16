@@ -11,6 +11,27 @@ from prospective_risk_panel import case_key
 from prospective_risk_ledger import digest
 from observation_vintage import utc
 
+def timestamp_diagnostics(rows,units,date,period,run):
+    """Aggregate timestamp formats; never infer a missing offset."""
+    expected=start_time(date,period)+dt.timedelta(minutes=30)
+    counts=collections.Counter(); examples=set(); fields=set()
+    for r in rows:
+        if r.get("nationalGridBmUnitId") not in units or r.get("settlementRunType")!=run:continue
+        fields.update(r.keys())
+        value=r.get("halfHourEndTime")
+        if value is None:counts["missing_end"]+=1;continue
+        if not isinstance(value,str):counts["non_string_end"]+=1;continue
+        try:
+            parsed=dt.datetime.fromisoformat(value.replace("Z","+00:00"))
+        except ValueError:counts["malformed_end"]+=1;continue
+        if parsed.tzinfo is None:
+            counts["naive_end"]+=1
+            counts["naive_wall_clock_matches_utc"]+=int(parsed==expected.replace(tzinfo=None))
+            counts["naive_wall_clock_matches_uk"]+=int(parsed==expected.astimezone(UK).replace(tzinfo=None))
+        else:counts["aware_exact_end" if parsed.astimezone(UTC)==expected else "aware_wrong_end"]+=1
+        if len(examples)<5:examples.add(value)
+    return {"counts":dict(counts),"timestamp_examples":sorted(examples),"fields":sorted(fields),"expected_end_utc":expected.isoformat()}
+
 RUNS=("II","SF","R1","RF")
 
 def select_observations(rows,*,date,period,run,units,received_at):
@@ -96,7 +117,7 @@ def main():
                 try:
                     rows,received=request_observations(date,period,run)
                     _,diag=select_observations(rows,date=date,period=period,run=run,units=units,received_at=received)
-                    item["runs"][run]=diag
+                    item["runs"][run]={**diag,"timestamp_diagnostics":timestamp_diagnostics(rows,units,date,period,run)}
                 except Exception as exc:item["runs"][run]={"error":str(exc)}
             report["samples"].append(item)
             print("UK_SETTLEMENT_SLOT="+json.dumps(item,separators=(",",":"),allow_nan=False),flush=True)

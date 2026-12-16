@@ -1,0 +1,435 @@
+{
+  "status": "retrospective_forecast_index_sensitivity",
+  "source": "https://zenodo.org/records/13950764",
+  "input_sha256": "714c619c084b781c9a5814aa35f3ca274149823bb7dfa96cbe0f083f82831c68",
+  "source_schema": {
+    "dwd_icon_eu_hornsea_1_20231027_20240108.nc": [
+      "RelativeHumidity",
+      "Temperature",
+      "WindDirection",
+      "WindDirection:100",
+      "WindSpeed",
+      "WindSpeed:100"
+    ],
+    "dwd_icon_eu_hornsea_1_20240129_20240519.nc": [
+      "RelativeHumidity",
+      "Temperature",
+      "WindDirection",
+      "WindDirection:100",
+      "WindSpeed",
+      "WindSpeed:100"
+    ],
+    "Energy_Data_20200920_20240118.csv": [
+      "dtm",
+      "MIP",
+      "Solar_MW",
+      "Solar_capacity_mwp",
+      "Solar_installedcapacity_mwp",
+      "Wind_MW",
+      "SS_Price",
+      "boa_MWh",
+      "DA_Price"
+    ],
+    "Energy_Data_20240119_20240519.csv": [
+      "dtm",
+      "MIP",
+      "Solar_MW",
+      "Solar_installedcapacity_mwp",
+      "Solar_capacity_mwp",
+      "Wind_MW",
+      "SS_Price",
+      "boa_MWh",
+      "DA_Price"
+    ]
+  },
+  "commitment_mw": 480,
+  "payout_gbp": 1000,
+  "historical_estimate": {
+    "generation_deficit_frequency": 0.3398972602739726,
+    "mean_deficit_mwh": 51.473602168949775,
+    "price_valuations": {
+      "day_ahead": {
+        "mean_positive_price_proxy_gbp": 5025.952382137557,
+        "mean_signed_valuation_gbp": 5021.103423387556,
+        "negative_price_intervals": 80,
+        "negative_price_deficit_intervals": 16
+      },
+      "imbalance": {
+        "mean_positive_price_proxy_gbp": 5191.751606021116,
+        "mean_signed_valuation_gbp": 5182.655834539952,
+        "negative_price_intervals": 270,
+        "negative_price_deficit_intervals": 11
+      }
+    },
+    "thresholds": [
+      {
+        "threshold_mps": 4,
+        "intervals": 3504,
+        "trigger_count": 295,
+        "trigger_frequency": 0.08418949771689498,
+        "payout_without_deficit_count": 14,
+        "deficit_without_payout_count": 910,
+        "both": 281,
+        "neither": 2299,
+        "false_trigger_given_no_deficit": 0.0060527453523562475,
+        "missed_trigger_given_deficit": 0.764063811922754,
+        "no_deficit_given_trigger": 0.04745762711864407,
+        "mean_payout_gbp": 84.18949771689498,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5025.952382137557,
+            "mean_absolute_gap_gbp": 4949.753752000571,
+            "mean_uncovered_proxy_gbp": 4945.758318210616,
+            "payout_to_proxy_ratio": 0.0167509541109279
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5191.751606021116,
+            "mean_absolute_gap_gbp": 5117.265304651252,
+            "mean_uncovered_proxy_gbp": 5112.413706477737,
+            "payout_to_proxy_ratio": 0.016216010338255878
+          }
+        }
+      },
+      {
+        "threshold_mps": 5,
+        "intervals": 3504,
+        "trigger_count": 447,
+        "trigger_frequency": 0.12756849315068494,
+        "payout_without_deficit_count": 23,
+        "deficit_without_payout_count": 767,
+        "both": 424,
+        "neither": 2290,
+        "false_trigger_given_no_deficit": 0.009943795936013834,
+        "missed_trigger_given_deficit": 0.6439966414777498,
+        "no_deficit_given_trigger": 0.05145413870246085,
+        "mean_payout_gbp": 127.56849315068493,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5025.952382137557,
+            "mean_absolute_gap_gbp": 4911.511742868151,
+            "mean_uncovered_proxy_gbp": 4904.947815927511,
+            "payout_to_proxy_ratio": 0.025381954195202616
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5191.751606021116,
+            "mean_absolute_gap_gbp": 5080.078290952622,
+            "mean_uncovered_proxy_gbp": 5072.130701911527,
+            "payout_to_proxy_ratio": 0.024571378376950434
+          }
+        }
+      },
+      {
+        "threshold_mps": 6,
+        "intervals": 3504,
+        "trigger_count": 639,
+        "trigger_frequency": 0.18236301369863014,
+        "payout_without_deficit_count": 31,
+        "deficit_without_payout_count": 583,
+        "both": 608,
+        "neither": 2282,
+        "false_trigger_given_no_deficit": 0.01340250756593169,
+        "missed_trigger_given_deficit": 0.489504617968094,
+        "no_deficit_given_trigger": 0.048513302034428794,
+        "mean_payout_gbp": 182.36301369863014,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5025.952382137557,
+            "mean_absolute_gap_gbp": 4862.54135883847,
+            "mean_uncovered_proxy_gbp": 4853.065363638699,
+            "payout_to_proxy_ratio": 0.03628427009112857
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5191.751606021116,
+            "mean_absolute_gap_gbp": 5031.198937442348,
+            "mean_uncovered_proxy_gbp": 5020.293764882417,
+            "payout_to_proxy_ratio": 0.035125527478459345
+          }
+        }
+      },
+      {
+        "threshold_mps": 7,
+        "intervals": 3504,
+        "trigger_count": 805,
+        "trigger_frequency": 0.22973744292237444,
+        "payout_without_deficit_count": 61,
+        "deficit_without_payout_count": 447,
+        "both": 744,
+        "neither": 2252,
+        "false_trigger_given_no_deficit": 0.02637267617812365,
+        "missed_trigger_given_deficit": 0.37531486146095716,
+        "no_deficit_given_trigger": 0.07577639751552795,
+        "mean_payout_gbp": 229.73744292237444,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5025.952382137557,
+            "mean_absolute_gap_gbp": 4833.420785488014,
+            "mean_uncovered_proxy_gbp": 4814.817862351599,
+            "payout_to_proxy_ratio": 0.04571023070948122
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5191.751606021116,
+            "mean_absolute_gap_gbp": 5004.664240672943,
+            "mean_uncovered_proxy_gbp": 4983.339201885841,
+            "payout_to_proxy_ratio": 0.04425046888913892
+          }
+        }
+      },
+      {
+        "threshold_mps": 8,
+        "intervals": 3504,
+        "trigger_count": 1055,
+        "trigger_frequency": 0.3010844748858447,
+        "payout_without_deficit_count": 142,
+        "deficit_without_payout_count": 278,
+        "both": 913,
+        "neither": 2171,
+        "false_trigger_given_no_deficit": 0.061392131431041934,
+        "missed_trigger_given_deficit": 0.23341729638958858,
+        "no_deficit_given_trigger": 0.13459715639810427,
+        "mean_payout_gbp": 301.08447488584477,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5025.952382137557,
+            "mean_absolute_gap_gbp": 4811.751170253996,
+            "mean_uncovered_proxy_gbp": 4768.309538752854,
+            "payout_to_proxy_ratio": 0.05990595453230147
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5191.751606021116,
+            "mean_absolute_gap_gbp": 4985.959477659244,
+            "mean_uncovered_proxy_gbp": 4938.3133043972575,
+            "payout_to_proxy_ratio": 0.05799285053172865
+          }
+        }
+      },
+      {
+        "threshold_mps": 9,
+        "intervals": 3504,
+        "trigger_count": 1281,
+        "trigger_frequency": 0.3655821917808219,
+        "payout_without_deficit_count": 236,
+        "deficit_without_payout_count": 146,
+        "both": 1045,
+        "neither": 2077,
+        "false_trigger_given_no_deficit": 0.10203199308257674,
+        "missed_trigger_given_deficit": 0.12258606213266163,
+        "no_deficit_given_trigger": 0.18423106947697113,
+        "mean_payout_gbp": 365.5821917808219,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5025.952382137557,
+            "mean_absolute_gap_gbp": 4805.269340967466,
+            "mean_uncovered_proxy_gbp": 4732.8197656621,
+            "payout_to_proxy_ratio": 0.07273888886813099
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5191.751606021116,
+            "mean_absolute_gap_gbp": 4978.5589438393645,
+            "mean_uncovered_proxy_gbp": 4902.364179039829,
+            "payout_to_proxy_ratio": 0.07041596353662977
+          }
+        }
+      }
+    ]
+  },
+  "retrospective_test": {
+    "generation_deficit_frequency": 0.49573863636363635,
+    "mean_deficit_mwh": 75.10317826704545,
+    "price_valuations": {
+      "day_ahead": {
+        "mean_positive_price_proxy_gbp": 5174.681712125946,
+        "mean_signed_valuation_gbp": 5160.533957085701,
+        "negative_price_intervals": 120,
+        "negative_price_deficit_intervals": 36
+      },
+      "imbalance": {
+        "mean_positive_price_proxy_gbp": 5103.35425320235,
+        "mean_signed_valuation_gbp": 5030.863048805919,
+        "negative_price_intervals": 339,
+        "negative_price_deficit_intervals": 60
+      }
+    },
+    "thresholds": [
+      {
+        "threshold_mps": 4,
+        "intervals": 4224,
+        "trigger_count": 616,
+        "trigger_frequency": 0.14583333333333334,
+        "payout_without_deficit_count": 3,
+        "deficit_without_payout_count": 1481,
+        "both": 613,
+        "neither": 2127,
+        "false_trigger_given_no_deficit": 0.0014084507042253522,
+        "missed_trigger_given_deficit": 0.707258834765998,
+        "no_deficit_given_trigger": 0.00487012987012987,
+        "mean_payout_gbp": 145.83333333333334,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5174.681712125946,
+            "mean_absolute_gap_gbp": 5030.268833338067,
+            "mean_uncovered_proxy_gbp": 5029.55860606534,
+            "payout_to_proxy_ratio": 0.028182087603880804
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5103.35425320235,
+            "mean_absolute_gap_gbp": 4960.828142406896,
+            "mean_uncovered_proxy_gbp": 4959.174531137956,
+            "payout_to_proxy_ratio": 0.028575976915931917
+          }
+        }
+      },
+      {
+        "threshold_mps": 5,
+        "intervals": 4224,
+        "trigger_count": 848,
+        "trigger_frequency": 0.20075757575757575,
+        "payout_without_deficit_count": 16,
+        "deficit_without_payout_count": 1262,
+        "both": 832,
+        "neither": 2114,
+        "false_trigger_given_no_deficit": 0.007511737089201878,
+        "missed_trigger_given_deficit": 0.6026743075453678,
+        "no_deficit_given_trigger": 0.018867924528301886,
+        "mean_payout_gbp": 200.75757575757575,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5174.681712125946,
+            "mean_absolute_gap_gbp": 4982.278946122159,
+            "mean_uncovered_proxy_gbp": 4978.101541245266,
+            "payout_to_proxy_ratio": 0.0387961205975502
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5103.35425320235,
+            "mean_absolute_gap_gbp": 4914.354317984547,
+            "mean_uncovered_proxy_gbp": 4908.475497714662,
+            "payout_to_proxy_ratio": 0.03933835783232186
+          }
+        }
+      },
+      {
+        "threshold_mps": 6,
+        "intervals": 4224,
+        "trigger_count": 1093,
+        "trigger_frequency": 0.2587594696969697,
+        "payout_without_deficit_count": 34,
+        "deficit_without_payout_count": 1035,
+        "both": 1059,
+        "neither": 2096,
+        "false_trigger_given_no_deficit": 0.01596244131455399,
+        "missed_trigger_given_deficit": 0.49426934097421205,
+        "no_deficit_given_trigger": 0.03110704483074108,
+        "mean_payout_gbp": 258.7594696969697,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5174.681712125946,
+            "mean_absolute_gap_gbp": 4933.285158726326,
+            "mean_uncovered_proxy_gbp": 4924.603700577652,
+            "payout_to_proxy_ratio": 0.050004905440002786
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5103.35425320235,
+            "mean_absolute_gap_gbp": 4868.758721933412,
+            "mean_uncovered_proxy_gbp": 4856.676752719396,
+            "payout_to_proxy_ratio": 0.05070380319661296
+          }
+        }
+      },
+      {
+        "threshold_mps": 7,
+        "intervals": 4224,
+        "trigger_count": 1380,
+        "trigger_frequency": 0.32670454545454547,
+        "payout_without_deficit_count": 62,
+        "deficit_without_payout_count": 776,
+        "both": 1318,
+        "neither": 2068,
+        "false_trigger_given_no_deficit": 0.02910798122065728,
+        "missed_trigger_given_deficit": 0.37058261700095513,
+        "no_deficit_given_trigger": 0.04492753623188406,
+        "mean_payout_gbp": 326.70454545454544,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5174.681712125946,
+            "mean_absolute_gap_gbp": 4880.972932002842,
+            "mean_uncovered_proxy_gbp": 4864.475049337122,
+            "payout_to_proxy_ratio": 0.06313519625544725
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5103.35425320235,
+            "mean_absolute_gap_gbp": 4820.826471329321,
+            "mean_uncovered_proxy_gbp": 4798.738089538562,
+            "payout_to_proxy_ratio": 0.06401761062335397
+          }
+        }
+      },
+      {
+        "threshold_mps": 8,
+        "intervals": 4224,
+        "trigger_count": 1679,
+        "trigger_frequency": 0.3974905303030303,
+        "payout_without_deficit_count": 130,
+        "deficit_without_payout_count": 545,
+        "both": 1549,
+        "neither": 2000,
+        "false_trigger_given_no_deficit": 0.06103286384976526,
+        "missed_trigger_given_deficit": 0.2602674307545368,
+        "no_deficit_given_trigger": 0.07742703990470517,
+        "mean_payout_gbp": 397.4905303030303,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5174.681712125946,
+            "mean_absolute_gap_gbp": 4847.284301245266,
+            "mean_uncovered_proxy_gbp": 4812.237741534091,
+            "payout_to_proxy_ratio": 0.07681448877746083
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5103.35425320235,
+            "mean_absolute_gap_gbp": 4790.950773895609,
+            "mean_uncovered_proxy_gbp": 4748.407248397464,
+            "payout_to_proxy_ratio": 0.07788809292508066
+          }
+        }
+      },
+      {
+        "threshold_mps": 9,
+        "intervals": 4224,
+        "trigger_count": 1977,
+        "trigger_frequency": 0.4680397727272727,
+        "payout_without_deficit_count": 252,
+        "deficit_without_payout_count": 369,
+        "both": 1725,
+        "neither": 1878,
+        "false_trigger_given_no_deficit": 0.11830985915492957,
+        "missed_trigger_given_deficit": 0.17621776504297995,
+        "no_deficit_given_trigger": 0.1274658573596358,
+        "mean_payout_gbp": 468.03977272727275,
+        "price_proxy_comparison": {
+          "day_ahead": {
+            "mean_proxy_gbp": 5174.681712125946,
+            "mean_absolute_gap_gbp": 4839.079654545454,
+            "mean_uncovered_proxy_gbp": 4772.860796972065,
+            "payout_to_proxy_ratio": 0.0904480311572603
+          },
+          "imbalance": {
+            "mean_proxy_gbp": 5103.35425320235,
+            "mean_absolute_gap_gbp": 4785.966783137569,
+            "mean_uncovered_proxy_gbp": 4710.640631806323,
+            "payout_to_proxy_ratio": 0.09171218565389189
+          }
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Forecast index only; no independently verified observed wind in matched inputs.",
+    "HEFTcom reports export cable fault from Jan 19 2024 and negative-price shutdowns; not all shortfalls weather driven.",
+    "Price proxy values missing generation against assumed commitment at observed day-ahead reference and imbalance prices; not actual lost revenue or actual insured loss.",
+    "Negative price clipped at zero for nonnegative proxy; signed alternative also reported. No assumed sale or settlement contract.",
+    "Previously inspected sample; thresholds descriptive, no selection or optimization. No commercial or prospective claim."
+  ],
+  "provenance": {
+    "run_id": 49720495474,
+    "job_id": 153162624670,
+    "commit": "241687d96e6b5f78ae86048ab8991219f847f138"
+  }
+}

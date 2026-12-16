@@ -1,0 +1,400 @@
+{
+  "status": "current_settlement_feasibility_only",
+  "started_at": "2026-12-16T02:37:53.774682+00:00",
+  "samples": [
+    {
+      "date": "2026-12-09",
+      "period": 13,
+      "age_days": 7,
+      "runs": {
+        "II": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-12-09T06:30:00+00:00"
+          }
+        },
+        "SF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-12-09T06:30:00+00:00"
+          }
+        },
+        "R1": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-12-09T06:30:00+00:00"
+          }
+        },
+        "RF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-12-09T06:30:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "period": 37,
+      "age_days": 21,
+      "runs": {
+        "II": {
+          "planned_units": 233,
+          "source_rows": 9645,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "invalid_end": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 9645,
+            "eligible_units": 233,
+            "missing_units": 0,
+            "naive_utc_normalized": 233,
+            "without_source_publication": 0,
+            "negative_quantity": 11
+          },
+          "timestamp_diagnostics": {
+            "counts": {
+              "naive_end": 233,
+              "naive_wall_clock_matches_utc": 233,
+              "naive_wall_clock_matches_uk": 233
+            },
+            "timestamp_examples": [
+              "2026-11-25T18:30:00"
+            ],
+            "fields": [
+              "bmUnit",
+              "dataset",
+              "halfHourEndTime",
+              "nationalGridBmUnitId",
+              "psrType",
+              "publishTime",
+              "quantity",
+              "settlementDate",
+              "settlementPeriod",
+              "settlementRunType"
+            ],
+            "expected_end_utc": "2026-11-25T18:30:00+00:00"
+          }
+        },
+        "SF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-11-25T18:30:00+00:00"
+          }
+        },
+        "R1": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-11-25T18:30:00+00:00"
+          }
+        },
+        "RF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-11-25T18:30:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "period": 13,
+      "age_days": 45,
+      "runs": {
+        "II": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-11-01T06:30:00+00:00"
+          }
+        },
+        "SF": {
+          "planned_units": 233,
+          "source_rows": 9337,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "invalid_end": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 9337,
+            "eligible_units": 233,
+            "missing_units": 0,
+            "naive_utc_normalized": 233,
+            "without_source_publication": 0,
+            "negative_quantity": 58
+          },
+          "timestamp_diagnostics": {
+            "counts": {
+              "naive_end": 233,
+              "naive_wall_clock_matches_utc": 233,
+              "naive_wall_clock_matches_uk": 233
+            },
+            "timestamp_examples": [
+              "2026-11-01T06:30:00"
+            ],
+            "fields": [
+              "bmUnit",
+              "dataset",
+              "halfHourEndTime",
+              "nationalGridBmUnitId",
+              "psrType",
+              "publishTime",
+              "quantity",
+              "settlementDate",
+              "settlementPeriod",
+              "settlementRunType"
+            ],
+            "expected_end_utc": "2026-11-01T06:30:00+00:00"
+          }
+        },
+        "R1": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-11-01T06:30:00+00:00"
+          }
+        },
+        "RF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-11-01T06:30:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "period": 37,
+      "age_days": 90,
+      "runs": {
+        "II": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-09-17T17:30:00+00:00"
+          }
+        },
+        "SF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-09-17T17:30:00+00:00"
+          }
+        },
+        "R1": {
+          "planned_units": 233,
+          "source_rows": 9189,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "invalid_end": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 9189,
+            "eligible_units": 233,
+            "missing_units": 0,
+            "naive_utc_normalized": 233,
+            "without_source_publication": 0,
+            "negative_quantity": 36
+          },
+          "timestamp_diagnostics": {
+            "counts": {
+              "naive_end": 233,
+              "naive_wall_clock_matches_utc": 233,
+              "naive_wall_clock_matches_uk": 0
+            },
+            "timestamp_examples": [
+              "2026-09-17T17:30:00"
+            ],
+            "fields": [
+              "bmUnit",
+              "dataset",
+              "halfHourEndTime",
+              "nationalGridBmUnitId",
+              "psrType",
+              "publishTime",
+              "quantity",
+              "settlementDate",
+              "settlementPeriod",
+              "settlementRunType"
+            ],
+            "expected_end_utc": "2026-09-17T17:30:00+00:00"
+          }
+        },
+        "RF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "experimental_naive_utc": {
+            "planned_units": 233,
+            "source_rows": 0,
+            "eligible_units": 0,
+            "missing_units": 233
+          },
+          "timestamp_diagnostics": {
+            "counts": {},
+            "timestamp_examples": [],
+            "fields": [],
+            "expected_end_utc": "2026-09-17T17:30:00+00:00"
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Current 14-day forecast IDs are a compatibility proxy only, not a frozen cohort.",
+    "Explicit run types queried separately, no fallback or substitution.",
+    "Receipt time records this probe, not historical availability; missing source publication is not imputed.",
+    "Availability at four sampled ages cannot establish routine latency or metering equivalence.",
+    "Experimental naive UTC normalization requires exact settlementDate, settlementPeriod and expected UTC end; default remains strict.",
+    "Aggregate counts only; no ongoing collection, actual pilot or rights clearance."
+  ],
+  "current_forecast_units": 233,
+  "provenance": {
+    "run_id": 49703173446,
+    "job_id": 153105238154,
+    "commit": "92683fcf59556c946aefd282b445306a74a4eb15",
+    "verified_on": "2026-12-15"
+  }
+}

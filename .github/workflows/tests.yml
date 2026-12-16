@@ -970,3 +970,17 @@ jobs:
           python-version: '3.12'
       - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
       - run: python -m unittest test_prospective_risk_models test_prospective_risk_panel test_prospective_risk_ledger -v
+  private-risk-artifact:
+    if: contains(github.event.head_commit.message, '[private-risk-artifact]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
+      - run: python -m unittest test_private_risk_artifact test_prospective_risk_models -v

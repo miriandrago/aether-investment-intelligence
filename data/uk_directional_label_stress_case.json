@@ -1,0 +1,1860 @@
+{
+  "status": "fixed_prediction_directional_label_stress",
+  "limitations": [
+    "Uniform signed generation shifts as fractions of reported capacity; synthetic, not measured revision errors.",
+    "Fixed trained models and already inspected retrospective test dates; not independent validation.",
+    "Signed generation retained, no clipping to physical capacity. No financial or operational guarantee.",
+    "Equal-date and leave-one-date-out comparisons are descriptive, not confidence intervals."
+  ],
+  "input_sha256": "dafd01a2f1a599bb52e16ac0649833cc27235795e04f750fc08184ca7eb447ee",
+  "rows": [
+    6995,
+    8360,
+    7533
+  ],
+  "scenarios": {
+    "-0.05": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.008356041570421956,
+            "leave_one_day_out_gain_range": [
+              0.0075978082783187025,
+              0.009255904352616263
+            ],
+            "days_improved": 30
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0010753294238185248,
+            "leave_one_day_out_gain_range": [
+              0.0010060625291425191,
+              0.0011559072466832392
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.013836489252427987,
+            "leave_one_day_out_gain_range": [
+              0.012051022204142735,
+              0.014944095602778842
+            ],
+            "days_improved": 24
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003739993858378985,
+            "leave_one_day_out_gain_range": [
+              0.0035229268854143586,
+              0.0038669151490429233
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0063530888499342885,
+            "leave_one_day_out_gain_range": [
+              0.005459046051548543,
+              0.006843334027013164
+            ],
+            "days_improved": 25
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0019345550648431303,
+            "leave_one_day_out_gain_range": [
+              0.0018097536681018235,
+              0.0020624190404263196
+            ],
+            "days_improved": 34
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.008766385031751096,
+            "leave_one_day_out_gain_range": [
+              0.007351222462176783,
+              0.009636954409856884
+            ],
+            "days_improved": 19
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.005064841487243326,
+            "leave_one_day_out_gain_range": [
+              0.004822460835683692,
+              0.0052420226353690706
+            ],
+            "days_improved": 33
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.003945870436382619,
+            "leave_one_day_out_gain_range": [
+              0.0029696751690319345,
+              0.00438613144159002
+            ],
+            "days_improved": 20
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.002679471400528672,
+            "leave_one_day_out_gain_range": [
+              0.0024592335794827685,
+              0.0028660483585969993
+            ],
+            "days_improved": 34
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.004901082476821549,
+            "leave_one_day_out_gain_range": [
+              0.0035680488822713106,
+              0.005545936167029146
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.00545433124035856,
+            "leave_one_day_out_gain_range": [
+              0.0052133542177865465,
+              0.00569544180900747
+            ],
+            "days_improved": 33
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0014563941278888147,
+            "leave_one_day_out_gain_range": [
+              0.0007409851144073345,
+              0.0019769536096390827
+            ],
+            "days_improved": 17
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0035345171028951477,
+            "leave_one_day_out_gain_range": [
+              0.0031952772350205528,
+              0.003760090223849069
+            ],
+            "days_improved": 33
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.001554029068401178,
+            "leave_one_day_out_gain_range": [
+              0.0009205166038292979,
+              0.001969694135836158
+            ],
+            "days_improved": 17
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.005390483502708701,
+            "leave_one_day_out_gain_range": [
+              0.005049760289671044,
+              0.0056368033796114336
+            ],
+            "days_improved": 31
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0005778610256720109,
+            "leave_one_day_out_gain_range": [
+              -0.00014860761171933877,
+              0.001089620229283151
+            ],
+            "days_improved": 16
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0040437656653912225,
+            "leave_one_day_out_gain_range": [
+              0.003596379326976363,
+              0.004326145679573934
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0003865657746630239,
+            "leave_one_day_out_gain_range": [
+              -0.0002756446581745963,
+              0.0007574990616860653
+            ],
+            "days_improved": 14
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004760269902236196,
+            "leave_one_day_out_gain_range": [
+              0.0043453500207044655,
+              0.005008540836834351
+            ],
+            "days_improved": 31
+          }
+        }
+      }
+    },
+    "-0.02": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.008489221994974575,
+            "leave_one_day_out_gain_range": [
+              0.007729825199674375,
+              0.009389803681462548
+            ],
+            "days_improved": 29
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0008859987860799454,
+            "leave_one_day_out_gain_range": [
+              0.0008404677227702572,
+              0.0009452500841141952
+            ],
+            "days_improved": 33
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.01711155441305794,
+            "leave_one_day_out_gain_range": [
+              0.0154441116408886,
+              0.018153154340374778
+            ],
+            "days_improved": 30
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0031231027899316856,
+            "leave_one_day_out_gain_range": [
+              0.002980488561688767,
+              0.003220249871870395
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.007008797294657917,
+            "leave_one_day_out_gain_range": [
+              0.006082686178599787,
+              0.007459825515684785
+            ],
+            "days_improved": 27
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0016355571058110844,
+            "leave_one_day_out_gain_range": [
+              0.0015216572740981787,
+              0.0017388474287768562
+            ],
+            "days_improved": 34
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.010333128663890755,
+            "leave_one_day_out_gain_range": [
+              0.00882976930508842,
+              0.011203220736596617
+            ],
+            "days_improved": 22
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004414062878413694,
+            "leave_one_day_out_gain_range": [
+              0.004250297480211426,
+              0.00455415689843273
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0037992432519397346,
+            "leave_one_day_out_gain_range": [
+              0.0028289454968782267,
+              0.0042481712010829205
+            ],
+            "days_improved": 19
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.002409070649159972,
+            "leave_one_day_out_gain_range": [
+              0.002206340969412595,
+              0.002568911359074619
+            ],
+            "days_improved": 33
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0054196268362118345,
+            "leave_one_day_out_gain_range": [
+              0.004142239685593298,
+              0.0060753257815538975
+            ],
+            "days_improved": 19
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004959488758619398,
+            "leave_one_day_out_gain_range": [
+              0.004682650414915036,
+              0.005137156387996188
+            ],
+            "days_improved": 33
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.001360679506143427,
+            "leave_one_day_out_gain_range": [
+              0.0006512939359089135,
+              0.0018909696701427028
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003212464709221604,
+            "leave_one_day_out_gain_range": [
+              0.002894381207410929,
+              0.003410368775287431
+            ],
+            "days_improved": 34
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0017504832259068103,
+            "leave_one_day_out_gain_range": [
+              0.0010963049263180706,
+              0.002105317375048023
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004960739051979308,
+            "leave_one_day_out_gain_range": [
+              0.004575160226325152,
+              0.0051536097001505425
+            ],
+            "days_improved": 32
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0001680492445325332,
+            "leave_one_day_out_gain_range": [
+              -0.0005427957952731192,
+              0.0006873794222084745
+            ],
+            "days_improved": 14
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0038049348225731028,
+            "leave_one_day_out_gain_range": [
+              0.0033805462929273372,
+              0.004059674928035074
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": -0.00014002167899725075,
+            "leave_one_day_out_gain_range": [
+              -0.0006999023469036796,
+              0.00020840020385727164
+            ],
+            "days_improved": 13
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0044948839683809205,
+            "leave_one_day_out_gain_range": [
+              0.00402267968038078,
+              0.0047297579745931
+            ],
+            "days_improved": 31
+          }
+        }
+      }
+    },
+    "-0.01": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.008566081760656437,
+            "leave_one_day_out_gain_range": [
+              0.007808880958661433,
+              0.009468859440449607
+            ],
+            "days_improved": 29
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0008209924544422949,
+            "leave_one_day_out_gain_range": [
+              0.0007777104694253163,
+              0.0008730826767700096
+            ],
+            "days_improved": 33
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.018518947405157204,
+            "leave_one_day_out_gain_range": [
+              0.01689171586133355,
+              0.01960075856081973
+            ],
+            "days_improved": 29
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0029059265860698577,
+            "leave_one_day_out_gain_range": [
+              0.002787395077360612,
+              0.002992915579152516
+            ],
+            "days_improved": 35
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.006769207260864434,
+            "leave_one_day_out_gain_range": [
+              0.005860793935563103,
+              0.007217467958648173
+            ],
+            "days_improved": 25
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0015341355711391098,
+            "leave_one_day_out_gain_range": [
+              0.0014238562280747867,
+              0.001629201009356342
+            ],
+            "days_improved": 33
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.010764231222825637,
+            "leave_one_day_out_gain_range": [
+              0.00922647178042924,
+              0.01162579971325183
+            ],
+            "days_improved": 23
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004188110678125478,
+            "leave_one_day_out_gain_range": [
+              0.004050713959948597,
+              0.00431644505044989
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.003812003859874883,
+            "leave_one_day_out_gain_range": [
+              0.0029306732670618466,
+              0.004261296397816216
+            ],
+            "days_improved": 20
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0023182475427356904,
+            "leave_one_day_out_gain_range": [
+              0.0021212485494960976,
+              0.002469296836152424
+            ],
+            "days_improved": 33
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.005595922800897159,
+            "leave_one_day_out_gain_range": [
+              0.00441947063590972,
+              0.00625665877380166
+            ],
+            "days_improved": 20
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004787429519721364,
+            "leave_one_day_out_gain_range": [
+              0.004498879836657787,
+              0.004947842557216081
+            ],
+            "days_improved": 32
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0014915090640009612,
+            "leave_one_day_out_gain_range": [
+              0.0007858614811338058,
+              0.0020174101812084877
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003103175630510135,
+            "leave_one_day_out_gain_range": [
+              0.00279197821180666,
+              0.003291801298827922
+            ],
+            "days_improved": 34
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0019092971369001487,
+            "leave_one_day_out_gain_range": [
+              0.0012506310171720948,
+              0.002282225080343573
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004810530824346508,
+            "leave_one_day_out_gain_range": [
+              0.004410190608315093,
+              0.004997916445632675
+            ],
+            "days_improved": 32
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.00016367710477877863,
+            "leave_one_day_out_gain_range": [
+              -0.0005472928533055521,
+              0.0006828823641760412
+            ],
+            "days_improved": 15
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0037226807451754295,
+            "leave_one_day_out_gain_range": [
+              0.003305938905707695,
+              0.003968165125316559
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": -0.0002724205828039249,
+            "leave_one_day_out_gain_range": [
+              -0.0008360840765334015,
+              0.00007221847422754962
+            ],
+            "days_improved": 14
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0044004675071774935,
+            "leave_one_day_out_gain_range": [
+              0.0039112786266349295,
+              0.004630631708121691
+            ],
+            "days_improved": 31
+          }
+        }
+      }
+    },
+    "-0.005": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.008822868775285896,
+            "leave_one_day_out_gain_range": [
+              0.008073004745137448,
+              0.009732983226925621
+            ],
+            "days_improved": 30
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0007880633431578296,
+            "leave_one_day_out_gain_range": [
+              0.0007458937274167594,
+              0.0008365608577618299
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.019108271010214187,
+            "leave_one_day_out_gain_range": [
+              0.017497877283677885,
+              0.02020691998316406
+            ],
+            "days_improved": 30
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0027950891145322363,
+            "leave_one_day_out_gain_range": [
+              0.0026885527347891808,
+              0.0028769979476059994
+            ],
+            "days_improved": 35
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.006966483423305704,
+            "leave_one_day_out_gain_range": [
+              0.0060637065597884095,
+              0.007416552964013838
+            ],
+            "days_improved": 24
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0014831501680978444,
+            "leave_one_day_out_gain_range": [
+              0.0013747013782050123,
+              0.0015740953172063692
+            ],
+            "days_improved": 33
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.01111921200589626,
+            "leave_one_day_out_gain_range": [
+              0.009591594871587597,
+              0.012024146811214434
+            ],
+            "days_improved": 24
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004073244955463837,
+            "leave_one_day_out_gain_range": [
+              0.00393230677831453,
+              0.0041956780155308505
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0038185483628129808,
+            "leave_one_day_out_gain_range": [
+              0.0029374047557981756,
+              0.004226272894389598
+            ],
+            "days_improved": 21
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0022726873888076924,
+            "leave_one_day_out_gain_range": [
+              0.0020784616624227588,
+              0.0024193367282407314
+            ],
+            "days_improved": 33
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.005803030586461792,
+            "leave_one_day_out_gain_range": [
+              0.004632495786776198,
+              0.006399658411918298
+            ],
+            "days_improved": 20
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004699892305608605,
+            "leave_one_day_out_gain_range": [
+              0.004405630915401845,
+              0.004853115387383812
+            ],
+            "days_improved": 32
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0015158868394063792,
+            "leave_one_day_out_gain_range": [
+              0.0008309843275125545,
+              0.0020284729433855102
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003048370339653754,
+            "leave_one_day_out_gain_range": [
+              0.002740635024746509,
+              0.0032323522161975034
+            ],
+            "days_improved": 34
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0019854385411512635,
+            "leave_one_day_out_gain_range": [
+              0.0012718717086752029,
+              0.0023633630233253844
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0047341986189836744,
+            "leave_one_day_out_gain_range": [
+              0.004326579498533594,
+              0.004918771506319511
+            ],
+            "days_improved": 32
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.00011164363241941333,
+            "leave_one_day_out_gain_range": [
+              -0.0006135278402528078,
+              0.000629362221177837
+            ],
+            "days_improved": 15
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0036808545867762906,
+            "leave_one_day_out_gain_range": [
+              0.003268073821672352,
+              0.003921691129408418
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": -0.0003008242708551823,
+            "leave_one_day_out_gain_range": [
+              -0.0008613742055384599,
+              0.000043003252231970616
+            ],
+            "days_improved": 14
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004351957610669173,
+            "leave_one_day_out_gain_range": [
+              0.003854912787120517,
+              0.004579729718524906
+            ],
+            "days_improved": 32
+          }
+        }
+      }
+    },
+    "0.0": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.009092073217285454,
+            "leave_one_day_out_gain_range": [
+              0.008349900742622708,
+              0.009975447951517651
+            ],
+            "days_improved": 30
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0007545553115881683,
+            "leave_one_day_out_gain_range": [
+              0.0007134815245434292,
+              0.000799452514117135
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.019851336914455384,
+            "leave_one_day_out_gain_range": [
+              0.01826217364232597,
+              0.020951932749229556
+            ],
+            "days_improved": 31
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0026827228783695696,
+            "leave_one_day_out_gain_range": [
+              0.002588137948603417,
+              0.002759530162358421
+            ],
+            "days_improved": 35
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.006973557368752211,
+            "leave_one_day_out_gain_range": [
+              0.006063952048477392,
+              0.007438371721389585
+            ],
+            "days_improved": 23
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0014318980235059958,
+            "leave_one_day_out_gain_range": [
+              0.0013252721655974962,
+              0.0015187152623186548
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.01135715197688699,
+            "leave_one_day_out_gain_range": [
+              0.009836333127463778,
+              0.012268885067090615
+            ],
+            "days_improved": 25
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003957205767681675,
+            "leave_one_day_out_gain_range": [
+              0.0038117560806007595,
+              0.0040754419361884765
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.003871169672564366,
+            "leave_one_day_out_gain_range": [
+              0.0030243141383488642,
+              0.004319590298604207
+            ],
+            "days_improved": 21
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0022268189078731445,
+            "leave_one_day_out_gain_range": [
+              0.002035364801598209,
+              0.0023690594839794435
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.00599564615923954,
+            "leave_one_day_out_gain_range": [
+              0.004828804007392719,
+              0.006597777286775411
+            ],
+            "days_improved": 20
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004610975863874686,
+            "leave_one_day_out_gain_range": [
+              0.004310963360021285,
+              0.004757493882253158
+            ],
+            "days_improved": 32
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0014821858901811976,
+            "leave_one_day_out_gain_range": [
+              0.000836769918028496,
+              0.001958169578265132
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0029934299488593185,
+            "leave_one_day_out_gain_range": [
+              0.0026893456119733206,
+              0.0031727641736307988
+            ],
+            "days_improved": 33
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0021454137395272373,
+            "leave_one_day_out_gain_range": [
+              0.0014095111916830427,
+              0.002516847089746581
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004656777361778134,
+            "leave_one_day_out_gain_range": [
+              0.0042418482211424545,
+              0.0048385063993967095
+            ],
+            "days_improved": 32
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.00013433950294870227,
+            "leave_one_day_out_gain_range": [
+              -0.0005901835162798249,
+              0.0006326981408805757
+            ],
+            "days_improved": 15
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003638720860541073,
+            "leave_one_day_out_gain_range": [
+              0.003229926480337304,
+              0.0038749007780117394
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": -0.00033697173478707974,
+            "leave_one_day_out_gain_range": [
+              -0.0008985544541541258,
+              -0.000010179650422435843
+            ],
+            "days_improved": 14
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004302626867858685,
+            "leave_one_day_out_gain_range": [
+              0.003798025426254942,
+              0.004527983429874458
+            ],
+            "days_improved": 32
+          }
+        }
+      }
+    },
+    "0.005": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.009161114104724925,
+            "leave_one_day_out_gain_range": [
+              0.008420914226846163,
+              0.010046461435741106
+            ],
+            "days_improved": 30
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0007206547955763719,
+            "leave_one_day_out_gain_range": [
+              0.0006806656233867599,
+              0.000761954967322083
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.02029725628347262,
+            "leave_one_day_out_gain_range": [
+              0.0187208335647437,
+              0.021410592671647282
+            ],
+            "days_improved": 32
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.002569175860072771,
+            "leave_one_day_out_gain_range": [
+              0.0024865086436511186,
+              0.00264088129321421
+            ],
+            "days_improved": 36
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.006945481432747423,
+            "leave_one_day_out_gain_range": [
+              0.006097405104936265,
+              0.007463659671309194
+            ],
+            "days_improved": 24
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0013803655739104157,
+            "leave_one_day_out_gain_range": [
+              0.0012755700506612523,
+              0.0014630468937128162
+            ],
+            "days_improved": 31
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.011657319452826302,
+            "leave_one_day_out_gain_range": [
+              0.010099243378454189,
+              0.01257762875662819
+            ],
+            "days_improved": 25
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0038396325510734733,
+            "leave_one_day_out_gain_range": [
+              0.0036896275246659197,
+              0.003954178868784394
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.003772952416866114,
+            "leave_one_day_out_gain_range": [
+              0.002923290675344948,
+              0.004218566835600291
+            ],
+            "days_improved": 21
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.002180814342865425,
+            "leave_one_day_out_gain_range": [
+              0.0019921310382691334,
+              0.0023186422675286083
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.006278924432970515,
+            "leave_one_day_out_gain_range": [
+              0.0051024165281336985,
+              0.006866418938793564
+            ],
+            "days_improved": 20
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004520731126607509,
+            "leave_one_day_out_gain_range": [
+              0.004214977750458928,
+              0.004670625470561721
+            ],
+            "days_improved": 33
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0014508996669519664,
+            "leave_one_day_out_gain_range": [
+              0.00080893378612461,
+              0.0019271104097353768
+            ],
+            "days_improved": 17
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.002938220506225454,
+            "leave_one_day_out_gain_range": [
+              0.002637764706524062,
+              0.0031128993920292534
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.002173704723734833,
+            "leave_one_day_out_gain_range": [
+              0.001478381071565107,
+              0.0025157301556674103
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004578000312279904,
+            "leave_one_day_out_gain_range": [
+              0.004155926838974028,
+              0.0047580179524685275
+            ],
+            "days_improved": 32
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.00014911134465433613,
+            "leave_one_day_out_gain_range": [
+              -0.0005161764233002432,
+              0.0006478920352063704
+            ],
+            "days_improved": 16
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003596134492094921,
+            "leave_one_day_out_gain_range": [
+              0.0031912982428722275,
+              0.003827644851769528
+            ],
+            "days_improved": 32
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": -0.00033023607831731555,
+            "leave_one_day_out_gain_range": [
+              -0.0008258440571198533,
+              -0.0000032515466249640656
+            ],
+            "days_improved": 15
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004252693053557613,
+            "leave_one_day_out_gain_range": [
+              0.0037405177632847692,
+              0.0044756168391194145
+            ],
+            "days_improved": 32
+          }
+        }
+      }
+    },
+    "0.01": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.009312270472820747,
+            "leave_one_day_out_gain_range": [
+              0.008576389348316152,
+              0.01019012096894448
+            ],
+            "days_improved": 30
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0006864722524476483,
+            "leave_one_day_out_gain_range": [
+              0.0006475596371955371,
+              0.0007241783310032198
+            ],
+            "days_improved": 31
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.020604593280582697,
+            "leave_one_day_out_gain_range": [
+              0.019036951618914066,
+              0.02171367863429838
+            ],
+            "days_improved": 33
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.002454797233972501,
+            "leave_one_day_out_gain_range": [
+              0.002384023970672391,
+              0.002521377056043571
+            ],
+            "days_improved": 36
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.007213620227258756,
+            "leave_one_day_out_gain_range": [
+              0.006373205007862206,
+              0.007727016975983617
+            ],
+            "days_improved": 25
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0013284288462032518,
+            "leave_one_day_out_gain_range": [
+              0.001225459057274546,
+              0.001406962696192206
+            ],
+            "days_improved": 31
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.011919563449307955,
+            "leave_one_day_out_gain_range": [
+              0.010338295541692966,
+              0.012847365438723607
+            ],
+            "days_improved": 26
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003720677293074346,
+            "leave_one_day_out_gain_range": [
+              0.0035661184786721692,
+              0.003831502829588873
+            ],
+            "days_improved": 35
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0036620298695075543,
+            "leave_one_day_out_gain_range": [
+              0.0028091989123475722,
+              0.004147941424387429
+            ],
+            "days_improved": 21
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0021348798101758983,
+            "leave_one_day_out_gain_range": [
+              0.001948969308181627,
+              0.0022682970843193417
+            ],
+            "days_improved": 30
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.006414488714719035,
+            "leave_one_day_out_gain_range": [
+              0.0052418540750750345,
+              0.0069953409689011104
+            ],
+            "days_improved": 20
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004429328085863061,
+            "leave_one_day_out_gain_range": [
+              0.0041179285583297625,
+              0.004582565661007949
+            ],
+            "days_improved": 33
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.001617003970136306,
+            "leave_one_day_out_gain_range": [
+              0.0009797839265427882,
+              0.0020774205812464468
+            ],
+            "days_improved": 17
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0028825698762356116,
+            "leave_one_day_out_gain_range": [
+              0.002585707983877096,
+              0.0030525808177187023
+            ],
+            "days_improved": 31
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.002273904154296629,
+            "leave_one_day_out_gain_range": [
+              0.001582445917063571,
+              0.0026187924271023994
+            ],
+            "days_improved": 18
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0044982267621438655,
+            "leave_one_day_out_gain_range": [
+              0.004069102251468718,
+              0.004682204783291507
+            ],
+            "days_improved": 32
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.00012559423269398667,
+            "leave_one_day_out_gain_range": [
+              -0.0005903227526998325,
+              0.0006237030057614396
+            ],
+            "days_improved": 16
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0035535521019518096,
+            "leave_one_day_out_gain_range": [
+              0.003152570908647776,
+              0.0037803930174961572
+            ],
+            "days_improved": 31
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": -0.0003369589432678625,
+            "leave_one_day_out_gain_range": [
+              -0.0008543702302681174,
+              -0.000010166493431240925
+            ],
+            "days_improved": 15
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004202293337835296,
+            "leave_one_day_out_gain_range": [
+              0.0036825308874241713,
+              0.0044227710354739465
+            ],
+            "days_improved": 32
+          }
+        }
+      }
+    },
+    "0.02": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.009497301991047606,
+            "leave_one_day_out_gain_range": [
+              0.008762521052718648,
+              0.010431900211789934
+            ],
+            "days_improved": 29
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0006176357907188651,
+            "leave_one_day_out_gain_range": [
+              0.0005808861862352651,
+              0.0006481681523660318
+            ],
+            "days_improved": 30
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.022187841665328733,
+            "leave_one_day_out_gain_range": [
+              0.02064560330120014,
+              0.023315577144894798
+            ],
+            "days_improved": 34
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0022217738363987057,
+            "leave_one_day_out_gain_range": [
+              0.002170932771150633,
+              0.002279008072832952
+            ],
+            "days_improved": 36
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.006952009133362895,
+            "leave_one_day_out_gain_range": [
+              0.006121885679680456,
+              0.00743678887559645
+            ],
+            "days_improved": 25
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.001224179940235576,
+            "leave_one_day_out_gain_range": [
+              0.0011248837104552206,
+              0.0012943519374400531
+            ],
+            "days_improved": 30
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.012145004676749116,
+            "leave_one_day_out_gain_range": [
+              0.010570177947061016,
+              0.013089759325490086
+            ],
+            "days_improved": 26
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0034799297999831497,
+            "leave_one_day_out_gain_range": [
+              0.0033162629707052644,
+              0.0035832327176165183
+            ],
+            "days_improved": 35
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.003955795651324449,
+            "leave_one_day_out_gain_range": [
+              0.0031279231270071066,
+              0.004432685666467823
+            ],
+            "days_improved": 20
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0020422041135511235,
+            "leave_one_day_out_gain_range": [
+              0.0018618101272342314,
+              0.0021667835510703177
+            ],
+            "days_improved": 29
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.00690178046589661,
+            "leave_one_day_out_gain_range": [
+              0.005727853885459206,
+              0.007496555341540903
+            ],
+            "days_improved": 22
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004243160536420395,
+            "leave_one_day_out_gain_range": [
+              0.003920392762302888,
+              0.004402988444933184
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0015526756488722915,
+            "leave_one_day_out_gain_range": [
+              0.0009307096838874504,
+              0.002052258883941161
+            ],
+            "days_improved": 17
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.002770217739198751,
+            "leave_one_day_out_gain_range": [
+              0.0024804139241210365,
+              0.002930862766981648
+            ],
+            "days_improved": 29
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0023681941427654086,
+            "leave_one_day_out_gain_range": [
+              0.0016794299052028867,
+              0.0027157357785718397
+            ],
+            "days_improved": 19
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0043356171784753525,
+            "leave_one_day_out_gain_range": [
+              0.003892521785690671,
+              0.004527428462015422
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.00015618917192615354,
+            "leave_one_day_out_gain_range": [
+              -0.0006216175106120728,
+              0.0006551720861145255
+            ],
+            "days_improved": 16
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0034680459136104975,
+            "leave_one_day_out_gain_range": [
+              0.0030747496891509103,
+              0.003685538186378469
+            ],
+            "days_improved": 30
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": -0.00031204638703879605,
+            "leave_one_day_out_gain_range": [
+              -0.0008335207749809412,
+              0.00001545785011865602
+            ],
+            "days_improved": 15
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.004099640707003427,
+            "leave_one_day_out_gain_range": [
+              0.0035649098850587526,
+              0.0043242691853652305
+            ],
+            "days_improved": 32
+          }
+        }
+      }
+    },
+    "0.05": {
+      "0.25": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.01031318691191277,
+            "leave_one_day_out_gain_range": [
+              0.009474892740388517,
+              0.01116836212025743
+            ],
+            "days_improved": 30
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.00040628768775261324,
+            "leave_one_day_out_gain_range": [
+              0.0003546985118230747,
+              0.00044190503085497345
+            ],
+            "days_improved": 22
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.026576075649812323,
+            "leave_one_day_out_gain_range": [
+              0.024974321211734814,
+              0.027728561967344516
+            ],
+            "days_improved": 34
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0014876026437772962,
+            "leave_one_day_out_gain_range": [
+              0.0014139084073153084,
+              0.001550542556809431
+            ],
+            "days_improved": 34
+          }
+        }
+      },
+      "0.375": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.006991669124746298,
+            "leave_one_day_out_gain_range": [
+              0.006162678813674813,
+              0.007509876308267627
+            ],
+            "days_improved": 24
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0009065243498946872,
+            "leave_one_day_out_gain_range": [
+              0.0008106691238557414,
+              0.0009808710282308238
+            ],
+            "days_improved": 22
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.01383603750481329,
+            "leave_one_day_out_gain_range": [
+              0.012309525998784165,
+              0.014757154422184495
+            ],
+            "days_improved": 26
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.002729388295270019,
+            "leave_one_day_out_gain_range": [
+              0.0025385630975748876,
+              0.002838493385526773
+            ],
+            "days_improved": 33
+          }
+        }
+      },
+      "0.5": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.004098595809556355,
+            "leave_one_day_out_gain_range": [
+              0.0033518672707864914,
+              0.004469755887938809
+            ],
+            "days_improved": 20
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0017593458438461313,
+            "leave_one_day_out_gain_range": [
+              0.001594712962628214,
+              0.0018608821455210498
+            ],
+            "days_improved": 27
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.008304390005238667,
+            "leave_one_day_out_gain_range": [
+              0.007001833316670468,
+              0.008914370656539631
+            ],
+            "days_improved": 23
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0036545309998668044,
+            "leave_one_day_out_gain_range": [
+              0.003299610626849944,
+              0.0038333343164919194
+            ],
+            "days_improved": 33
+          }
+        }
+      },
+      "0.625": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.0014225740280553669,
+            "leave_one_day_out_gain_range": [
+              0.0008429535351025248,
+              0.0018865442336794432
+            ],
+            "days_improved": 16
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0024252146135623842,
+            "leave_one_day_out_gain_range": [
+              0.002157108697510743,
+              0.002557534851258249
+            ],
+            "days_improved": 27
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": 0.002095838473663686,
+            "leave_one_day_out_gain_range": [
+              0.0014169566845315344,
+              0.002471080837542059
+            ],
+            "days_improved": 19
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003826327033628666,
+            "leave_one_day_out_gain_range": [
+              0.0033422756703057025,
+              0.004041024921664835
+            ],
+            "days_improved": 30
+          }
+        }
+      },
+      "0.75": {
+        "empirical_direct": {
+          "brier": {
+            "equal_day_mean_gain": -0.00013628179363387154,
+            "leave_one_day_out_gain_range": [
+              -0.0008763241151294181,
+              0.00035434480725278543
+            ],
+            "days_improved": 17
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.003204444307287455,
+            "leave_one_day_out_gain_range": [
+              0.0028345922776805946,
+              0.003393688279117754
+            ],
+            "days_improved": 28
+          }
+        },
+        "linear_direct": {
+          "brier": {
+            "equal_day_mean_gain": -0.00046659578004218356,
+            "leave_one_day_out_gain_range": [
+              -0.000963277480243779,
+              -0.00012651512263099475
+            ],
+            "days_improved": 15
+          },
+          "shortfall_mse": {
+            "equal_day_mean_gain": 0.0037746027849456074,
+            "leave_one_day_out_gain_range": [
+              0.003195478694886819,
+              0.004025530969283826
+            ],
+            "days_improved": 31
+          }
+        }
+      }
+    }
+  },
+  "screen": {
+    "-0.05": {
+      "shortfall_mse": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 10,
+        "comparisons": 10
+      },
+      "brier": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 8,
+        "comparisons": 10
+      }
+    },
+    "-0.02": {
+      "shortfall_mse": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 10,
+        "comparisons": 10
+      },
+      "brier": {
+        "positive_equal_day": 9,
+        "positive_leave_one_out": 8,
+        "comparisons": 10
+      }
+    },
+    "-0.01": {
+      "shortfall_mse": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 10,
+        "comparisons": 10
+      },
+      "brier": {
+        "positive_equal_day": 9,
+        "positive_leave_one_out": 8,
+        "comparisons": 10
+      }
+    },
+    "-0.005": {
+      "shortfall_mse": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 10,
+        "comparisons": 10
+      },
+      "brier": {
+        "positive_equal_day": 9,
+        "positive_leave_one_out": 8,
+        "comparisons": 10
+      }
+    },
+    "0.0": {
+      "shortfall_mse": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 10,
+        "comparisons": 10
+      },
+      "brier": {
+        "positive_equal_day": 9,
+        "positive_leave_one_out": 8,
+        "comparisons": 10
+      }
+    },
+    "0.005": {
+      "shortfall_mse": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 10,
+        "comparisons": 10
+      },
+      "brier": {
+        "positive_equal_day": 9,
+        "positive_leave_one_out": 8,
+        "comparisons": 10
+      }
+    },
+    "0.01": {
+      "shortfall_mse": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 10,
+        "comparisons": 10
+      },
+      "brier": {
+        "positive_equal_day": 9,
+        "positive_leave_one_out": 8,
+        "comparisons": 10
+      }
+    },
+    "0.02": {
+      "shortfall_mse": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 10,
+        "comparisons": 10
+      },
+      "brier": {
+        "positive_equal_day": 9,
+        "positive_leave_one_out": 8,
+        "comparisons": 10
+      }
+    },
+    "0.05": {
+      "shortfall_mse": {
+        "positive_equal_day": 10,
+        "positive_leave_one_out": 10,
+        "comparisons": 10
+      },
+      "brier": {
+        "positive_equal_day": 8,
+        "positive_leave_one_out": 8,
+        "comparisons": 10
+      }
+    }
+  },
+  "provenance": {
+    "job_id": 153127857028,
+    "commit": "b4db922263cc022879c626b0b2b5f152ab9c073c",
+    "run_id": 49709975360
+  }
+}

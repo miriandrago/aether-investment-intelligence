@@ -1,0 +1,64 @@
+{
+  "status": "historical_worked_parametric_trigger_example",
+  "source": "https://zenodo.org/records/13950764",
+  "contract_assumptions": {
+    "index": "prior-day 00 UTC DWD ICON-EU forecast spatial mean wind at 100m",
+    "trigger_mps_strictly_below": 6,
+    "output_commitment_mw": 480,
+    "fixed_payout_per_half_hour_gbp": 1000,
+    "hypothetical_deficit_fee_gbp_per_mwh": 50
+  },
+  "historical_estimate": {
+    "intervals": 3504,
+    "trigger_count": 639,
+    "trigger_frequency": 0.18236301369863014,
+    "loss_proxy_count": 1191,
+    "loss_proxy_frequency": 0.3398972602739726,
+    "expected_generation_deficit_mwh_empirical": 51.473602168949775,
+    "mean_hypothetical_payout_gbp": 182.36301369863014,
+    "mean_hypothetical_loss_proxy_gbp": 2573.680108447489,
+    "payout_without_loss_proxy": 31,
+    "loss_proxy_without_payout": 583,
+    "both": 608,
+    "neither": 2282,
+    "payout_without_loss_proxy_given_trigger": 0.048513302034428794,
+    "loss_proxy_without_payout_given_loss_proxy": 0.489504617968094,
+    "mean_absolute_payout_loss_proxy_gap_gbp": 2410.8475171232876
+  },
+  "retrospective_test": {
+    "intervals": 4224,
+    "trigger_count": 1093,
+    "trigger_frequency": 0.2587594696969697,
+    "loss_proxy_count": 2094,
+    "loss_proxy_frequency": 0.49573863636363635,
+    "expected_generation_deficit_mwh_empirical": 75.10317826704545,
+    "mean_hypothetical_payout_gbp": 258.7594696969697,
+    "mean_hypothetical_loss_proxy_gbp": 3755.1589133522725,
+    "payout_without_loss_proxy": 34,
+    "loss_proxy_without_payout": 1035,
+    "both": 1059,
+    "neither": 2096,
+    "payout_without_loss_proxy_given_trigger": 0.03110704483074108,
+    "loss_proxy_without_payout_given_loss_proxy": 0.49426934097421205,
+    "mean_absolute_payout_loss_proxy_gap_gbp": 3514.4386008522724
+  },
+  "test_days": 88,
+  "test_period": [
+    "2024-02-20 00:00:00+00:00",
+    "2024-05-19 23:30:00+00:00"
+  ],
+  "limitations": [
+    "Actual Hornsea 1 generation and archived forecast index; no observed insured losses or existing contract.",
+    "Thresholds, payout and deficit fee hypothetical, not optimized or quoted premiums.",
+    "Training empirical frequencies estimate historical trigger risk; no conditional forecasting superiority claim.",
+    "Loss proxy is missed fixed energy commitment, not independently observed financial loss. Basis-risk rates refer only to this proxy.",
+    "Forecast publication timing unverified; half-hours and days correlated; previously inspected archive, not prospective.",
+    "Dataset-specific reuse terms must be confirmed before commercial use; no raw records published."
+  ],
+  "input_sha256": "714c619c084b781c9a5814aa35f3ca274149823bb7dfa96cbe0f083f82831c68",
+  "provenance": {
+    "run_id": 49718740855,
+    "job_id": 153156853538,
+    "commit": "168558252275a8c741212dc65a0af77516588666"
+  }
+}

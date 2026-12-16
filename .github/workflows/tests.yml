@@ -1034,3 +1034,19 @@ jobs:
         with:
           name: uk-sdk-lead-ablation
           path: uk-sdk-lead-ablation.json
+  uk-current-settlement-probe:
+    if: contains(github.event.head_commit.message, '[uk-current-settlement-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest test_uk_prospective_observation -v
+      - run: python uk_prospective_observation.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: uk-current-settlement-probe
+          path: uk-current-settlement-probe.json

@@ -1,0 +1,41 @@
+{
+  "status": "current_feed_feasibility_only",
+  "probe_started_at": "2026-12-16T02:09:14.779729+00:00",
+  "samples": [
+    {
+      "date": "2026-12-17",
+      "period": 13,
+      "source_rows": 0,
+      "eligible_units": 0
+    },
+    {
+      "date": "2026-12-17",
+      "period": 37,
+      "source_rows": 0,
+      "eligible_units": 0
+    },
+    {
+      "date": "2026-12-18",
+      "period": 13,
+      "source_rows": 0,
+      "eligible_units": 0
+    },
+    {
+      "date": "2026-12-18",
+      "period": 37,
+      "source_rows": 0,
+      "eligible_units": 0
+    }
+  ],
+  "limitations": [
+    "One execution before D-1 noon, possibly earlier than forecast publication; zero rows does not prove feed unavailable at deadline.",
+    "Only counts and errors emitted. No actual pilot, data rights clearance or forecast accuracy claim.",
+    "Forecast record digest is canonical JSON, not original response bytes or independent timestamp."
+  ],
+  "provenance": {
+    "run_id": 49698944176,
+    "job_id": 153091178694,
+    "commit": "04e1cff57414aff5108612a8c18316523b4e18ce",
+    "verified_on": "2026-12-15"
+  }
+}

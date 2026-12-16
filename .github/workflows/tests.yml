@@ -1050,3 +1050,17 @@ jobs:
         with:
           name: uk-current-settlement-probe
           path: uk-current-settlement-probe.json
+  lead-independent-risk:
+    if: contains(github.event.head_commit.message, '[lead-independent-risk]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
+      - run: python -m unittest test_lead_independent_risk -v

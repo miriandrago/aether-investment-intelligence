@@ -16,7 +16,7 @@ A worked historical example using observed Hornsea One generation and archived D
 
 Deficit is averaged across **all** intervals, including those without shortfall. The earlier empirical reference underestimates the evaluation frequency by 15.58 percentage points and mean deficit by 23.63 MWh (31.46% relative to the evaluation mean). These are constant historical averages, not outputs of a fitted conditional AI model or a prospective probability forecast. This is evidence of a failed transfer of the earlier empirical reference, not a calibration test of Aether's conditional SDK.
 
-**Important regime change:** the [HEFTcom24 competition report](https://eprints.gla.ac.uk/372236/2/372236.pdf), sections 2.2 and 3, documents an export cable fault on 19 January 2024, after the earlier sample and before evaluation, restricting Hornsea One output. It also reports shutdowns associated with negative electricity prices during evaluation. The two periods differ operationally as well as seasonally. We cannot attribute the discrepancy to weather, the cable fault or pricing individually without independent availability and curtailment data. Generation shortfall is not necessarily weather-caused loss.
+**Important operational overlap.** [Ofgem's 5 December 2024 decision, section 4.2](https://www.ofgem.gov.uk/sites/default/files/2024-12/Hornsea_One_EE0124_Final_Direction.pdf) records the central export cable failure from 19 January to 24 February 2024, overlapping the evaluation starting 20 February. [Ofgem's 10 December decision, sections 4.2–4.5 and Annex 2](https://www.ofgem.gov.uk/sites/default/files/2024-12/Hornsea_One_EE0124_%282%29_Final_Direction.pdf) separately documents deratings of circuits 1 and 3 from late January to June, including a full outage of circuit 1 from 9 May to 3 June. The entire evaluation overlaps documented restrictions; no healthy control is established. The previous assertion about negative-price shutdowns is withdrawn pending exact source confirmation. Negative prices in the archive do not establish shutdown causes. Generation deficit is not necessarily weather-caused loss.
 
 ## Payout versus approximate loss
 
@@ -45,7 +45,33 @@ A second reproducible experiment sweeps the six fixed thresholds 4, 5, 6, 7, 8 a
 
 The index is a **forecast** rather than observed wind because the matched HEFTcom inputs contain archived NWP forecasts, generation and prices; an independently verified observed wind series at the site and height is not established. A forecast-index trigger combines forecast error, non-weather causes and index mismatch. We do not claim to separate them or equate forecast wind to observed wind. An observed-wind comparison requires an independently documented, aligned observation series and a consistent observation height.
 
-[Extended experiment code](../research/hornsea_trigger_sensitivity.py). Execution submitted; numerical results not yet verified.
+![Six wind-index thresholds and conditional mismatch rates](hornsea-trigger-sensitivity.svg)
+
+| Trigger below (m/s) | P(payment given deficit) | P(deficit given payment) | P(payment given no deficit) | P(no payment given deficit) |
+|---:|---:|---:|---:|---:|
+| 4 | 29.27% | 99.51% | 0.14% | 70.73% |
+| 5 | 39.73% | 98.11% | 0.75% | 60.27% |
+| 6 | 50.57% | 96.89% | 1.60% | 49.43% |
+| 7 | 62.94% | 95.51% | 2.91% | 37.06% |
+| 8 | 73.97% | 92.26% | 6.10% | 26.03% |
+| 9 | 82.38% | 87.25% | 11.83% | 17.62% |
+
+Increasing the trigger threshold increases the share of deficits receiving payment, but also increases the rate of payments among non-deficit intervals. No threshold is selected as optimal. These are descriptive rates for a hypothetical contract, independent of the payment amount.
+
+| Mean GBP per half-hour | Earlier sample | Evaluation |
+|---|---:|---:|
+| Day-ahead sales opportunity proxy (nonnegative) | 5,025.95 | 5,174.68 |
+| Day-ahead signed valuation | 5,021.10 | 5,160.53 |
+| Hypothetical pre-sold short-position imbalance exposure (nonnegative) | 5,191.75 | 5,103.35 |
+| Imbalance signed valuation | 5,182.66 | 5,030.86 |
+
+The day-ahead measure approximates foregone market sales on the assumed 480 MW commitment; the imbalance measure only has a settlement interpretation if the corresponding volume was sold ahead and remains short. Neither reconstructs actual trading, CfD adjustments, netting or losses. The [UK government confirmed an early CfD award to Hornsea Project One in April 2014](https://www.gov.uk/government/news/3-offshore-wind-farms-get-the-go-ahead-off-the-coast-of-yorkshire-supporting-up-to-2500-jobs). No phase-level indexed strike price or settlement terms have been applied. At 6 m/s the £258.76 mean payment is only about 5.00% of the positive day-ahead proxy in aggregate; that ratio is not matched compensation.
+
+[Verified aggregate results](../data/hornsea_trigger_sensitivity_case.json) · [Code](../research/hornsea_trigger_sensitivity.py) · [Successful CI](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49720495474).
+
+## Operational strata and independent weather index
+
+The [fixed interpretation protocol](hornsea-interpretation-protocol.md) records the calendar strata and wind bins before their new results are examined. The operational analysis is exploratory. Subperiod outcomes remain pending CI. The [Copernicus ERA5 single-level time series](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries) supplies hourly 100 m wind vector components under CC BY 4.0; it is modelled reanalysis, not direct observation. A separate aligned index is not yet acquired or validated. Do not claim an observed-vs-forecast comparison.
 
 ## Source and reproducibility
 
@@ -53,4 +79,4 @@ Earlier sample: matched archive before 9 January 2024. Evaluation: 20 February�
 
 [Aggregate results](../data/hornsea_parametric_case.json) · [Source code](../research/hornsea_parametric.py) · [Verified execution](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49718740855) · [Data rights](data-provenance.md)
 
-Research illustration only. No real policy, loss claims, premium estimate, prospective validation or commercial rights clearance. The financial proxy excludes actual prices, contract revenue, costs, curtailment and other loss drivers.
+Research illustration only. No real policy, loss claims, premium estimate, prospective validation or commercial rights clearance. The fixed-price illustration excludes actual prices; the extended proxies use historical price references but exclude actual contract revenue, costs, curtailment and other loss drivers.

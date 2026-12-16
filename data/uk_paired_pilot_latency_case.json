@@ -1,0 +1,125 @@
+{
+  "status": "synthetic_authenticated_pilot_latency",
+  "environment": {
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "sklearn": "1.10.0"
+  },
+  "results": [
+    {
+      "units": 1,
+      "method_level_outputs": 15,
+      "sealed_bytes": 2608,
+      "repeats": 9,
+      "individual_median_ms": 66.484739,
+      "curve_median_ms": 21.286637,
+      "individual_p90_ms": 71.8678642,
+      "curve_p90_ms": 24.736545000000003,
+      "median_speedup": 3.1233087218051403,
+      "exact_authenticated_payload_parity": true,
+      "individual_samples_ms": [
+        58.020613,
+        63.838276,
+        68.113706,
+        65.973107,
+        66.484739,
+        64.854909,
+        86.884497,
+        68.08371,
+        67.482484
+      ],
+      "curve_samples_ms": [
+        18.167486,
+        21.464815,
+        21.286637,
+        20.291124,
+        36.314349,
+        20.313288,
+        21.842094,
+        21.570815,
+        21.19582
+      ]
+    },
+    {
+      "units": 20,
+      "method_level_outputs": 300,
+      "sealed_bytes": 49899,
+      "repeats": 9,
+      "individual_median_ms": 71.468608,
+      "curve_median_ms": 22.69418,
+      "individual_p90_ms": 80.7153096,
+      "curve_p90_ms": 24.3009704,
+      "median_speedup": 3.149204245317522,
+      "exact_authenticated_payload_parity": true,
+      "individual_samples_ms": [
+        72.814929,
+        68.781484,
+        69.37551,
+        79.47615,
+        85.671948,
+        71.468608,
+        66.430928,
+        69.531866,
+        73.476868
+      ],
+      "curve_samples_ms": [
+        23.979159,
+        22.320646,
+        23.139342,
+        22.69418,
+        22.695732,
+        22.644044,
+        25.588216,
+        22.322459,
+        22.576032
+      ]
+    },
+    {
+      "units": 231,
+      "method_level_outputs": 3465,
+      "sealed_bytes": 575940,
+      "repeats": 9,
+      "individual_median_ms": 159.247133,
+      "curve_median_ms": 77.423863,
+      "individual_p90_ms": 198.64425699999998,
+      "curve_p90_ms": 83.6781836,
+      "median_speedup": 2.0568223649600124,
+      "exact_authenticated_payload_parity": true,
+      "individual_samples_ms": [
+        197.815734,
+        154.470751,
+        159.247133,
+        153.566754,
+        168.349613,
+        201.958349,
+        158.079853,
+        152.554686,
+        165.960111
+      ],
+      "curve_samples_ms": [
+        78.274376,
+        75.635555,
+        75.973575,
+        94.433786,
+        77.324894,
+        76.975046,
+        77.642242,
+        80.989283,
+        77.423863
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic fit and captures, mocked source and clock; no network or real pilot.",
+    "Includes three methods, five levels, validation, canonical evidence, HMAC and local file write.",
+    "Excludes training, model restore, source acquisition, outcome scoring and concurrent clients.",
+    "Nine warmed alternating measurements on one shared runner; no production SLA."
+  ],
+  "provenance": {
+    "run_id": 49712984730,
+    "job_id": 153137769241,
+    "commit": "e31044d114268c548dbf4481eb91d778aa32d309"
+  }
+}

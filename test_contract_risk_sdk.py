@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 import pandas as pd
-from contract_risk_sdk import ContractRiskModel,features,commitment_ratios
+from contract_risk_sdk import ContractRiskModel,features,commitment_ratios,bounded_probability
 try:
     import sklearn
 except ImportError:
@@ -33,6 +33,10 @@ class RiskSDKTests(unittest.TestCase):
         q=np.array([.75,.5,.25])
         np.testing.assert_array_equal(commitment_ratios(cap*q,cap),q)
         with self.assertRaises(ValueError):commitment_ratios(cap*.751,cap)
+    def test_probability_boundary_roundoff(self):
+        np.testing.assert_array_equal(bounded_probability([-2e-16,.5,1+2e-16]),[0.,.5,1.])
+        for p in ([-1e-5],[1.00001],[float("nan")]):
+            with self.assertRaises(ValueError):bounded_probability(p)
     def test_invalid_numeric(self):
         with self.assertRaises(ValueError):features(frame("2025-01-01",1).assign(capacity=0))
         with self.assertRaises(ValueError):features(frame("2025-01-01",1).assign(forecast=np.nan))

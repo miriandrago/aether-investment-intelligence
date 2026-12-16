@@ -116,8 +116,9 @@ def predict_slot(root,key,plan,model,date,period):
     records=[verify_capture(c,product=PRODUCT) for c in cs]
     frame=pd.DataFrame([{"forecast":r["forecast_mw"],"capacity":r["capacity_mw"],"period":r["period"]} for r in records])
     outputs=[{} for _ in records];flags=[]
+    curve=model.predict_curve(frame)
     for q in LEVELS:
-        result=model.predict(frame,q)
+        result=curve[str(q)]
         flags.append(sum(bool(x) for x in result["outside_training_feature_range"]))
         for i,o in enumerate(outputs):
             o[str(q)]={name:{k:float(v[i]) for k,v in result["methods"][name].items()} for name in METHODS}

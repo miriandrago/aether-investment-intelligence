@@ -1,0 +1,170 @@
+{
+  "status": "verified_transient_live_inference_smoke_summary",
+  "started_at": "2026-12-16T02:54:53.857602+00:00",
+  "model_fitted_at": "2026-12-16T02:59:04.333148+00:00",
+  "input_sha256": "dafd01a2f1a599bb52e16ac0649833cc27235795e04f750fc08184ca7eb447ee",
+  "training_rows": 6995,
+  "calibration_rows": 8360,
+  "training_sha256": "9c598c8eb4748bc5fb105d0b05a7bc172cd9d76228edfb331d48afce2d378ffe",
+  "calibration_sha256": "60ea458cdf567367ea25e360aebe7a5e8595d445d3c5758927745ce7458bc509",
+  "ephemeral_model_sha256": "0af181cfc78ae756ae04b062b19564731d40d72acc20ebf3ecb5154fcbf3efec",
+  "samples": [
+    {
+      "date": "2026-12-17",
+      "period": 13,
+      "product": "fourteen_day",
+      "source_rows": 233,
+      "eligible_units": 231,
+      "invalid_record": 2,
+      "inference_completed_at": "2026-12-16T02:59:07.172513+00:00",
+      "levels": {
+        "0.25": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.375": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.5": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.625": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.75": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "period": 37,
+      "product": "fourteen_day",
+      "source_rows": 233,
+      "eligible_units": 231,
+      "invalid_record": 2,
+      "inference_completed_at": "2026-12-16T02:59:07.715682+00:00",
+      "levels": {
+        "0.25": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.375": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.5": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.625": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.75": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "period": 13,
+      "product": "fourteen_day",
+      "source_rows": 233,
+      "eligible_units": 231,
+      "invalid_record": 2,
+      "inference_completed_at": "2026-12-16T02:59:08.277061+00:00",
+      "levels": {
+        "0.25": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.375": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.5": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.625": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.75": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "period": 37,
+      "product": "fourteen_day",
+      "source_rows": 233,
+      "eligible_units": 231,
+      "invalid_record": 2,
+      "inference_completed_at": "2026-12-16T02:59:08.775636+00:00",
+      "levels": {
+        "0.25": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.375": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.5": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.625": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        },
+        "0.75": {
+          "units": 231,
+          "method_outputs": 693,
+          "outside_training_range": 0
+        }
+      }
+    }
+  ],
+  "total_method_outputs": 13860,
+  "limitations": [
+    "Derived summary of verified CI artifact, not the original byte-for-byte artifact.",
+    "Historical revised RF labels; no actual prospective panel registered or predictions retained.",
+    "No current forecast product accuracy or financial evidence; no durable model artifact.",
+    "Local timestamps only; feature-range flags do not establish distributional equivalence."
+  ],
+  "provenance": {
+    "run_id": 49705489634,
+    "artifact_id": 16957361312,
+    "artifact_digest": "sha256:b989e40c6954df1a682b724d7eb07f0b37a203fe5a847e85984c59fd914816ab",
+    "commit": "e342033fdda7da88f1ea9554fdac1ef7364ec56d"
+  }
+}

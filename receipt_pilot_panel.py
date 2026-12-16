@@ -20,7 +20,7 @@ PERIODS=(13,37)
 RUN="SF"
 PRODUCT="fourteen_day"
 DEADLINE_DAYS=60
-FIRST_OUTCOME_DAY=35
+FIRST_OUTCOME_DAY=28
 WINDOW_HOURS=2
 
 def seal(payload,field):
@@ -48,7 +48,7 @@ def register(*,registered_at,manifest,units,dates):
             case_key("probe",target,.5)
             if registered>=decision_cutoff(target)-dt.timedelta(hours=WINDOW_HOURS):
                 raise ValueError("Registration must precede capture window")
-    return seal({"schema":"aether-receipt-pilot-plan-v1","registered_at":registered.isoformat(),
+    return seal({"schema":"aether-receipt-pilot-plan-v2","registered_at":registered.isoformat(),
         "model_frozen_at":frozen.isoformat(),"artifact_sha256":artifact,"model_hashes":method_hashes(artifact),
         "product":PRODUCT,"resource_id":LIVE[PRODUCT],"units":sorted(units),"dates":sorted(dates),
         "periods":list(PERIODS),"levels":list(LEVELS),"capture_window_hours":WINDOW_HOURS,

@@ -29,6 +29,8 @@ class ReceiptPilotTests(unittest.TestCase):
     def test_complete_and_incomplete(self):
         p=plan();b=[bundle(p,k) for k in (13,37)];o=sum([outcome(p,k) for k in (13,37)],[])
         self.assertEqual(evaluate(p,b,o)["status"],"complete")
+        self.assertFalse(evaluate(p,b,o)["primary_screen_passed"])
+        self.assertEqual(evaluate(p,b,o)["paired_diagnostics"]["0.5"]["empirical_direct"]["brier"]["equal_day_mean_gain"],0.)
         self.assertAlmostEqual(evaluate(p,b,o)["scores"]["0.5"]["sdk"]["normalized_expected_deficit_mse"],0.)
         self.assertIsNone(evaluate(p,b[:1],o)["scores"])
         with self.assertRaises(ValueError):evaluate(p,b+b,o)

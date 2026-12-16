@@ -38,6 +38,19 @@ class ReceiptPilotTests(unittest.TestCase):
         p=plan();b=bundle(p,13)
         self.assertEqual(outcome(p,13,"RF"),[])
         with self.assertRaises(ValueError):freeze_bundle(p,b["capture"],b["outputs"],completed_at="2027-01-04T12:00:01Z")
+    def test_earlier_sf_collection_window(self):
+        p=plan()
+        self.assertEqual(p["schema"],"aether-receipt-pilot-plan-v2")
+        self.assertEqual(p["observation_first_day"],28)
+        rows=[{"nationalGridBmUnitId":"A","settlementRunType":"SF","settlementDate":"2027-01-05",
+               "settlementPeriod":13,"halfHourEndTime":"2027-01-05T06:30:00",
+               "quantity":20.,"publishTime":"2027-02-02T06:30:00Z"}]
+        for receipt in ("2027-02-02T06:30:00Z","2027-02-03T00:00:00Z"):
+            o,_=capture_outcomes(p,rows,date="2027-01-05",period=13,received_at=receipt)
+            self.assertEqual(len(o),1)
+            self.assertEqual(evaluate(p,[bundle(p,13)],o)["paired_unit_slots"],1)
+        with self.assertRaises(ValueError):
+            capture_outcomes(p,rows,date="2027-01-05",period=13,received_at="2027-02-02T06:29:59Z")
     def test_semantic_tamper(self):
         p=plan();b=bundle(p,13);raw={k:v for k,v in b.items() if k!="bundle_sha256"}
         raw["plan_sha256"]="c"*64

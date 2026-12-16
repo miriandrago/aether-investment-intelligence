@@ -1,27 +1,46 @@
-# Hornsea One: a parametric wind cover worked example
+# Hornsea One | Parametric wind cover
 
-**Question:** how often would a low-wind index trigger a fixed payment, and how often would that payment fail to correspond to a generation-shortfall proxy?
+**Can a low-wind trigger protect a renewable asset against generation shortfalls?**
 
-Source: Jethro Browell, *Hybrid Energy Forecasting and Trading Competition Data*, [Zenodo 13950764](https://zenodo.org/records/13950764). Pinned file checksums in `heft_audit.py`; archive wind forecast and measured Hornsea One output aligned to half-hour targets by `heft_wind.py`. The selected weather index is the spatial mean 100-m wind speed from the prior-day 00 UTC ICON-EU run, not observed wind. The worked cover is hypothetical.
+A worked historical example using observed Hornsea One generation and archived DWD wind forecasts. The insurance terms and monetary loss proxy are illustrative, not an actual policy or actual insured losses.
 
-| Contract term | Illustrative value |
-|---|---|
-| Trigger | Forecast index strictly below 6 m/s |
-| Fixed payment | GBP 1,000 per triggered half-hour |
-| Loss proxy | Actual generation below 480 MW |
-| Proxy cost | GBP 50 per MWh of positive deficit |
-| Historical estimation | Matched data before 9 Jan 2024 |
-| Evaluation | 20 Feb–19 May 2024, complete matched UTC days |
+## Risk at a glance
 
-For a half-hour, deficit = max(480 - actual MW, 0) × 0.5 MWh. The historical mean of the trigger indicator estimates its unconditional frequency, while mean deficit estimates expected energy exposure. A hypothetical expected payment is frequency × GBP 1,000. This is **not a premium**, and the frequency is not a validated forecast. The four trigger/loss combinations quantify the mismatch to the stated proxy, including conditional payout-without-proxy-loss and proxy-loss-without-payout rates. The expected magnitude and probability of a deficit are separate from the probability of the weather-index trigger.
+| Quantity | Historical estimate | Retrospective evaluation |
+|---|---:|---:|
+| Generation threshold | 480 MW | 480 MW |
+| Probability of generation below threshold | 33.99% | 49.57% observed frequency |
+| Expected generation deficit | 51.47 MWh | 75.10 MWh observed mean |
+| Probability of wind-index trigger | 18.24% | 25.88% observed frequency |
+| Matched half-hour intervals | 3,504 | 4,224 (88 days) |
 
-Run from the root:
+Deficit is averaged across **all** intervals, including those without shortfall. Historical estimates are empirical averages from the earlier sample, not conditional predictions or prospective results.
 
-```bash
-pip install numpy pandas xarray netCDF4
-PYTHONPATH=.:research:tests python research/hornsea_parametric.py
-```
+## Payout versus approximate loss
 
-Results: the real-data execution has been submitted; no verified numerical result yet. Raw files are downloaded to a temporary directory, checksummed and removed. Only aggregate results are exported.
+- **Trigger:** prior-day forecast mean wind speed at 100 m strictly below 6 m/s.
+- **Payment:** £1,000 per triggered half-hour.
+- **Loss proxy:** £50/MWh × max(480 MW − observed generation, 0) × 0.5 hours.
 
-Limitations: actual insured losses, actual premium, contract conditions and independent verification of archive publication timing are unavailable. The loss proxy is energy output, not financial loss; thresholds and money amounts are assumed. The previously inspected archive is not an independent prospective validation. Source-specific rights need review before commercial reuse. This is a research illustration, not an insurance pricing or claims product.
+![Grouped horizontal bars comparing hypothetical mean payout and shortfall cost proxy](hornsea-payout-vs-proxy.svg)
+
+The £50/MWh coefficient is assumed, not an observed market price. All monetary quantities are simulated. The test averages are £258.76 in payment and £3,755.16 in shortfall cost proxy per half-hour. This illustrates a large mismatch under the chosen terms; it does not establish an appropriate premium or payout.
+
+## Basis-risk illustration
+
+| Evaluation outcome | Half-hour intervals |
+|---|---:|
+| Payment and shortfall | 1,059 |
+| Payment without shortfall | 34 |
+| Shortfall without payment | 1,035 |
+| Neither | 2,096 |
+
+**49.43% of intervals with a generation shortfall received no simulated payment.** Conversely, 3.11% of triggered payments occurred without a shortfall. The comparison measures mismatch to the defined generation-loss proxy, not actual financial or insured loss. Thresholds and payments were not optimized.
+
+## Source and reproducibility
+
+Earlier sample: matched archive before 9 January 2024. Evaluation: 20 February–19 May 2024, 88 complete matched UTC days. Source: Jethro Browell, *Hybrid Energy Forecasting and Trading Competition Data*, [Zenodo 13950764](https://zenodo.org/records/13950764). Forecast reference time is archived; actual delivery latency is not independently verified. Intervals are serially dependent and the evaluation period was previously inspected.
+
+[Aggregate results](../data/hornsea_parametric_case.json) · [Source code](../research/hornsea_parametric.py) · [Verified execution](https://github.com/miriandrago/aether-investment-intelligence/actions/runs/49718740855) · [Data rights](data-provenance.md)
+
+Research illustration only. No real policy, loss claims, premium estimate, prospective validation or commercial rights clearance. The financial proxy excludes actual prices, contract revenue, costs, curtailment and other loss drivers.

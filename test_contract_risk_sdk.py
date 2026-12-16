@@ -37,6 +37,26 @@ class RiskSDKTests(unittest.TestCase):
         np.testing.assert_array_equal(bounded_probability([-2e-16,.5,1+2e-16]),[0.,.5,1.])
         for p in ([-1e-5],[1.00001],[float("nan")]):
             with self.assertRaises(ValueError):bounded_probability(p)
+    @unittest.skipUnless(sklearn is not None,"optional research dependency")
+    def test_curve_parity_and_coherence(self):
+        from unittest.mock import patch
+        import contract_risk_sdk as sdk
+        m=ContractRiskModel().fit(frame("2025-01-01"),frame("2025-02-01"))
+        x=frame("2025-03-01",31)
+        levels=(.25,.375,.5,.625,.75)
+        singles=[m.predict(x,x.capacity.to_numpy()*q) for q in levels]
+        with patch.object(sdk,"reconcile",wraps=sdk.reconcile) as projection:
+            curve=m.predict_curve(x,levels)
+            self.assertEqual(projection.call_count,1)
+        self.assertEqual(curve["results"],singles)
+        p=np.array([r["probability_shortfall"] for r in singles])
+        s=np.array([r["expected_shortfall_mwh"] for r in singles])
+        self.assertTrue(np.all(np.diff(p,axis=0)>=-1e-12))
+        self.assertTrue(np.all(np.diff(s,axis=0)>=-1e-12))
+        self.assertTrue(np.all(np.diff(s,n=2,axis=0)>=-1e-12))
+        self.assertTrue(np.all(np.diff(s,axis=0)<=x.capacity.to_numpy()*.5*.125+1e-12))
+        for bad in ([],[.5,.5],[.75,.25],[.24],[float("nan")],[True]):
+            with self.assertRaises(ValueError):m.predict_curve(x,bad)
     def test_invalid_numeric(self):
         with self.assertRaises(ValueError):features(frame("2025-01-01",1).assign(capacity=0))
         with self.assertRaises(ValueError):features(frame("2025-01-01",1).assign(forecast=np.nan))

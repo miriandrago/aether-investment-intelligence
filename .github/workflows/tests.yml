@@ -1064,3 +1064,19 @@ jobs:
           python-version: '3.12'
       - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
       - run: python -m unittest test_lead_independent_risk -v
+  uk-receipt-only-probe:
+    if: contains(github.event.head_commit.message, '[uk-receipt-only-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest test_uk_receipt_only_capture -v
+      - run: python uk_receipt_only_capture.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: uk-receipt-only-probe
+          path: uk-receipt-only-probe.json

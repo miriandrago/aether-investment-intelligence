@@ -23,6 +23,20 @@ def logit(p):
     p=np.clip(p,1e-5,1-1e-5)
     return np.log(p/(1-p)).reshape(-1,1)
 
+def commitment_ratios(commitment_mw,capacity):
+    cap=np.asarray(capacity,float)
+    c=np.asarray(commitment_mw,float)
+    if c.ndim==0:c=np.full(len(cap),c)
+    if c.shape!=cap.shape or not np.isfinite(c).all() or not np.isfinite(cap).all() or np.any(cap<=0):
+        raise ValueError("Invalid commitment or capacity")
+    q=c/cap
+    if np.any(q<.25-1e-12) or np.any(q>.75+1e-12):
+        raise ValueError("Commitment must be 25–75% of capacity per row")
+    # Round only numerical noise around the model's exact anchor thresholds.
+    # Otherwise equality at a discrete support point can flip an event.
+    for t in THRESHOLDS:q=np.where(np.abs(q-t)<=1e-12,t,q)
+    return q
+
 class ContractRiskModel:
     """Marginal unit-slot estimates; not portfolio risk or monetary loss."""
     def __init__(self):
@@ -57,17 +71,14 @@ class ContractRiskModel:
     def predict(self,frame,commitment_mw):
         if self._models is None:raise ValueError("Fit model before prediction")
         X=features(frame,max_rows=1000)
-        c=np.asarray(commitment_mw,float)
         cap=frame.capacity.to_numpy(dtype=float)
-        if c.ndim==0:c=np.full(len(X),c)
-        if c.shape!=(len(X),) or not np.isfinite(c).all() or np.any(c/cap<.25) or np.any(c/cap>.75):
-            raise ValueError("Commitment must be 25–75% of capacity per row")
+        q=commitment_ratios(commitment_mw,cap)
         p=[];s=[]
         for clf,reg,adj,shift in self._models:
             p.append(np.clip(adj.predict_proba(logit(clf.predict_proba(X)[:,1]))[:,1],1e-5,1-1e-5))
             s.append(np.maximum(np.maximum(reg.predict(X),0)+shift,0))
         _,_,w=reconcile(np.column_stack(p),np.column_stack(s),self._support,THRESHOLDS)
-        gap=c[:,None]/cap[:,None]-self._support[None,:]
+        gap=q[:,None]-self._support[None,:]
         flag=np.zeros(len(X),bool)
         for k,(lo,hi) in self._bounds.items():flag|=(X[k].to_numpy()<lo)|(X[k].to_numpy()>hi)
         return {"status":"experimental_marginal_risk","calibration_end":self._calibration_end,

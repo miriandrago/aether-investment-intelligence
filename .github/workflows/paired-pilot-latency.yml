@@ -1,0 +1,27 @@
+name: Paired pilot latency
+on:
+  push:
+    paths:
+      - '.github/workflows/paired-pilot-latency.yml'
+      - 'uk_paired_pilot_latency.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired-pilot-latency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
+      - run: python uk_paired_pilot_latency.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: uk-paired-pilot-latency
+          path: uk-paired-pilot-latency.json

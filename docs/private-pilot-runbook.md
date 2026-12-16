@@ -39,10 +39,11 @@ Use the host scheduler, configured in Europe/London, after verifying allowed acc
 ```sh
 python local_receipt_pilot.py capture --root "$PILOT_ROOT"
 python local_receipt_pilot.py observe --root "$PILOT_ROOT"
+python local_receipt_pilot.py health --root "$PILOT_ROOT"
 python local_receipt_pilot.py report --root "$PILOT_ROOT"
 ```
 
-The report returns aggregate completeness and, only on a complete panel, equal-date scores. Local timestamps and signed records do not guarantee independent time evidence; a third-party timestamp or independently managed audit log is required before claiming stronger auditability. Capture and settlement APIs are not guaranteed services. Data and predictions must remain private until source-specific distribution rights are established.
+The read-only health command reports aggregate slot counts (pending, open, closing, missed, invalid, saved), without interim scoring. A blocked status requires operator review; missed slots must not be replaced. Saved means authenticated records with matching cohort and slot, not full semantic validation. The report returns aggregate completeness and, only on a complete panel, equal-date scores. Local timestamps and signed records do not guarantee independent time evidence; a third-party timestamp or independently managed audit log is required before claiming stronger auditability. Capture and settlement APIs are not guaranteed services. Data and predictions must remain private until source-specific distribution rights are established.
 
 ## Release gates
 

@@ -9,7 +9,7 @@ from uk_source_audit import UTC,start_time
 from uk_live_resource_probe import LIVE,request
 from uk_prospective_forecast import source_timestamp,probe_schedule
 from prospective_risk_panel import case_key,decision_cutoff
-from prospective_risk_ledger import digest
+from prospective_risk_ledger import digest,sha,finite
 from observation_vintage import utc
 
 def select_capture(response,*,product,date,period,received_at):
@@ -47,6 +47,28 @@ def select_capture(response,*,product,date,period,received_at):
             "source_sha256":digest(r),"response_sha256":response_hash}
         out[unit]={**payload,"capture_sha256":digest(payload)}
     return out,{"source_rows":len(rows),"distinct_units":len(groups),"eligible_units":len(out),**dict(counts)}
+
+def verify_capture(record,*,product):
+    """Verify sealed receipt-only record before experimental inference."""
+    if not isinstance(record,dict):raise ValueError("Expected capture record")
+    p=dict(record);claimed=p.pop("capture_sha256",None)
+    if claimed!=digest(p):raise ValueError("Capture digest mismatch")
+    required={"schema","product","resource_id","unit","date","period","target_start",
+              "received_at","issued_at","forecast_mw","capacity_mw","source_sha256","response_sha256"}
+    if set(p)!=required or p["schema"]!="aether-receipt-only-capture-v1":
+        raise ValueError("Unexpected capture schema")
+    if product not in LIVE or p["product"]!=product or p["resource_id"]!=LIVE[product]:
+        raise ValueError("Wrong forecast product")
+    if p["issued_at"] is not None or type(p["period"]) is not int or p["period"] not in (13,37):
+        raise ValueError("Invalid issue policy or period")
+    target=start_time(p["date"],p["period"]).isoformat()
+    case_key(p["unit"],target,.5)
+    if p["target_start"]!=target or utc(p["received_at"])>decision_cutoff(target):
+        raise ValueError("Invalid target or late receipt")
+    if finite(p["forecast_mw"])<0 or finite(p["capacity_mw"])<=0:
+        raise ValueError("Invalid numeric values")
+    sha(p["source_sha256"]);sha(p["response_sha256"])
+    return p
 
 def retrieve(product,date,period):
     response=request(LIVE[product],{"filters":json.dumps({"Date":date,"Settlement_Period":period}),"limit":1000})

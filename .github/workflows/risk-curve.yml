@@ -1,0 +1,25 @@
+name: Risk curve consistency
+on:
+  push:
+    paths:
+      - '.github/workflows/risk-curve.yml'
+      - 'contract_risk_sdk.py'
+      - 'test_contract_risk_sdk.py'
+      - 'risk_moment_reconciliation.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  risk-curve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
+      - run: python -m unittest test_contract_risk_sdk test_risk_moment_reconciliation test_prospective_risk_models -v

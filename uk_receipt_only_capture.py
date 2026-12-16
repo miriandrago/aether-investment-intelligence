@@ -17,7 +17,7 @@ def select_capture(response,*,product,date,period,received_at):
     target=start_time(date,period)
     case_key("probe",target.isoformat(),.5)
     received=utc(received_at)
-    if received>decision_cutoff(target):raise ValueError("Response received after cutoff")
+    if received>decision_cutoff(target.isoformat()):raise ValueError("Response received after cutoff")
     if not response.get("success"):raise ValueError("Source unsuccessful")
     result=response["result"];rows=result["records"]
     if not isinstance(rows,list) or result.get("total")!=len(rows):raise ValueError("Incomplete source response")

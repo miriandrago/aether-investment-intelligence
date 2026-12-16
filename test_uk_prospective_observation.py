@@ -34,6 +34,20 @@ class SettlementCaptureTests(unittest.TestCase):
         self.assertEqual(r["counts"]["missing_end"],1)
         self.assertEqual(r["counts"]["aware_exact_end"],1)
         self.assertEqual(r["counts"]["naive_wall_clock_matches_utc"],1)
+    def test_opt_in_naive_utc_requires_exact_slot(self):
+        r=self.row(halfHourEndTime="2026-12-09T06:30:00",settlementDate="2026-12-09",settlementPeriod=13)
+        args=dict(date="2026-12-09",period=13,run="SF",units={"A"},received_at="2026-12-16T11:00:00Z")
+        self.assertEqual(select_observations([r],**args)[0],{})
+        out,d=select_observations([r],**args,allow_naive_utc=True)
+        self.assertEqual(out["A"]["target_end"],"2026-12-09T06:30:00+00:00")
+        self.assertEqual(d["naive_utc_normalized"],1)
+        for changes in ({"settlementPeriod":14},{"settlementDate":"2026-12-08"},{"halfHourEndTime":"2026-12-09T07:30:00"}):
+            self.assertEqual(select_observations([{**r,**changes}],**args,allow_naive_utc=True)[0],{})
+    def test_summer_utc_not_local(self):
+        r=self.row(halfHourEndTime="2026-09-17T17:30:00",settlementDate="2026-09-17",settlementPeriod=37)
+        args=dict(date="2026-09-17",period=37,run="SF",units={"A"},received_at="2026-12-16T11:00:00Z",allow_naive_utc=True)
+        self.assertEqual(select_observations([r],**args)[0]["A"]["target_end"],"2026-09-17T17:30:00+00:00")
+        self.assertEqual(select_observations([{**r,"halfHourEndTime":"2026-09-17T18:30:00"}],**args)[0],{})
     def test_probe_ages(self):
         self.assertEqual([x[2] for x in probe_schedule("2026-12-16T11:00:00Z")],[7,21,45,90])
 if __name__=="__main__":unittest.main()

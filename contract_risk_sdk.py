@@ -75,23 +75,52 @@ class ContractRiskModel:
         self._calibration_end=cd.max().date().isoformat()
         self._bounds={k:(float(X[k].min()),float(X[k].max())) for k in FEATURES}
         return self
-    def predict(self,frame,commitment_mw):
+    def _distribution(self,frame):
         if self._models is None:raise ValueError("Fit model before prediction")
         X=features(frame,max_rows=1000)
         cap=frame.capacity.to_numpy(dtype=float)
-        q=commitment_ratios(commitment_mw,cap)
         p=[];s=[]
         for clf,reg,adj,shift in self._models:
             p.append(np.clip(adj.predict_proba(logit(clf.predict_proba(X)[:,1]))[:,1],1e-5,1-1e-5))
             s.append(np.maximum(np.maximum(reg.predict(X),0)+shift,0))
         _,_,w=reconcile(np.column_stack(p),np.column_stack(s),self._support,THRESHOLDS)
-        gap=q[:,None]-self._support[None,:]
+        if not np.isfinite(w).all() or np.any(w<0) or np.any(abs(w.sum(axis=1)-1)>1e-12):
+            raise ValueError("Invalid reconciled distribution")
         flag=np.zeros(len(X),bool)
         for k,(lo,hi) in self._bounds.items():flag|=(X[k].to_numpy()<lo)|(X[k].to_numpy()>hi)
+        return cap,w,flag
+
+    def _moments(self,cap,w,q,flag):
+        gap=q[:,None]-self._support[None,:]
+        deficit=np.sum(w*np.maximum(gap,0),axis=1)*cap*.5
+        if not np.isfinite(deficit).all() or np.any(deficit<0):
+            raise ValueError("Invalid reconciled deficit")
         return {"status":"experimental_marginal_risk","calibration_end":self._calibration_end,
                 "probability_shortfall":bounded_probability(np.sum(w*(gap>0),axis=1)).tolist(),
-                "expected_shortfall_mwh":(np.sum(w*np.maximum(gap,0),axis=1)*cap*.5).tolist(),
+                "expected_shortfall_mwh":deficit.tolist(),
                 "outside_training_feature_range":flag.tolist(),
                 "limitations":["Half-hour marginal unit risk, not joint portfolio or monetary loss.",
                 "Only 25/50/75% commitment levels evaluated; intermediate levels interpolated through finite support and not independently validated.",
                 "Training label publication vintage and commercial rights not established; no production authorization."]}
+
+    def predict(self,frame,commitment_mw):
+        cap,w,flag=self._distribution(frame)
+        q=commitment_ratios(commitment_mw,cap)
+        return self._moments(cap,w,q,flag)
+
+    def predict_curve(self,frame,levels=(.25,.375,.5,.625,.75)):
+        """Evaluate a fixed common commitment grid using a single projection.
+
+        Levels are fractions of each row's capacity. At most 101 distinct,
+        strictly increasing levels within the experimental 25–75% domain.
+        """
+        if not isinstance(levels,(tuple,list)) or not 1<=len(levels)<=101:
+            raise ValueError("Require a bounded commitment grid")
+        if any(isinstance(q,bool) or not isinstance(q,(int,float)) for q in levels):
+            raise ValueError("Invalid grid level")
+        q=np.asarray(levels,float)
+        if not np.isfinite(q).all() or np.any(q<.25) or np.any(q>.75) or np.any(np.diff(q)<=0):
+            raise ValueError("Require strictly increasing levels in [0.25,0.75]")
+        cap,w,flag=self._distribution(frame)
+        return {"levels":q.tolist(),"results":[self._moments(cap,w,commitment_ratios(cap*level,cap),flag)
+                for level in q],"projections":1}

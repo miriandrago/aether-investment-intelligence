@@ -167,9 +167,57 @@ def report(root,key):
             if obs.exists():o.extend(get(obs,key)["outcomes"])
     return evaluate(p,b,o)
 
+def health(root,key,*,at=None):
+    """Read-only aggregate collection status; never compute interim scores."""
+    plan=load_plan(root,key)
+    at=now() if at is None else at
+    if at.tzinfo is None:raise ValueError("Require aware clock")
+    counts={kind:{state:0 for state in ("saved","pending","open","closing","missed","invalid")}
+            for kind in ("predictions","outcomes")}
+    for date in plan["dates"]:
+        for period in PERIODS:
+            target=start_time(date,period)
+            cutoff=decision_cutoff(target.isoformat())
+            end=target+dt.timedelta(minutes=30)
+            for kind,first,last,margin in (
+                ("predictions",cutoff-dt.timedelta(hours=WINDOW_HOURS),cutoff,dt.timedelta(seconds=60)),
+                ("outcomes",end+dt.timedelta(days=FIRST_OUTCOME_DAY),end+dt.timedelta(days=DEADLINE_DAYS),dt.timedelta(days=1))):
+                path=slot_path(root,kind,date,period)
+                if path.exists():
+                    try:
+                        payload=get(path,key)
+                        if kind=="predictions":
+                            records=payload["bundles"]
+                            ids=[r["capture"]["unit"] for r in records]
+                            if any(r["plan_sha256"]!=plan["plan_sha256"] or
+                                (r["capture"]["date"],r["capture"]["period"])!=(date,period) for r in records):
+                                raise ValueError("Wrong slot")
+                        else:
+                            records=payload["outcomes"]
+                            ids=[r["observation"]["unit"] for r in records]
+                            if any(r["plan_sha256"]!=plan["plan_sha256"] or
+                                (r["date"],r["period"])!=(date,period) for r in records):
+                                raise ValueError("Wrong slot")
+                        if len(ids)!=len(plan["units"]) or set(ids)!=set(plan["units"]):
+                            raise ValueError("Incomplete cohort")
+                        state="saved"
+                    except (OSError,ValueError,KeyError,TypeError,AttributeError):
+                        state="invalid"
+                elif at>=last:state="missed"
+                elif at<first:state="pending"
+                elif at>=last-margin:state="closing"
+                else:state="open"
+                counts[kind][state]+=1
+    blocked=any(c["missed"] or c["invalid"] for c in counts.values())
+    complete=all(c["saved"]==len(plan["dates"])*len(PERIODS) for c in counts.values())
+    return {"status":"blocked" if blocked else "records_present" if complete else "collecting",
+        "checked_at":at.isoformat(),"slots":counts,"planned_slots_per_kind":len(plan["dates"])*len(PERIODS),
+        "scores_computed":False,"production_authorized":False,
+        "limitations":"Checks HMAC and slot/cohort identity; full semantic scoring validation remains in report."}
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices=("init","capture","observe","report"))
+    parser.add_argument("command",choices=("init","capture","observe","report","health"))
     parser.add_argument("--root",required=True)
     parser.add_argument("--start")
     parser.add_argument("--confirm-private-rights",action="store_true",help="Operator confirms private storage and applicable source terms reviewed")
@@ -181,7 +229,7 @@ def main():
     else:
         # Single operator/tick at once. Stale lock requires manual inspection.
         lock=root/".runner-lock";lock.mkdir(mode=0o700,exist_ok=False)
-        try:result=report(root,key) if a.command=="report" else tick(root,key,mode=a.command)
+        try:result=report(root,key) if a.command=="report" else health(root,key) if a.command=="health" else tick(root,key,mode=a.command)
         finally:lock.rmdir()
     print(json.dumps(result,indent=2,allow_nan=False))
 if __name__=="__main__":main()

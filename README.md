@@ -16,7 +16,7 @@ Independent research project for energy risk analysts and renewable portfolio te
 
 ## Why this matters for (re)insurance
 
-A low-generation parametric cover can pay when an agreed generation index falls below a threshold. Estimating trigger probability and expected deficit helps assess exposure. Basis risk requires comparing payouts with an independent loss measure, or an explicitly labelled loss proxy. Aether's current model estimates energy deficits; it does not price real insurance contracts or settle claims. A worked Hornsea One feasibility experiment is being prepared; see [the protocol](docs/hornsea-parametric-case.md).
+A low-generation parametric cover can pay when an agreed generation index falls below a threshold. Estimating trigger probability and expected deficit helps assess exposure. Basis risk requires comparing payouts with an independent loss measure, or an explicitly labelled loss proxy. Aether's current model estimates energy deficits; it does not price real insurance contracts or settle claims. The [Hornsea One worked example](docs/hornsea-parametric-case.md) uses historical forecasts and observed generation to quantify trigger frequency, expected deficit and hypothetical payout versus a shortfall-cost proxy.
 
 ## Evidence
 

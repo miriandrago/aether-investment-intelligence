@@ -1,0 +1,159 @@
+{
+  "status": "synthetic_inprocess_latency_benchmark",
+  "environment": {
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "sklearn": "1.10.0"
+  },
+  "results": [
+    {
+      "rows": 1,
+      "levels": 5,
+      "repeats": 9,
+      "individual_median_ms": 67.468617,
+      "curve_median_ms": 13.727664,
+      "individual_p90_ms": 68.5677216,
+      "curve_p90_ms": 13.7978494,
+      "median_speedup": 4.914792276384387,
+      "median_latency_reduction": 0.7965326012240624,
+      "exact_output_parity": true,
+      "individual_samples_ms": [
+        67.468617,
+        68.429969,
+        68.024011,
+        67.618632,
+        69.118732,
+        67.204041,
+        67.095528,
+        67.04303,
+        66.854927
+      ],
+      "curve_samples_ms": [
+        13.724039,
+        13.742617,
+        13.844159,
+        13.784389,
+        13.727664,
+        13.605621,
+        13.786272,
+        13.540774,
+        13.613523
+      ]
+    },
+    {
+      "rows": 20,
+      "levels": 5,
+      "repeats": 9,
+      "individual_median_ms": 73.555314,
+      "curve_median_ms": 14.999552,
+      "individual_p90_ms": 74.0470944,
+      "curve_p90_ms": 15.233774799999999,
+      "median_speedup": 4.903834061177293,
+      "median_latency_reduction": 0.7960779285096927,
+      "exact_output_parity": true,
+      "individual_samples_ms": [
+        74.291108,
+        73.619821,
+        73.986091,
+        73.555314,
+        73.060042,
+        73.132731,
+        73.159431,
+        73.730927,
+        72.815365
+      ],
+      "curve_samples_ms": [
+        15.867974,
+        15.07196,
+        15.075225,
+        15.040283,
+        14.841695,
+        14.845631,
+        14.975686,
+        14.999552,
+        14.926401
+      ]
+    },
+    {
+      "rows": 231,
+      "levels": 5,
+      "repeats": 9,
+      "individual_median_ms": 142.280153,
+      "curve_median_ms": 29.051492,
+      "individual_p90_ms": 144.6713368,
+      "curve_p90_ms": 30.620921,
+      "median_speedup": 4.897516210182941,
+      "median_latency_reduction": 0.7958148667439232,
+      "exact_output_parity": true,
+      "individual_samples_ms": [
+        142.670211,
+        141.452375,
+        140.918875,
+        141.615429,
+        141.134218,
+        146.076468,
+        144.320054,
+        142.280153,
+        143.306148
+      ],
+      "curve_samples_ms": [
+        30.853193,
+        29.051492,
+        28.80991,
+        28.837561,
+        28.657892,
+        28.547256,
+        29.978242,
+        29.212553,
+        30.562853
+      ]
+    },
+    {
+      "rows": 1000,
+      "levels": 5,
+      "repeats": 9,
+      "individual_median_ms": 389.29265,
+      "curve_median_ms": 78.726563,
+      "individual_p90_ms": 391.0075958,
+      "curve_p90_ms": 79.0172964,
+      "median_speedup": 4.944870386377721,
+      "median_latency_reduction": 0.7977702301854401,
+      "exact_output_parity": true,
+      "individual_samples_ms": [
+        389.991331,
+        391.012259,
+        391.00643,
+        387.958752,
+        388.155999,
+        389.29265,
+        389.909248,
+        388.140365,
+        388.606817
+      ],
+      "curve_samples_ms": [
+        79.079414,
+        78.726563,
+        78.363677,
+        78.747904,
+        78.586683,
+        78.899654,
+        78.47903,
+        78.320801,
+        79.001767
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic training and inference rows, warmed in-process calls on one shared runner.",
+    "Includes model inference and projection; excludes network, serialization and API overhead.",
+    "Nine alternating repetitions per batch, no concurrency or cold-start measurements.",
+    "Hardware, workload and deployment latency may differ; no throughput or SLA guarantee."
+  ],
+  "provenance": {
+    "job_id": 153130257783,
+    "commit": "93fd4d7270892e237f8ee48860b0201f2fdd2989",
+    "run_id": 49710697736
+  }
+}

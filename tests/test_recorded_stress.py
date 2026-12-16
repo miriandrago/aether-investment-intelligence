@@ -3,7 +3,7 @@ from pathlib import Path
 from recorded_stress import reprice
 class RecordedStressTests(unittest.TestCase):
     def test_reproduces_verified_smoke(self):
-        case=json.loads((Path(__file__).parent/"data/integrated_stress_case.json").read_text())
+        case=json.loads((Path(__file__).resolve().parent.parent/"data/integrated_stress_case.json").read_text())
         rows=reprice(case,10,80,80,200)
         self.assertEqual(len(rows),9)
         for row in rows:

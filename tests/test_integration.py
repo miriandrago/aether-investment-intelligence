@@ -28,7 +28,7 @@ class IntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             store=Store(Path(d)/"ui.db")
             with patch("copilot.Store",return_value=store):
-                app=AppTest.from_file("app.py",default_timeout=30).run()
+                app=AppTest.from_file("../app.py",default_timeout=30).run()
                 self.assertFalse(app.exception)
                 next(b for b in app.button if b.label=="Run research").click().run()
                 self.assertFalse(app.exception)

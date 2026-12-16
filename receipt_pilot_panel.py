@@ -14,6 +14,7 @@ from observation_vintage import utc
 from uk_receipt_only_capture import verify_capture
 from uk_prospective_observation import select_observations
 from private_risk_artifact import method_hashes
+from paired_day_diagnostics import paired_day_diagnostics
 
 PERIODS=(13,37)
 RUN="SF"
@@ -53,7 +54,8 @@ def register(*,registered_at,manifest,units,dates):
         "periods":list(PERIODS),"levels":list(LEVELS),"capture_window_hours":WINDOW_HOURS,
         "observation_run":RUN,"observation_first_day":FIRST_OUTCOME_DAY,"observation_deadline_days":DEADLINE_DAYS,
         "selection_policy":"first_complete_slot_snapshot_no_replacement",
-        "primary_metric":"normalized_expected_deficit_mse","secondary_metric":"brier","weighting":"equal_date"},
+        "primary_metric":"normalized_expected_deficit_mse","secondary_metric":"brier","weighting":"equal_date",
+        "acceptance_rule":"positive_equal_date_and_leave_one_date_out_gain_vs_both_references_at_all_levels_primary_only"},
         "plan_sha256")
 
 def verify_plan(plan):
@@ -150,10 +152,27 @@ def evaluate(plan,bundles,outcomes):
     result={"status":"complete" if len(paired)==len(expected) else "incomplete",
         "planned_unit_slots":len(expected),"paired_unit_slots":len(paired),
         "missing_predictions":len(expected-pred.keys()),"missing_outcomes":len(expected-obs.keys()),
-        "scores":None,"production_authorized":False}
+        "scores":None,"paired_diagnostics":None,"primary_screen_passed":False,"production_authorized":False}
     if result["status"]!="complete":return result
     result["scores"]={str(q):{name:{metric:math.fsum(
         math.fsum(paired[(u,d,p)][str(q)][name][metric] for u in plan["units"] for p in PERIODS)/(len(plan["units"])*len(PERIODS))
         for d in plan["dates"])/len(plan["dates"]) for metric in ("brier","normalized_expected_deficit_mse")}
         for name in METHODS} for q in LEVELS}
+    days=[d for u,d,p in sorted(paired)]
+    rows=[paired[k] for k in sorted(paired)]
+    diagnostics={}
+    for q in LEVELS:
+        diagnostics[str(q)]={}
+        for base in ("empirical_direct","linear_direct"):
+            diagnostics[str(q)][base]={}
+            for metric in ("normalized_expected_deficit_mse","brier"):
+                diagnostics[str(q)][base][metric]=paired_day_diagnostics(
+                    days,[r[str(q)][base][metric] for r in rows],
+                    [r[str(q)]["sdk"][metric] for r in rows])
+    result["paired_diagnostics"]=diagnostics
+    result["primary_screen_passed"]=all(
+        d["equal_day_mean_gain"]>0 and d["leave_one_day_out_gain_range"] is not None
+        and d["leave_one_day_out_gain_range"][0]>0
+        for by_level in diagnostics.values() for by_base in by_level.values()
+        for d in [by_base["normalized_expected_deficit_mse"]])
     return result

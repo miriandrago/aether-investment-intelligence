@@ -8,7 +8,7 @@ Status: experimental; not a production risk service. This runner is designed for
 - 30 calendar delivery days, excluding UK clock-transition days; two half-hour slots per day (periods 13 and 37). 1,200 unit-slots, 18,000 method/level prediction pairs. Thirty dates are an engineering pilot scope, not a powered efficacy trial; shared weather and serial correlation reduce effective sample size.
 - NESO fourteen-day forecast product only; first complete cohort snapshot captured and inferred between 10:00 and 12:00 UK local time on D−1. No provider issue timestamp is inferred. This product is not established as equivalent to the historic day-ahead product.
 - SF settlement run only, first complete cohort snapshot obtained between 35 and 60 days after each delivery interval. Explicit publication time required; source-specific naive UTC end normalization is experimental and must match independent slot keys.
-- Five commitments and three methods. Primary normalized deficit MSE, secondary Brier, equal date weights. Any missing planned unit-slot prevents a complete score. No post-hoc substitutions, no replacing forecasts or outcomes.
+- Five commitments and three methods. Primary normalized deficit MSE, secondary Brier, equal date weights. Any missing planned unit-slot prevents a complete score. The primary descriptive screen requires positive equal-date gain and a strictly positive leave-one-date-out minimum against both references at all five levels; no statistical significance or commercial authorization follows from a pass. No post-hoc substitutions, no replacing forecasts or outcomes.
 - An authenticated model and plan, private record directory, and local clock. HMAC authenticates against possession of the private key, not the source, and does not encrypt data or establish independent timestamps.
 
 ## Prepare a host
@@ -48,7 +48,7 @@ The report returns aggregate completeness and, only on a complete panel, equal-d
 
 1. Host, key management, access terms, private storage and scheduler independently checked.
 2. Registered model, immutable plan and complete genuine prospective evidence (not the transient CI smoke).
-3. Report paired day-level uncertainty and predeclared acceptance criteria; investigate shift, missingness and SF/RF label differences.
+3. Evaluate the predeclared primary screen and paired day-level sensitivity diagnostics; quantify independent uncertainty, investigate shift, missingness and SF/RF label differences.
 4. Independent customer/operational and economic validation, review model limitations, security and legal obligations.
 
 No part of this runbook authorizes commercial deployment, financial claims, or a paid service. A full evaluation cannot complete until the future observation window closes or all predeclared outcomes have been captured.

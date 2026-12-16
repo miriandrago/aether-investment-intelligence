@@ -1,0 +1,254 @@
+{
+  "status": "live_resource_compatibility_probe",
+  "started_at": "2026-12-16T02:13:32.053862+00:00",
+  "historical_resource": "81413643-508e-4358-8414-c87e7c4bcc43",
+  "resources": {
+    "day_ahead": {
+      "resource": "90e581e9-2d7f-4eaa-8fe0-6e323ee0f5f7",
+      "slots": [
+        {
+          "date": "2026-12-17",
+          "period": 13,
+          "total": 0,
+          "sample_rows": 0,
+          "fields": [],
+          "timestamp_present": 0,
+          "dates": [],
+          "distinct_units": 0,
+          "valid_target_numeric_units": 0,
+          "wrong_target_rows": 0,
+          "strict_issue_time_eligible_units": 0,
+          "selection": {
+            "source_rows": 0,
+            "eligible_units": 0
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "period": 37,
+          "total": 0,
+          "sample_rows": 0,
+          "fields": [],
+          "timestamp_present": 0,
+          "dates": [],
+          "distinct_units": 0,
+          "valid_target_numeric_units": 0,
+          "wrong_target_rows": 0,
+          "strict_issue_time_eligible_units": 0,
+          "selection": {
+            "source_rows": 0,
+            "eligible_units": 0
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "period": 13,
+          "total": 0,
+          "sample_rows": 0,
+          "fields": [],
+          "timestamp_present": 0,
+          "dates": [],
+          "distinct_units": 0,
+          "valid_target_numeric_units": 0,
+          "wrong_target_rows": 0,
+          "strict_issue_time_eligible_units": 0,
+          "selection": {
+            "source_rows": 0,
+            "eligible_units": 0
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "period": 37,
+          "total": 0,
+          "sample_rows": 0,
+          "fields": [],
+          "timestamp_present": 0,
+          "dates": [],
+          "distinct_units": 0,
+          "valid_target_numeric_units": 0,
+          "wrong_target_rows": 0,
+          "strict_issue_time_eligible_units": 0,
+          "selection": {
+            "source_rows": 0,
+            "eligible_units": 0
+          }
+        }
+      ],
+      "schema_sample": {
+        "total": 11184,
+        "sample_rows": 5,
+        "fields": [
+          "Capacity",
+          "Date",
+          "Datetime",
+          "Generator_Full_Name",
+          "Generator_Name",
+          "Region",
+          "Settlement_Period",
+          "Wind_Forecast",
+          "_id"
+        ],
+        "timestamp_present": 0,
+        "dates": [
+          "2026-12-16"
+        ]
+      }
+    },
+    "fourteen_day": {
+      "resource": "342aae25-d3a6-436c-b168-db8b247ccb83",
+      "slots": [
+        {
+          "date": "2026-12-17",
+          "period": 13,
+          "total": 233,
+          "sample_rows": 233,
+          "fields": [
+            "Capacity",
+            "Date",
+            "Datetime",
+            "Generator_Full_Name",
+            "Generator_Name",
+            "Region",
+            "Settlement_Period",
+            "Wind_Forecast",
+            "_id"
+          ],
+          "timestamp_present": 0,
+          "dates": [
+            "2026-12-17"
+          ],
+          "distinct_units": 233,
+          "valid_target_numeric_units": 231,
+          "wrong_target_rows": 0,
+          "strict_issue_time_eligible_units": 0,
+          "selection": {
+            "source_rows": 233,
+            "eligible_units": 0,
+            "invalid_record": 233
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "period": 37,
+          "total": 233,
+          "sample_rows": 233,
+          "fields": [
+            "Capacity",
+            "Date",
+            "Datetime",
+            "Generator_Full_Name",
+            "Generator_Name",
+            "Region",
+            "Settlement_Period",
+            "Wind_Forecast",
+            "_id"
+          ],
+          "timestamp_present": 0,
+          "dates": [
+            "2026-12-17"
+          ],
+          "distinct_units": 233,
+          "valid_target_numeric_units": 231,
+          "wrong_target_rows": 0,
+          "strict_issue_time_eligible_units": 0,
+          "selection": {
+            "source_rows": 233,
+            "eligible_units": 0,
+            "invalid_record": 233
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "period": 13,
+          "total": 233,
+          "sample_rows": 233,
+          "fields": [
+            "Capacity",
+            "Date",
+            "Datetime",
+            "Generator_Full_Name",
+            "Generator_Name",
+            "Region",
+            "Settlement_Period",
+            "Wind_Forecast",
+            "_id"
+          ],
+          "timestamp_present": 0,
+          "dates": [
+            "2026-12-18"
+          ],
+          "distinct_units": 233,
+          "valid_target_numeric_units": 231,
+          "wrong_target_rows": 0,
+          "strict_issue_time_eligible_units": 0,
+          "selection": {
+            "source_rows": 233,
+            "eligible_units": 0,
+            "invalid_record": 233
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "period": 37,
+          "total": 233,
+          "sample_rows": 233,
+          "fields": [
+            "Capacity",
+            "Date",
+            "Datetime",
+            "Generator_Full_Name",
+            "Generator_Name",
+            "Region",
+            "Settlement_Period",
+            "Wind_Forecast",
+            "_id"
+          ],
+          "timestamp_present": 0,
+          "dates": [
+            "2026-12-18"
+          ],
+          "distinct_units": 233,
+          "valid_target_numeric_units": 231,
+          "wrong_target_rows": 0,
+          "strict_issue_time_eligible_units": 0,
+          "selection": {
+            "source_rows": 233,
+            "eligible_units": 0,
+            "invalid_record": 233
+          }
+        }
+      ],
+      "schema_sample": {
+        "total": 156576,
+        "sample_rows": 5,
+        "fields": [
+          "Capacity",
+          "Date",
+          "Datetime",
+          "Generator_Full_Name",
+          "Generator_Name",
+          "Region",
+          "Settlement_Period",
+          "Wind_Forecast",
+          "_id"
+        ],
+        "timestamp_present": 0,
+        "dates": [
+          "2026-12-16"
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "A single early sample may precede daily publication. No raw observations, forecasts or identifiers emitted.",
+    "No verified identifier overlap or model portability; missing issue timestamps are not replaced by receipt times.",
+    "No actual prospective pilot or commercial rights clearance."
+  ],
+  "provenance": {
+    "run_id": 49699577705,
+    "job_id": 153093318878,
+    "commit": "524900fa7be8323243ea4adfc9e45e563070c355",
+    "verified_on": "2026-12-15"
+  }
+}

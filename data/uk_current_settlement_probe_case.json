@@ -1,0 +1,147 @@
+{
+  "status": "current_settlement_feasibility_only",
+  "started_at": "2026-12-16T02:21:02.502487+00:00",
+  "samples": [
+    {
+      "date": "2026-12-09",
+      "period": 13,
+      "age_days": 7,
+      "runs": {
+        "II": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        },
+        "SF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        },
+        "R1": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        },
+        "RF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "period": 37,
+      "age_days": 21,
+      "runs": {
+        "II": {
+          "planned_units": 233,
+          "source_rows": 9645,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "invalid_end": 233
+        },
+        "SF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        },
+        "R1": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        },
+        "RF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        }
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "period": 13,
+      "age_days": 45,
+      "runs": {
+        "II": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        },
+        "SF": {
+          "planned_units": 233,
+          "source_rows": 9337,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "invalid_end": 233
+        },
+        "R1": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        },
+        "RF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        }
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "period": 37,
+      "age_days": 90,
+      "runs": {
+        "II": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        },
+        "SF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        },
+        "R1": {
+          "planned_units": 233,
+          "source_rows": 9189,
+          "eligible_units": 0,
+          "missing_units": 233,
+          "invalid_end": 233
+        },
+        "RF": {
+          "planned_units": 233,
+          "source_rows": 0,
+          "eligible_units": 0,
+          "missing_units": 233
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Current 14-day forecast IDs are a compatibility proxy only, not a frozen cohort.",
+    "Explicit run types queried separately, no fallback or substitution.",
+    "Receipt time records this probe, not historical availability; missing source publication is not imputed.",
+    "Availability at four sampled ages cannot establish routine latency or metering equivalence.",
+    "Aggregate counts only; no ongoing collection, actual pilot or rights clearance."
+  ],
+  "current_forecast_units": 233,
+  "provenance": {
+    "run_id": 49700711551,
+    "job_id": 153097074835,
+    "commit": "d80e64656524c8b279c074aaf89809948f2de639",
+    "verified_on": "2026-12-15"
+  }
+}

@@ -16,11 +16,11 @@ Independent research project for energy risk analysts and renewable portfolio te
 
 ## Why this matters for (re)insurance
 
-A low-generation parametric cover can pay when an agreed generation index falls below a threshold. Estimating trigger probability and expected deficit helps assess exposure. Basis risk requires comparing payouts with an independent loss measure, or an explicitly labelled loss proxy. Aether's current model estimates energy deficits; it does not price real insurance contracts or settle claims. The [Hornsea One worked example](docs/hornsea-parametric-case.md) uses historical forecasts and observed generation to quantify trigger frequency, expected deficit and hypothetical payout versus a shortfall-cost proxy.
+A low-generation parametric cover can pay when an agreed generation index falls below a threshold. Estimating trigger probability and expected deficit helps assess exposure. Basis risk requires comparing payouts with an independent loss measure, or an explicitly labelled loss proxy. Aether's current model estimates energy deficits; it does not price real insurance contracts or settle claims. The [Hornsea One worked example](docs/hornsea-parametric-case.md) evaluates six hypothetical triggers, their mismatch to observed generation and historical-price exposure proxies over 88 matched test days.
 
 ## Evidence
 
-In a retrospective UK wind study (110 dates, including 36 test dates), expected-shortfall estimates had roughly 9–11% lower mean-squared error than a historical conditional-average baseline across five contractual thresholds. This is a modest improvement on a limited test sample, not prospective evidence or financial savings. [Reproducible results](data/uk_sdk_lead_ablation_case.json).
+In a separate retrospective UK multi-unit wind study (110 dates, including 36 test dates; not the Hornsea One case), expected-shortfall estimates had roughly 9–11% lower mean-squared error than a historical conditional-average baseline across five contractual thresholds. This is a modest improvement on a limited test sample, not prospective evidence or financial savings. [Reproducible results](data/uk_sdk_lead_ablation_case.json).
 
 ## Explore
 

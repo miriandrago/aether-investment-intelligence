@@ -1,0 +1,24 @@
+name: Private lead-independent artifact checks
+on:
+  push:
+    paths:
+      - 'private_lead_artifact.py'
+      - 'test_private_lead_artifact.py'
+      - '.github/workflows/private-lead-artifact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  private-lead-artifact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2'
+      - run: python -m unittest test_private_lead_artifact test_lead_independent_risk -v

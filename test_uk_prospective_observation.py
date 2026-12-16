@@ -1,5 +1,5 @@
 import unittest
-from uk_prospective_observation import select_observations,probe_schedule
+from uk_prospective_observation import select_observations,probe_schedule,timestamp_diagnostics
 
 class SettlementCaptureTests(unittest.TestCase):
     def row(self,**changes):
@@ -27,6 +27,13 @@ class SettlementCaptureTests(unittest.TestCase):
         self.assertEqual(out,{})
         self.assertEqual(d["wrong_target"],1)
         self.assertEqual(d["invalid_end"],1)
+    def test_timestamp_diagnostics(self):
+        rows=[self.row(halfHourEndTime="2026-12-09T06:30:00"),self.row(halfHourEndTime=None),self.row()]
+        r=timestamp_diagnostics(rows,{"A"},"2026-12-09",13,"SF")
+        self.assertEqual(r["counts"]["naive_end"],1)
+        self.assertEqual(r["counts"]["missing_end"],1)
+        self.assertEqual(r["counts"]["aware_exact_end"],1)
+        self.assertEqual(r["counts"]["naive_wall_clock_matches_utc"],1)
     def test_probe_ages(self):
         self.assertEqual([x[2] for x in probe_schedule("2026-12-16T11:00:00Z")],[7,21,45,90])
 if __name__=="__main__":unittest.main()

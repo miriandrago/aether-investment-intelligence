@@ -38,6 +38,11 @@ def evaluate(train,cal,test,ref):
                 pred[name][1].extend(v["expected_shortfall_mwh"])
         for name in METHODS:
             pred[name]=(np.asarray(pred[name][0]),np.asarray(pred[name][1])/(cap*.5))
+        for name,(prob,expected) in pred.items():
+            print("UK_STRESS_OUTPUT_RANGE="+json.dumps({"level":q,"method":name,
+                 "probability_min":float(np.min(prob)),"probability_max":float(np.max(prob)),
+                 "expected_min":float(np.min(expected)),"invalid_probability_count":int(np.sum((prob<0)|(prob>1))),
+                 "nonfinite_count":int(np.sum(~np.isfinite(prob))+np.sum(~np.isfinite(expected)))},allow_nan=False),flush=True)
         for shift in SHIFTS:
             ls={name:losses(actual,q,*pred[name],shift) for name in METHODS}
             comparisons={}

@@ -1,0 +1,26 @@
+name: Hornsea parametric case
+on:
+  push:
+    paths:
+      - '.github/workflows/hornsea-parametric.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hornsea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: '${{ github.workspace }}:${{ github.workspace }}/research:${{ github.workspace }}/tests'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' xarray netCDF4
+      - run: python -m unittest test_hornsea_parametric -v
+      - run: python research/hornsea_parametric.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: hornsea-parametric-result
+          path: hornsea-parametric-result.json

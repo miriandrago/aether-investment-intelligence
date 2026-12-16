@@ -1,0 +1,596 @@
+{
+  "status": "historical_label_availability_audit_only",
+  "cutoff_utc": "2025-08-01T11:00:00+00:00",
+  "first_test_date": "2025-08-02",
+  "planned_slots": 14,
+  "successful_slots": 14,
+  "samples": [
+    {
+      "date": "2025-01-02",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 5994,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 5994,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 204,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 408,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-01-30",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 6048,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 6048,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 204,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 408,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-02-04",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 6055,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 6055,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 204,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 408,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-02-27",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 6306,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 6306,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 206,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 412,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-03-04",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 6328,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 206,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 206,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-03-27",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 6529,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 207,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 207,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-04-01",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 6528,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 207,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 207,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-04-29",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 6580,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 209,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 209,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-05-01",
+      "period": 37,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 6581,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 209,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 209,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-05-31",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 7026,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 209,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 209,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-06-03",
+      "period": 37,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 7017,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 209,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 209,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-06-28",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 7462,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 209,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 209,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-07-01",
+      "period": 37,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 7464,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 209,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 209,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    },
+    {
+      "date": "2025-07-31",
+      "period": 13,
+      "runs": {
+        "II": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "SF": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R1": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R2": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "R3": {
+          "rows": 0,
+          "publish_time_present": 0
+        },
+        "RF": {
+          "rows": 7684,
+          "publish_time_present": 0
+        }
+      },
+      "rf_matched_units": 209,
+      "available_units": 0,
+      "coverage": 0,
+      "mean_absolute_revision_mwh": null,
+      "availability_diagnostics": {
+        "missing_publish_time": 209,
+        "after_cutoff": 0,
+        "invalid": 0,
+        "eligible_rows": 0,
+        "unique_observations": 0
+      }
+    }
+  ],
+  "rf_matched_units_total": 2901,
+  "available_units_total": 0,
+  "limitations": [
+    "Availability at first test decision only; a stricter fit/calibration cutoff would also be needed.",
+    "Missing publication timestamps are not inferred. Missing archived runs do not establish historical nonavailability.",
+    "Fixed 14-slot feasibility sample, not an operational backtest or a commercial data rights check."
+  ],
+  "provenance": {
+    "run_id": 49694584225,
+    "job_id": 153076521650,
+    "commit": "da5383903d52b19125091dcb33214b0d73e5a9da",
+    "verified_on": "2026-12-15"
+  }
+}

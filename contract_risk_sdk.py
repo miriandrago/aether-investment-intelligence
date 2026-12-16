@@ -37,6 +37,13 @@ def commitment_ratios(commitment_mw,capacity):
     for t in THRESHOLDS:q=np.where(np.abs(q-t)<=1e-12,t,q)
     return q
 
+def bounded_probability(values):
+    """Snap floating-point boundary noise only; reject material invalidity."""
+    p=np.asarray(values,float)
+    if not np.isfinite(p).all() or np.any(p< -1e-12) or np.any(p>1+1e-12):
+        raise ValueError("Invalid reconciled probability")
+    return np.clip(p,0.,1.)
+
 class ContractRiskModel:
     """Marginal unit-slot estimates; not portfolio risk or monetary loss."""
     def __init__(self):
@@ -82,7 +89,7 @@ class ContractRiskModel:
         flag=np.zeros(len(X),bool)
         for k,(lo,hi) in self._bounds.items():flag|=(X[k].to_numpy()<lo)|(X[k].to_numpy()>hi)
         return {"status":"experimental_marginal_risk","calibration_end":self._calibration_end,
-                "probability_shortfall":np.sum(w*(gap>0),axis=1).tolist(),
+                "probability_shortfall":bounded_probability(np.sum(w*(gap>0),axis=1)).tolist(),
                 "expected_shortfall_mwh":(np.sum(w*np.maximum(gap,0),axis=1)*cap*.5).tolist(),
                 "outside_training_feature_range":flag.tolist(),
                 "limitations":["Half-hour marginal unit risk, not joint portfolio or monetary loss.",

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aether-energy-risk"
+version = "0.1.0"
+description = "Coherent marginal energy generation shortfall curves and experimental wind risk modelling."
+readme = "docs/sdk.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Mirian Drago"}]
+dependencies = ["numpy>=1.26,<3"]
+keywords = ["energy", "wind", "risk", "probabilistic-forecasting", "shortfall"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+ml = ["pandas>=2.2,<3", "scikit-learn>=1.5,<2"]
+
+[project.urls]
+Repository = "https://github.com/miriandrago/aether-investment-intelligence"
+Documentation = "https://github.com/miriandrago/aether-investment-intelligence/blob/main/docs/sdk.md"
+Issues = "https://github.com/miriandrago/aether-investment-intelligence/issues"
+
+[tool.setuptools]
+packages = ["aether_risk"]

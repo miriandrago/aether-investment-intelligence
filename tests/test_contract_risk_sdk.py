@@ -40,7 +40,7 @@ class RiskSDKTests(unittest.TestCase):
     @unittest.skipUnless(sklearn is not None,"optional research dependency")
     def test_curve_parity_and_coherence(self):
         from unittest.mock import patch
-        import contract_risk_sdk as sdk
+        import aether_risk.contract_model as sdk
         m=ContractRiskModel().fit(frame("2025-01-01"),frame("2025-02-01"))
         x=frame("2025-03-01",31)
         levels=(.25,.375,.5,.625,.75)

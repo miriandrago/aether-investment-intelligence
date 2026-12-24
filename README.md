@@ -8,6 +8,27 @@ Independent research project for energy risk analysts and renewable portfolio te
 
 [![Tests](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/miriandrago/aether-investment-intelligence/actions/workflows/tests.yml) · [Interactive demo](https://aether-investment-intelligence.streamlit.app/) · [Technical evidence](docs/mvp-consolidation.md)
 
+## Python SDK
+
+Install the lightweight open-source library independently of the web app:
+
+```bash
+python -m pip install "aether-energy-risk @ git+https://github.com/miriandrago/aether-investment-intelligence.git"
+```
+
+```python
+from aether_risk import shortfall_curve
+risk = shortfall_curve([20, 50, 80], [25, 50, 75], weights=[0.2, 0.5, 0.3])
+print(risk.probability_shortfall)
+print(risk.expected_shortfall_mwh)
+```
+
+[SDK documentation](docs/sdk.md) · [Offline examples](examples/) · [Changelog](CHANGELOG.md)
+
+The library computes marginal risk from supplied scenarios and reconciles
+inconsistent model estimates; an optional experimental ML model can be trained
+on user-provided data. No pretrained model or live data access is included.
+
 ## What it does
 
 - Estimates the likelihood and expected size of wind generation shortfalls at contractual thresholds.

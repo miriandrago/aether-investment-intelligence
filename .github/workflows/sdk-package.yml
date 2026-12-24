@@ -1,0 +1,45 @@
+name: SDK package
+on:
+  push:
+    paths:
+      - 'aether_risk/**'
+      - 'pyproject.toml'
+      - 'docs/sdk.md'
+      - 'examples/**'
+      - 'tests/test_aether_risk.py'
+      - 'tests/test_contract_risk_sdk.py'
+      - 'contract_risk_sdk.py'
+      - 'risk_moment_reconciliation.py'
+      - 'uk_fixed_position_risk.py'
+      - '.github/workflows/sdk-package.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install build
+      - run: python -m build
+      - run: |
+          python -m pip install "$(find dist -name '*.whl' -print -quit)[ml]"
+          python -m unittest discover -s tests -p 'test_aether_risk.py' -v
+          python -m unittest discover -s tests -p 'test_contract_risk_sdk.py' -v
+          python -m unittest discover -s tests -p 'test_risk_moment_reconciliation.py' -v
+      - name: Smoke-test installed package outside checkout
+        run: |
+          cd "${RUNNER_TEMP}"
+          python "${GITHUB_WORKSPACE}/examples/risk_curve.py"
+          python "${GITHUB_WORKSPACE}/examples/fit_contract_model.py"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: sdk-python-${{ matrix.python-version }}
+          path: dist/

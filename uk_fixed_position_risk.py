@@ -12,8 +12,7 @@ import pandas as pd
 from uk_retrospective_pilot import acquire_pilot
 from paired_day_diagnostics import paired_day_diagnostics
 
-THRESHOLDS=(.25,.5,.75)
-FEATURES=["ratio","logcap","period","issue_lead_h"]
+from aether_risk._contract import FEATURES, THRESHOLDS, targets
 EDGES=np.array([.1,.3,.5,.7,.9])
 
 def schedule():
@@ -26,13 +25,6 @@ def schedule():
             if month<=7 and not (n<=7 or 15<=n<=21):continue
             days.append(d.isoformat())
     return [(d,p) for d in days for p in (13,37)]
-
-def targets(actual,capacity,threshold):
-    a,c=np.asarray(actual,float),np.asarray(capacity,float)
-    if a.shape!=c.shape or a.ndim!=1 or not len(a) or not np.isfinite(a).all() or not np.isfinite(c).all() or np.any(c<=0) or not 0<threshold<=1:
-        raise ValueError("Invalid fixed position")
-    deficit=np.maximum(threshold-a/c,0)
-    return (deficit>0).astype(int),deficit
 
 def conditional_mean(ratio,values,target,min_count=100):
     r,v,t=[np.asarray(x,float) for x in (ratio,values,target)]

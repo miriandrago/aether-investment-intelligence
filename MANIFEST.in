@@ -1,0 +1,5 @@
+include CHANGELOG.md
+include examples/risk_curve.py
+include examples/fit_contract_model.py
+prune tests
+include tests/test_aether_risk.py
